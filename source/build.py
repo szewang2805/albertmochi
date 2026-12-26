@@ -130,7 +130,9 @@ document.querySelectorAll('a.seek').forEach(function(a){{
 # ------------------------------------------------------------------ pieces
 def card(lang, c, big=False):
     t = UI[lang]
-    img = f'<img src="{asset("img/thumbs/" + c["thumb"] + ".webp")}" alt="{E(c[lang])}" width="640" height="360" loading="lazy">'
+    kq = kw_of(EPS[c["slug"]][lang]) if c["slug"] in EPS else ""
+    alt = f"{kq} {'explained video' if lang == 'en' else '解說影片'}: {c[lang]}" if kq else c[lang]
+    img = f'<img src="{asset("img/thumbs/" + c["thumb"] + ".webp")}" alt="{E(alt)}" width="640" height="360" loading="lazy">'
     tags = "".join(f'<span class="tag" style="--c:{PL[p]["color"]}">{PL[p]["emoji"]} {E(PL[p][lang]["name"])}</span>' for p in c["playlists"])
     if c.get("page"):
         return f'<a class="card{" big" if big else ""}" href="{u(lang, "episodes/" + c["slug"] + "/")}"><div class="th">{img}<span class="play">▶</span></div><div class="cb"><h3>{E(c[lang])}</h3><div class="tags">{tags}<span class="tag ws">📄 {t["worksheet"]}</span></div></div></a>'
@@ -196,39 +198,48 @@ def crumbs_ld(lang, items):
 def secs(ts):
     p = [int(x) for x in ts.split(":")]; return p[0] * 60 + p[1]
 
+import re
 def seo_desc(c):
     """SEO description = the question + the quick answer (plain text)."""
-    import re
     a = re.sub(r"<[^>]+>", "", c["quick_a"]).strip()
     return f"{c['quick_q']} {a}" if lang_space(c) else f"{c['quick_q']}{a}"
 def lang_space(c):
     return not any("\u4e00" <= ch <= "\u9fff" for ch in c["quick_q"])
 
+def kw_of(c):
+    return c["quick_q"].rstrip("?？ ")
+
 def episode_page(lang, ep):
     t = UI[lang]; c = dict(ep[lang]); c["description"] = seo_desc(c)
-    c["title"] = f"{c['quick_q']} Explained Video" if lang == "en" else f"{c['quick_q']}解說影片"; slug = ep["slug"]; path = f"episodes/{slug}/"; p0 = PL[ep["playlists"][0]]
+    c["title"] = f"{c['quick_q']} Explained Video" if lang == "en" else f"{c['quick_q']}解說影片"
+    kw = kw_of(c); KW = E(kw)
+    kwq = E(c["quick_q"])
+    intro = (f"<p class=\"kw-intro\"><strong>{kwq}</strong> In this explained video for kids, Albert and Mochi answer the question “{KW}” step by step. Below you'll find the full answer, key words, discussion questions, FAQs and a free worksheet for “{KW}”.</p>"
+             if lang == "en" else
+             f"<p class=\"kw-intro\"><strong>{kwq}</strong>在這部解說影片中，Albert 和 Mochi 一步一步解答「{KW}」這個問題。下面有完整答案、重點生字、討論問題、常見問題，以及關於「{KW}」的免費工作紙。</p>")
+    faq_items = [(c["quick_q"], re.sub(r"<[^>]+>", "", c["quick_a"]).strip())] + list(c["faq"]); slug = ep["slug"]; path = f"episodes/{slug}/"; p0 = PL[ep["playlists"][0]]
     vid = ep.get("youtube_id")
     thumb = asset("img/" + ep["thumb"]); athumb = aasset("img/" + ep["thumb"])
     if vid:
-        player = f'<div class="yt-lite" data-id="{vid}" role="button" tabindex="0" aria-label="{t["play"]}: {E(c["h1"])}" style="background-image:url({thumb})"><span class="big-play">▶</span></div>'
+        player = f'<div class="yt-lite" data-id="{vid}" role="button" tabindex="0" aria-label="{t["play"]}: {KW} {"explained video" if lang == "en" else "解說影片"}" style="background-image:url({thumb})"><span class="big-play">▶</span></div>'
     else:
         player = f'<div class="yt-lite soon" style="background-image:url({thumb})"><span class="soon-badge">{t["video_soon"]}</span></div>'
     chap = "".join(f'<li><a class="seek" href="{"https://www.youtube.com/watch?v=" + vid + "&t=" + str(secs(ts)) + "s" if vid else "#" + k}" data-t="{secs(ts)}"><b>{ts}</b> {E(c["chapters"][k])}</a></li>' for ts, k in ep["chapters"])
     ws = f"""<aside class="ws-box">
   <div class="ws-ic">📄</div>
-  <div><h2>{t['worksheet']}</h2><p>{E(t['dl_note'])}</p>
+  <div><h2>{t['worksheet']}: {KW}</h2><p>{E(t['dl_note'])}</p>
   <a class="btn dl" href="{asset('worksheets/' + slug + '-' + lang + '.pdf')}" download>⬇ {t['dl']}</a>
   {f'<a class="btn ghost" href="{asset("worksheets/" + slug + "-" + ("zh" if lang == "en" else "en") + ".pdf")}" download>{"中英對照版" if lang == "en" else "English-only version"}</a>'}</div>
 </aside>"""
     art = ""
     for i, s in enumerate(c["sections"]):
-        fig = f'<figure><img src="{asset("img/" + s["img"])}" alt="{E(s["alt"])}" width="1200" height="675" loading="lazy"></figure>' if s.get("img") else ""
-        extra = f'<figure class="diag"><img src="{asset("img/" + s["fig"][0])}" alt="{E(s["fig"][1])}" width="1200" height="675" loading="lazy"><figcaption>{E(s["fig"][1])}</figcaption></figure>' if s.get("fig") else ""
+        fig = f'<figure><img src="{asset("img/" + s["img"])}" alt="{KW}: {E(s["alt"])}" width="1200" height="675" loading="lazy"></figure>' if s.get("img") else ""
+        extra = f'<figure class="diag"><img src="{asset("img/" + s["fig"][0])}" alt="{KW}: {E(s["fig"][1])}" width="1200" height="675" loading="lazy"><figcaption>{E(s["fig"][1])}</figcaption></figure>' if s.get("fig") else ""
         art += f'<section class="art-s"><h2>{E(s["h2"])}</h2>{fig}{"".join("<p>" + p + "</p>" for p in s["p"])}{extra}</section>'
         if i == 2: art += ws.replace('class="ws-box"', 'class="ws-box mid"')
     vocab = "".join(f"<tr><td><b>{E(w)}</b></td><td>{E(m)}</td></tr>" for w, m in c["vocab"])
     talk = "".join(f"<li>{E(q)}</li>" for q in c["talk"])
-    faq = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in c["faq"])
+    faq = "".join(f"<details{' open' if i == 0 else ''}><summary>{E(q)}</summary><p>{E(a)}</p></details>" for i, (q, a) in enumerate(faq_items))
     srcs = ep["en"]["sources"]
     src = "".join((f'<li><a href="{E(h)}" rel="noopener" target="_blank">{E(n)}</a></li>' if h else f"<li>{E(n)}</li>") for n, h in srcs)
     rel = "".join(card(lang, CAT[r]) for r in ep.get("related", []) if r in CAT)
@@ -236,20 +247,20 @@ def episode_page(lang, ep):
     body = f"""<div class="wrap ep">
 <nav class="crumbs"><a href="{u(lang)}">{t['home']}</a> › <a href="{u(lang, 'playlists/' + p0['id'] + '/')}">{E(p0[lang]['name'])}</a> › <span>{E(c['h1'])}</span></nav>
 <article>
-<header class="ep-head"><div class="tags">{tags}<span class="tag age">👧 {E(c['age'])}</span></div><h1>{E(c['h1'])}</h1><p class="lede">{E(c['lede'])}</p></header>
+<header class="ep-head"><div class="tags">{tags}<span class="tag age">👧 {E(c['age'])}</span></div><h1>{kwq} <span class="h1-sub">{E(c['h1'])}</span></h1><p class="lede">{E(c['lede'])}</p>{intro}</header>
 <div class="player">{player}</div>
 <div class="ep-grid">
   <div class="ep-main">
     <section class="quick"><h2>💡 {t['quick']}: {E(c['quick_q'])}</h2><p>{c['quick_a']}</p></section>
     {art}
-    <section class="vocab"><h2>📚 {t['vocab']}</h2><table><thead><tr><th>{t['word']}</th><th>{t['meaning']}</th></tr></thead><tbody>{vocab}</tbody></table></section>
-    <section class="talk"><h2>💬 {t['talk']}</h2><p>{E(t['talk_note'])}</p><ol>{talk}</ol></section>
+    <section class="vocab"><h2>📚 {t['vocab']}: {KW}</h2><table><thead><tr><th>{t['word']}</th><th>{t['meaning']}</th></tr></thead><tbody>{vocab}</tbody></table></section>
+    <section class="talk"><h2>💬 {t['talk']}: {KW}</h2><p>{E(t['talk_note'])}</p><ol>{talk}</ol></section>
     {ws}
-    <section class="faq"><h2>❓ {t['faq']}</h2>{faq}</section>
+    <section class="faq"><h2>❓ {t['faq']}: {KW}</h2>{faq}</section>
     <section class="src"><h2>{t['sources']}</h2><ul>{src}</ul><p class="small">{E(t['ill'])}</p></section>
   </div>
   <aside class="ep-side">
-    <div class="side-box"><h2>⏱ {t['chapters']}</h2><ol class="chap">{chap}</ol></div>
+    <div class="side-box"><h2>⏱ {t['chapters']}: {KW} {"explained video" if lang == "en" else "解說影片"}</h2><ol class="chap">{chap}</ol></div>
     <a class="btn yt wide" href="{('https://www.youtube.com/watch?v=' + vid) if vid else YT}" target="_blank" rel="noopener">▶ {t['watch']}</a>
     <a class="btn dl wide" href="{asset('worksheets/' + slug + '-' + lang + '.pdf')}" download>⬇ {t['dl']}</a>
   </aside>
@@ -261,7 +272,7 @@ def episode_page(lang, ep):
            "image": athumb, "datePublished": ep["upload_date"], "author": {"@type": "Organization", "name": S["name"]},
            "publisher": org_ld(), "mainEntityOfPage": absu(lang, path),
            "educationalLevel": "Primary school", "audience": {"@type": "EducationalAudience", "educationalRole": "student"}},
-          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c["faq"]]},
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq_items]},
           crumbs_ld(lang, [(t["home"], ""), (p0[lang]["name"], f"playlists/{p0['id']}/"), (c["h1"], path)])]
     if vid:
         ld.append({"@context": "https://schema.org", "@type": "VideoObject", "name": c["h1"], "description": c["description"],

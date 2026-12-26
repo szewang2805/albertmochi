@@ -132,3 +132,6 @@ h2{font-size:1.45rem}
 }
 
 @media (max-width:400px){.logo span{display:none}}
+
+.h1-sub{display:block;font-size:.55em;color:#ff7a1a;margin-top:6px}
+.kw-intro{background:#fff;border-left:6px solid var(--mint);border-radius:10px;padding:10px 14px}
