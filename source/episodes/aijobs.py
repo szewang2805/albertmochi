@@ -1,5 +1,5 @@
 EP = {
-"slug": "ai-jobs", "youtube_id": "", "upload_date": "2026-12-19", "updated": "2026-12-26", "duration": "PT9M52S",
+"slug": "ai-jobs", "youtube_id": "AfRg1r8aThA", "upload_date": "2026-12-26", "updated": "2026-12-26", "duration": "PT9M52S",
 "playlists": ["future"], "thumb": "aijobs-thumb.jpg", "related": ["ubi-free-money", "epic-income"],
 "chapters": [("0:00", "intro"), ("0:33", "p1"), ("2:02", "p2"), ("4:08", "p3"), ("5:25", "p4"), ("6:22", "p5"), ("7:42", "p6"), ("8:54", "ff")],
 "en": {
