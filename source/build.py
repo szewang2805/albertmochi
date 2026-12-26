@@ -281,7 +281,7 @@ def main():
         for slug, ep in EPS.items():
             if CAT.get(slug, {}).get("page"):
                 CUR[0] = f"{pre}episodes/{slug}/"; write(f"{pre}episodes/{slug}/index.html", episode_page(lang, ep)); pages.append(f"episodes/{slug}/")
-    CUR[0] = ""; write("404.html", page404())
+    CUR[0] = ""; write("404.html", page404().replace('href="zh/404.html"', 'href="zh/index.html"').replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"'))
     today = datetime.date.today().isoformat()
     urls = ""
     for path in dict.fromkeys(pages):
