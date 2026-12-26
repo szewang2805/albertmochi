@@ -9,7 +9,7 @@ PAGES = {
   "en": {"title": "About Albert & Mochi | Who Makes This Kids Science Channel", "h1": "About Albert & Mochi",
    "desc": "Albert & Mochi is made by Andy Suk, a science fan with 20 years in IT, to answer the daily questions of a science-loving girl in his care.",
    "html": """
-<p class="lede">Albert &amp; Mochi started with one curious kid. Every day the girl I care for asks me a new question: <i>Can carrots really help you see in the dark? Is the Moon moving away? Who invented Santa?</i> Each answer becomes her bedtime story, and each bedtime story becomes an Albert &amp; Mochi episode.</p>
+<p class="lede">Albert &amp; Mochi started with one curious kid. Every day the girl I care for asks me a new question: <i>Can carrots really help you see in the dark? Is the Moon moving away? Who invented Santa?</i> Each question becomes an Albert &amp; Mochi episode, and each episode becomes her bedtime story.</p>
 <section class="author-card"><img src="{icon}" alt="Albert & Mochi logo" width="96" height="96"><div><h2>Andy Suk</h2>
 <p class="role">Creator, writer &amp; fact-checker</p>
 <ul><li>🎓 Master of Information Technology</li><li>💻 20 years of experience in IT and software development</li><li>🔭 Lifelong science fan</li><li>👧 Carer of a science-loving girl, who chooses the questions</li></ul></div></section>
@@ -34,7 +34,7 @@ PAGES = {
 <h2>Why I made this channel</h2>
 <p>Her “why?” questions are often harder than they sound, and the honest answer is sometimes “scientists don't know yet”. I wanted videos that take her questions seriously, explain them in simple English, and are clear about what is proven, what is a myth and what is still a mystery.</p>
 <h2>Where the questions come from</h2>
-<p>Every episode starts as a real question from a real kid, and is first told as her bedtime story. If it made her curious, there is a good chance it will make your child curious too.</p>
+<p>Every episode starts as a real question from a real kid, and the finished episode becomes her bedtime story. If it made her curious, there is a good chance it will make your child curious too.</p>
 <h2>How each episode is checked</h2>
 <p>Stories are drafted with the help of AI tools, then I review every script by hand and check the facts, numbers and dates against the sources listed at the bottom of each page. Read the details in <a href="{how}">How we make our videos</a>.</p>
 <h2>Contact</h2>
@@ -42,7 +42,7 @@ PAGES = {
   "zh": {"title": "關於 Albert & Mochi | 誰製作這個兒童科學頻道", "h1": "關於 Albert & Mochi",
    "desc": "Albert & Mochi 由 Andy Suk 製作。他是一位有 20 年 IT 經驗的科學愛好者，為了解答他照顧的一位熱愛科學的小女孩每天提出的問題而創立這個頻道。",
    "html": """
-<p class="lede">Albert &amp; Mochi 源於一個好奇的小朋友。我照顧的小女孩每天都會問我一個新問題：<i>吃紅蘿蔔真的可以夜視嗎？月球是不是正在離開地球？聖誕老人是誰發明的？</i>每個答案都會變成她的睡前故事，而每個睡前故事，就成為一集 Albert &amp; Mochi。</p>
+<p class="lede">Albert &amp; Mochi 源於一個好奇的小朋友。我照顧的小女孩每天都會問我一個新問題：<i>吃紅蘿蔔真的可以夜視嗎？月球是不是正在離開地球？聖誕老人是誰發明的？</i>每個問題都會變成一集 Albert &amp; Mochi，而每一集，就成為她的睡前故事。</p>
 <section class="author-card"><img src="{icon}" alt="Albert & Mochi 標誌" width="96" height="96"><div><h2>Andy Suk</h2>
 <p class="role">創作人、編寫及查證</p>
 <ul><li>🎓 資訊科技碩士（Master of Information Technology）</li><li>💻 20 年 IT 及軟件開發經驗</li><li>🔭 科學愛好者</li><li>👧 照顧著一位熱愛科學的小女孩，題目由她決定</li></ul></div></section>
@@ -67,7 +67,7 @@ PAGES = {
 <h2>為甚麼製作這個頻道</h2>
 <p>她的「為甚麼？」往往比聽起來難回答，有時候誠實的答案是「科學家還不知道」。我希望影片能認真對待她的問題，用簡單英語解釋，並清楚分開哪些已被證實、哪些是迷思、哪些仍然是謎。</p>
 <h2>題目從哪裡來</h2>
-<p>每一集都源於一個小朋友的真實提問，並且先成為她的睡前故事。如果它令她好奇，很可能也會令你的孩子好奇。</p>
+<p>每一集都源於一個小朋友的真實提問，完成後就成為她的睡前故事。如果它令她好奇，很可能也會令你的孩子好奇。</p>
 <h2>每一集如何查證</h2>
 <p>故事由 AI 工具協助起草，然後由我逐份人手審閱劇本，並根據每頁底部列出的資料來源核對事實、數字和日期。詳情請看<a href="{how}">我們如何製作影片</a>。</p>
 <h2>聯絡我們</h2>
@@ -78,7 +78,7 @@ PAGES = {
    "html": """
 <p class="lede">We want parents and teachers to know exactly how each episode is made, including where AI is used and where a human checks the work.</p>
 <ol class="steps">
-<li><b>A real question.</b> Each topic comes from the daily questions of the science-loving girl I care for, and every episode is her bedtime story first.</li>
+<li><b>A real question.</b> Each topic comes from the daily questions of the science-loving girl I care for, and every finished episode becomes her bedtime story.</li>
 <li><b>Research.</b> I look up the latest news and the original sources: space agencies such as NASA and ESA, scientific papers, museums, and official data. They are listed at the bottom of every episode page.</li>
 <li><b>AI-assisted draft.</b> AI tools help draft the story, the dialogue between Albert and Mochi, and the page text.</li>
 <li><b>Human review &amp; fact-check.</b> I read every line by hand, check names, dates and numbers against the sources, remove anything that cannot be confirmed, and make it clear when something is a myth, a guess or still unknown.</li>
@@ -93,7 +93,7 @@ PAGES = {
    "html": """
 <p class="lede">我們希望家長和老師清楚知道每一集是怎樣製作的，包括哪裡用了 AI，以及哪裡由真人把關。</p>
 <ol class="steps">
-<li><b>一個真實的問題。</b>每個題目都來自我照顧的那位熱愛科學的小女孩每天提出的問題，每一集都先是她的睡前故事。</li>
+<li><b>一個真實的問題。</b>每個題目都來自我照顧的那位熱愛科學的小女孩每天提出的問題，每一集完成後都會成為她的睡前故事。</li>
 <li><b>資料搜集。</b>我會查閱最新消息和原始來源，例如 NASA、ESA 等太空機構、科學論文、博物館和官方數據，並列在每集頁面底部。</li>
 <li><b>AI 協助起草。</b>AI 工具協助起草故事、Albert 和 Mochi 的對話，以及網頁文字。</li>
 <li><b>人手審閱及查證。</b>我會逐句人手閱讀，根據資料來源核對人名、日期和數字，刪去無法證實的內容，並清楚標明哪些是迷思、推測或仍未知道。</li>
