@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://szewang2805.github.io/albertmochi/sitemap.xml
+Sitemap: https://szewang2805.github.io/albertmochi/video-sitemap.xml

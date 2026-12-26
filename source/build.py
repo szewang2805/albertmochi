@@ -64,7 +64,7 @@ CAT = {c["slug"]: c for c in S["catalog"]}
 PL = {p["id"]: p for p in S["playlists"]}
 
 # ------------------------------------------------------------------ layout
-def layout(lang, title, desc, path, body, jsonld=(), og_img=None, og_type="website"):
+def layout(lang, title, desc, path, body, jsonld=(), og_img=None, og_type="website", extra_head=""):
     t = UI[lang]; other = "zh" if lang == "en" else "en"
     og_img = og_img or aasset("img/hero-banner.webp")
     alts = "".join(f'<link rel="alternate" hreflang="{HL[l]}" href="{absu(l, path)}">' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{absu("en", path)}">'
@@ -83,7 +83,7 @@ def layout(lang, title, desc, path, body, jsonld=(), og_img=None, og_type="websi
 {alts}
 <meta property="og:type" content="{og_type}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{absu(lang, path)}"><meta property="og:image" content="{og_img}"><meta property="og:site_name" content="{E(S['name'])}">
-<meta name="twitter:card" content="summary_large_image">
+{extra_head or '<meta name="twitter:card" content="summary_large_image">'}
 <link rel="icon" href="{asset('img/favicon-32.png')}" sizes="32x32"><link rel="apple-touch-icon" href="{asset('img/apple-touch-icon.png')}">
 <link rel="preload" href="{asset('fonts/LuckiestGuy.woff2')}" as="font" type="font/woff2" crossorigin>
 {'<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="' + font + '">' if font else ''}
@@ -123,7 +123,7 @@ document.querySelectorAll('.yt-lite[data-id]').forEach(function(el){{
 }});
 document.querySelectorAll('a.seek').forEach(function(a){{
   a.addEventListener('click',function(e){{
-    var el=document.querySelector('.yt-lite[data-id]'); if(!el) return; e.preventDefault(); el.dataset.start=a.dataset.t; el.click();
+    var f=document.querySelector('.player iframe'); if(!f) return; e.preventDefault(); f.src=f.src.split('?')[0]+'?rel=0&autoplay=1&start='+a.dataset.t;
     document.querySelector('.player').scrollIntoView({{behavior:'smooth'}});
   }});
 }});
@@ -225,7 +225,8 @@ def episode_page(lang, ep):
     vid = ep.get("youtube_id")
     thumb = asset("img/" + ep["thumb"]); athumb = aasset("img/" + ep["thumb"])
     if vid:
-        player = f'<div class="yt-lite" data-id="{vid}" role="button" tabindex="0" aria-label="{t["play"]}: {KW} {"explained video" if lang == "en" else "解說影片"}" style="background-image:url({thumb})"><span class="big-play">▶</span></div>'
+        player = (f'<iframe src="https://www.youtube.com/embed/{vid}?rel=0" title="{KW} {"explained video" if lang == "en" else "解說影片"}" loading="lazy" '
+                  f'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>')
     else:
         player = f'<div class="yt-lite soon" style="background-image:url({thumb})"><span class="soon-badge">{t["video_soon"]}</span></div>'
     chap = "".join(f'<li><a class="seek" href="{"https://www.youtube.com/watch?v=" + vid + "&t=" + str(secs(ts)) + "s" if vid else "#" + k}" data-t="{secs(ts)}"><b>{ts}</b> {E(c["chapters"][k])}</a></li>' for ts, k in ep["chapters"])
@@ -281,9 +282,16 @@ def episode_page(lang, ep):
     if vid:
         ld.append({"@context": "https://schema.org", "@type": "VideoObject", "name": c["h1"], "description": c["description"],
                    "thumbnailUrl": [athumb, f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"], "uploadDate": ep["upload_date"], "duration": ep["duration"],
-                   "embedUrl": f"https://www.youtube.com/embed/{vid}", "contentUrl": f"https://www.youtube.com/watch?v={vid}",
+                   "embedUrl": f"https://www.youtube.com/embed/{vid}", "contentUrl": f"https://www.youtube.com/watch?v={vid}", "inLanguage": "en", "isFamilyFriendly": True,
+                   "publisher": org_ld(), "keywords": kw, "potentialAction": {"@type": "SeekToAction", "target": f"https://www.youtube.com/watch?v={vid}&t={{seek_to_second_number}}", "startOffset-input": "required name=seek_to_second_number"},
                    "hasPart": [{"@type": "Clip", "name": c["chapters"][k], "startOffset": secs(ts), "url": f"https://www.youtube.com/watch?v={vid}&t={secs(ts)}s"} for ts, k in ep["chapters"]]})
-    return layout(lang, c["title"], c["description"], path, body, ld, og_img=athumb, og_type="article")
+    xh = ""
+    if vid:
+        xh = (f'<meta property="og:video" content="https://www.youtube.com/embed/{vid}"><meta property="og:video:secure_url" content="https://www.youtube.com/embed/{vid}">'
+              f'<meta property="og:video:type" content="text/html"><meta property="og:video:width" content="1280"><meta property="og:video:height" content="720">'
+              f'<meta name="twitter:card" content="player"><meta name="twitter:player" content="https://www.youtube.com/embed/{vid}"><meta name="twitter:player:width" content="1280"><meta name="twitter:player:height" content="720">'
+              f'<link rel="preconnect" href="https://www.youtube.com"><link rel="preconnect" href="https://i.ytimg.com">')
+    return layout(lang, c["title"], c["description"], path, body, ld, og_img=athumb, og_type="video.other" if vid else "article", extra_head=xh)
 
 def page404():
     body = f'<div class="wrap nf"><h1>404</h1><p>Mochi ate this page! 🍕 / 這一頁被 Mochi 吃掉了！</p><p><a class="btn dl" href="{u("en")}">Home</a> <a class="btn ghost" href="{u("zh")}">首頁</a></p></div>'
@@ -314,7 +322,21 @@ def main():
             alts = "".join(f'<xhtml:link rel="alternate" hreflang="{HL[l]}" href="{absu(l, path)}"/>' for l in LANGS)
             urls += f"<url><loc>{absu(lang, path)}</loc><lastmod>{today}</lastmod>{alts}</url>\n"
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}</urlset>\n')
-    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}{PFX}/sitemap.xml\n")
+    vids = ""
+    for slug, ep in EPS.items():
+        vid = ep.get("youtube_id")
+        if not (vid and CAT.get(slug, {}).get("page")): continue
+        for lang in LANGS:
+            c = ep[lang]; d = seo_desc(c)
+            ttl = f"{c['quick_q']} Explained Video" if lang == "en" else f"{c['quick_q']}解說影片"
+            m = re.match(r"PT(?:(\d+)M)?(?:(\d+)S)?", ep["duration"]); dur = int(m.group(1) or 0) * 60 + int(m.group(2) or 0)
+            vids += (f"<url><loc>{absu(lang, 'episodes/' + slug + '/')}</loc><video:video>"
+                     f"<video:thumbnail_loc>{aasset('img/' + ep['thumb'])}</video:thumbnail_loc><video:title>{E(ttl)}</video:title>"
+                     f"<video:description>{E(d[:2000])}</video:description><video:player_loc>https://www.youtube.com/embed/{vid}</video:player_loc>"
+                     f"<video:duration>{dur}</video:duration><video:publication_date>{ep['upload_date']}</video:publication_date>"
+                     f"<video:family_friendly>yes</video:family_friendly></video:video></url>\n")
+    write("video-sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n{vids}</urlset>\n')
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}{PFX}/sitemap.xml\nSitemap: {BASE}{PFX}/video-sitemap.xml\n")
     write(".nojekyll", "")
     if "--pdf" in sys.argv:
         import worksheet; worksheet.render_all(EPS, os.path.join(DIST, "assets", "worksheets"))

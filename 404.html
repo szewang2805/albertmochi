@@ -50,7 +50,7 @@ document.querySelectorAll('.yt-lite[data-id]').forEach(function(el){
 });
 document.querySelectorAll('a.seek').forEach(function(a){
   a.addEventListener('click',function(e){
-    var el=document.querySelector('.yt-lite[data-id]'); if(!el) return; e.preventDefault(); el.dataset.start=a.dataset.t; el.click();
+    var f=document.querySelector('.player iframe'); if(!f) return; e.preventDefault(); f.src=f.src.split('?')[0]+'?rel=0&autoplay=1&start='+a.dataset.t;
     document.querySelector('.player').scrollIntoView({behavior:'smooth'});
   });
 });
