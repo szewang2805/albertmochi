@@ -1,119 +1,129 @@
-"""Printable A4 worksheets (HTML -> PDF with headless Chrome)."""
-import os, random, html
+"""Science worksheets (A4, 5 pages) -> PDF with headless Chrome.
+
+Each episode module defines EP["ws"] = {"hero": "img.webp", "search": "...", "en": {...}, "zh": {...}}.
+Per language:
+  title, mc: [(question, [4 options], answer_index)], tf: [(statement, True/False, correction_or_None)],
+  sort: {"title","ins","corner","cols":[...],"rows":[...],"key":[[col indexes] per row]},
+  think: [(question, model_answer)], draw: {"title","ins","labels":[...]},
+  exp: {"title","goal","safety","materials":[...],"steps":[...],"predict","observe","explain","result"}
+"""
+import os, html
 E = html.escape
 ROOT = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(ROOT, "src")
-TASTES = ["sweet", "salty", "sour", "bitter", "umami"]
-ZH = {"sweet": "甜", "salty": "鹹", "sour": "酸", "bitter": "苦", "umami": "鮮"}
 
-def T(lang, en, zh):
-    return E(en) if lang == "en" else f'{E(en)}<span class="zh">{E(zh)}</span>'
+L = {
+ "en": {"name": "Name", "date": "Date", "sheet": "Albert & Mochi Science Worksheet", "A": "Science check", "Ai": "Choose the best answer. Colour in the circle.",
+        "B": "True or false? Fix it!", "Bi": "Circle T or F. If it's false, write the correct fact on the line.", "D": "Think like a scientist",
+        "Di": "Explain in your own words. Use what you learned in the video.", "F": "Hands-on experiment", "goal": "Question",
+        "safety": "Safety", "mat": "You need", "steps": "What to do", "pred": "1. Predict", "obs": "2. Observe", "expl": "3. Explain", "key": "ANSWER KEY",
+        "keyi": "For parents and teachers. Accept any answer that shows good scientific thinking.", "result": "What should happen", "free": "Free for home & classroom use",
+        "watch": "Watch the video: search “Albert & Mochi {s}” on YouTube."},
+ "zh": {"name": "姓名", "date": "日期", "sheet": "Albert & Mochi 科學工作紙", "A": "科學小測", "Ai": "選出最適當的答案，把圓圈填滿。",
+        "B": "是非題：改正錯處！", "Bi": "圈出「對」或「錯」。如果是錯的，在橫線上寫出正確的事實。", "D": "像科學家一樣思考",
+        "Di": "用自己的話解釋，運用影片中學到的知識。", "F": "動手實驗", "goal": "探究問題",
+        "safety": "安全提示", "mat": "需要材料", "steps": "步驟", "pred": "1. 預測", "obs": "2. 觀察", "expl": "3. 解釋", "key": "答案",
+        "keyi": "給家長及老師參考。只要答案顯示合理的科學思考，均可接受。", "result": "預期結果", "free": "家庭及課堂免費使用",
+        "watch": "觀看影片：在 YouTube 搜尋「Albert & Mochi {s}」。"},
+}
+TF = {"en": ("T", "F"), "zh": ("對", "錯")}
 
 CSS = """
 @font-face{font-family:LG;src:url(file://%(src)s/fonts/LuckiestGuy.woff2)}
 @font-face{font-family:FR;src:url(file://%(src)s/fonts/Fredoka.woff2);font-weight:300 700}
 @page{size:A4;margin:12mm 13mm}
 *{box-sizing:border-box}
-body{font:11.5pt/1.38 FR,"Noto Sans CJK HK",sans-serif;color:#22203a;margin:0}
+body{font:11.5pt/1.4 FR,"Noto Sans CJK HK",sans-serif;color:#22203a;margin:0}
 .page{page-break-after:always;position:relative;height:271mm;overflow:hidden;display:flex;flex-direction:column}
 .page:last-child{page-break-after:auto}
 .hd{display:flex;align-items:center;gap:12px;border-bottom:4px solid #22203a;padding-bottom:8px;margin-bottom:10px}
-.hd img.ic{width:48px;height:48px;border-radius:50%%;border:3px solid #ffd23f}
-.hd h1{font:22pt LG,"Noto Sans CJK HK";margin:0;line-height:1.05}
-.hd .sub{font-size:10pt;color:#6d6a85}
-.nm{display:flex;gap:18px;margin:6px 0 12px;font-weight:600}.nm span{flex:1;border-bottom:2px solid #999;padding-bottom:2px}
-h2{font:14pt LG,"Noto Sans CJK HK";margin:10px 0 4px;color:#22203a;display:flex;align-items:center;gap:8px}
-h2 .n{background:#ff9a3c;color:#fff;border-radius:50%%;width:28px;height:28px;display:inline-grid;place-items:center;font-size:13pt;border:2px solid #22203a}
+.hd img.ic{width:46px;height:46px;border-radius:50%%;border:3px solid #ffd23f}
+.hd h1{font:20pt LG,"Noto Sans CJK HK";margin:0;line-height:1.1}
+.zh .hd h1{font-weight:900}
+.hd .sub{font-size:9.5pt;color:#6d6a85}
+.nm{display:flex;gap:18px;margin:4px 0 10px;font-weight:600}.nm span{flex:1;border-bottom:2px solid #999;padding-bottom:2px}
+h2{font:14pt LG,"Noto Sans CJK HK";margin:10px 0 4px;display:flex;align-items:center;gap:8px}
+.zh h2{font-weight:900}
+h2 .n{background:#18b28a;color:#fff;border-radius:50%%;width:27px;height:27px;display:inline-grid;place-items:center;font-size:12.5pt;border:2px solid #22203a;font-family:LG;flex:none}
 .ins{font-size:10.5pt;color:#555;margin:0 0 8px}
-.zh{display:block;font-size:.86em;color:#6d6a85;font-family:"Noto Sans CJK HK",sans-serif}
-.match{display:grid;grid-template-columns:1fr 70px 1.7fr;row-gap:8px;align-items:center}
-.match .w{font-weight:700;border:2px solid #22203a;border-radius:10px;padding:4px 10px;background:#eafff3}
-.match .d{border:2px dashed #999;border-radius:10px;padding:4px 10px}
-.dot{width:10px;height:10px;border-radius:50%%;background:#22203a;display:inline-block}
-.bank{display:flex;gap:10px;flex-wrap:wrap;border:2px solid #22203a;border-radius:10px;padding:6px 10px;background:#fff4c2;margin-bottom:8px;font-weight:700}
-.bl li{margin:8px 0}
-.line{display:inline-block;min-width:110px;border-bottom:2px solid #22203a}
-.mc li{margin:0 0 6px}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;margin-top:3px}
+.hero{width:100%%;height:50mm;object-fit:cover;border-radius:12px;border:3px solid #22203a;margin-bottom:4px}
+.mc li{margin:0 0 9px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;margin-top:3px}
 .opts span::before{content:"◯ ";font-size:11pt}
-.tf td{padding:4px 8px;border-bottom:1px solid #ddd}
-.tf .b{white-space:nowrap;font-weight:700}
+.tf li{margin:0 0 10px}.tf .row{display:flex;justify-content:space-between;gap:10px}.tf .b{white-space:nowrap;font-weight:700}
+.line{border-bottom:2px solid #bbb;height:24px}
 table{border-collapse:collapse;width:100%%}
-.ord td{padding:4px 8px;border-bottom:1px solid #ddd}.ord .box{width:38px;height:30px;border:2px solid #22203a;border-radius:8px}
-.taste th,.taste td{border:2px solid #22203a;padding:3px;text-align:center}.taste th{background:#1d1b4b;color:#fff;font-weight:600}
-.taste td:first-child{text-align:left;font-weight:700;padding-left:10px}
-.draw{display:flex;gap:18px;align-items:flex-start}
-.pz.box{border-radius:14px;border-color:#22203a;background:#fff;box-shadow:none}
-.pz{width:80mm;height:80mm;border-radius:50%%;border:6px solid #d99a4e;background:#fff8e6;flex:none;box-shadow:inset 0 0 0 10px #ffe2a6}
-.wl{flex:1}.wl .l{border-bottom:2px solid #999;height:26px}
+.sort th,.sort td{border:2px solid #22203a;padding:5px;text-align:center}.sort th{background:#1d1b4b;color:#fff;font-weight:600}
+.sort td:first-child{text-align:left;font-weight:600;padding-left:10px}
+.think li{margin:0 0 6px}.think .line{height:26px}
+.box{border:3px solid #22203a;border-radius:14px;background:#fff;flex:1;min-height:60mm}
+.draw{display:flex;gap:16px;align-items:stretch;flex:1;margin-bottom:8px}
+.lbl{width:62mm}.lbl p{margin:6px 0 0;font-weight:700}.lbl .line{height:22px}
+.exp{background:#eafff3;border:2px solid #18b28a;border-radius:12px;padding:8px 12px;margin-bottom:8px}
+.exp b{color:#0d7a5d}
+.cols{display:grid;grid-template-columns:1fr 1.5fr;gap:14px}
+.exp ul,.exp ol{margin:4px 0;padding-left:20px}
+.pob{border:2px dashed #888;border-radius:12px;padding:8px 12px;margin-bottom:8px}
+.pob h3{margin:0 0 4px;font:13pt LG,"Noto Sans CJK HK"}
+.zh .pob h3{font-weight:900}
+.safety{background:#fff4c2;border:2px solid #e0b100;border-radius:10px;padding:5px 10px;font-size:10pt;margin-bottom:8px}
 .ft{margin-top:auto;font-size:8.5pt;color:#888;display:flex;justify-content:space-between;border-top:1px solid #ddd;padding-top:4px}
-.hero{width:100%%;height:52mm;object-fit:cover;border-radius:12px;border:3px solid #22203a;margin-bottom:6px}
-.key{columns:2;column-gap:24px;font-size:11.5pt}.key h3{font:13pt LG;margin:10px 0 4px;break-after:avoid}
-.key p,.key li{margin:2px 0}
-.stamp{position:absolute;right:0;top:64px;transform:rotate(6deg);background:#ffd23f;border:3px solid #22203a;border-radius:12px;padding:4px 12px;font:12pt LG}
+.key{columns:2;column-gap:22px;font-size:10.5pt}.key h3{font:12pt LG,"Noto Sans CJK HK";margin:8px 0 3px;break-after:avoid}
+.zh .key h3{font-weight:900}
+.key p,.key li{margin:2px 0}.key ol,.key ul{padding-left:18px;margin:2px 0}
+.stamp{position:absolute;right:0;top:64px;transform:rotate(6deg);background:#ffd23f;border:3px solid #22203a;border-radius:12px;padding:4px 12px;font:12pt LG,"Noto Sans CJK HK"}
 """
 
+def lines(n): return '<div class="line"></div>' * n
+
+def shuffle_mc(mc, seed):
+    import random
+    out = []
+    for i, (q, opts, k) in enumerate(mc):
+        idx = list(range(len(opts))); random.Random(f"{seed}-{i}").shuffle(idx)
+        out.append((q, [opts[j] for j in idx], idx.index(k)))
+    return out
+
 def build_html(ep, lang):
-    w = ep["worksheet"]; slug = ep["slug"]
-    vocab = dict(ep["en"]["vocab"]); vzh = dict(ep["zh"]["vocab"])
-    rnd = random.Random(slug); defs = w["match"][:]; rnd.shuffle(defs)
+    W = ep["ws"]; w = dict(W[lang]); t = L[lang]; a, b = TF[lang]
+    w["mc"] = shuffle_mc(w["mc"], W["slug"])
     ic = f"file://{SRC}/img/icon-192.png"
-    title = E(w["title"]) + (f'<span class="zh" style="font-size:11pt">{E(w["zh_title"])}</span>' if lang == "zh" else "")
-    foot = f'<div class="ft"><span>Albert &amp; Mochi · {E(w["title"])}</span><span>Free for home &amp; classroom use · szewang2805.github.io/albertmochi</span></div>'
-    head = f'<div class="hd"><img class="ic" src="{ic}"><div><h1>{title}</h1><div class="sub">Albert &amp; Mochi Worksheet · Ages 6–12</div></div></div>'
-    p1 = f"""<div class="page">{head}
-<div class="nm"><span>Name{'／姓名' if lang == 'zh' else ''}:</span><span>Date{'／日期' if lang == 'zh' else ''}:</span></div>
-<img class="hero" src="file://{SRC}/img/{w.get('hero', 'hp-s4.webp')}">
-<h2><span class="n">A</span> {T(lang, "Word match", "生字配對")}</h2>
-<p class="ins">{T(lang, "Draw a line from each word to its meaning.", "把每個英文生字連到正確的意思。")}</p>
-<div class="match">""" + "".join(
-        f'<div class="w">{E(a)} <span class="dot" style="float:right;margin-top:7px"></span></div><div></div><div class="d"><span class="dot"></span> {E(vocab[b])}{("<span class=zh>" + E(vzh[b]) + "</span>") if lang == "zh" else ""}</div>'
-        for a, b in zip(w["match"], defs)) + f"""</div>
-{foot}</div><div class="page">{head}<h2><span class="n">B</span> {T(lang, "Fill in the blanks", "填充")}</h2>
-<p class="ins">{T(lang, "Use the words in the box.", "從方框中選出正確的字。")}</p>
-<div class="bank">{''.join('<span>' + E(b) + '</span>' for b in w['bank'])}</div>
-<ol class="bl">""" + "".join(f'<li>{E(s).replace("____", "<span class=line></span>")}</li>' for s, _ in w["blanks"]) + "</ol>"
-    L = "ABCD"
-    p2 = f"""
-<h2><span class="n">C</span> {T(lang, "Choose the best answer", "選擇題")}</h2>
-<p class="ins">{T(lang, "Colour in the circle next to the correct answer.", "把正確答案旁的圓圈填滿。")}</p>
-<ol class="mc">""" + "".join(f'<li><b>{E(q)}</b><div class="opts">{"".join("<span>" + E(o) + "</span>" for o in opts)}</div></li>' for q, opts, _ in w["mc"]) + f"""</ol>{foot}</div><div class="page">{head}
-<h2><span class="n">D</span> {T(lang, "True or false?", "是非題")}</h2>
-<p class="ins">{T(lang, "Circle T (true) or F (false).", "圈出 T（對）或 F（錯）。")}</p>
-<table class="tf">""" + "".join(f'<tr><td>{i + 1}. {E(s)}</td><td class="b">T &nbsp; / &nbsp; F</td></tr>' for i, (s, _) in enumerate(w["tf"])) + f"""</table>
-<h2><span class="n">E</span> {T(lang, "Put the story in order", "故事排序")}</h2>
-<p class="ins">{T(lang, "Write 1 to 5 in the boxes.", "在方框內寫上 1 至 5。")}</p>
-<table class="ord">""" + "".join(f'<tr><td style="width:50px"><div class="box"></div></td><td>{E(w["order"][k][0])}</td></tr>' for k in w["order_show"]) + "</table>"
-    so = w["sort"]; cr = w["create"]; op = w["opinion"]
-    th = "".join(f"<th>{E(c[0])}{('<br>' + E(c[1])) if lang == 'zh' else ''}</th>" for c in so["cols"])
-    shape = "pz" if cr.get("shape", "circle") == "circle" else "pz box"
-    labels = "".join(f'<p><b>{T(lang, a, b)}</b></p><div class="l"></div>' for a, b in cr["labels"])
-    stem = E(op["stem"]).replace("____", '<span class="line" style="min-width:200px"></span>', 1).replace("____", '<span class="line" style="min-width:300px"></span>')
-    p3 = f"""
-<h2><span class="n">F</span> {T(lang, *so["title"])}</h2>
-<p class="ins">{T(lang, *so["ins"])}</p>
-<table class="taste"><tr><th>{T(lang, *so.get("corner", ("Item", "項目")))}</th>{th}</tr>""" + "".join(f'<tr><td>{E(r)}</td>{"<td></td>" * len(so["cols"])}</tr>' for r in so["rows"]) + f"""</table>
-{foot}</div><div class="page">{head}<h2><span class="n">G</span> {T(lang, *cr["title"])}</h2>
-<p class="ins">{T(lang, *cr["ins"])}</p>
-<div class="draw"><div class="{shape}"></div><div class="wl">{labels}</div></div>
-<h2><span class="n">H</span> {T(lang, "Your opinion", "你的意見")}</h2>
-<p class="ins">{T(lang, *op["ins"])}</p>
-<p>{stem}</p>
-<div class="wl"><div class="l"></div><div class="l"></div></div>
-{foot}</div>"""
-    ans_m = "".join(f"<li>{E(a)} – {E(vocab[a])}</li>" for a in w["match"])
-    ans_b = "".join(f"<li>{E(a)}</li>" for _, a in w["blanks"])
-    ans_c = "".join(f"<li>{L[k]}. {E(opts[k])}</li>" for _, opts, k in w["mc"])
-    ans_d = "".join(f"<li>{'T' if v else 'F'}</li>" for _, v in w["tf"])
-    ans_e = "".join(f"<li>{w['order'][k][1]}</li>" for k in w["order_show"])
-    ans_f = "".join(f"<li>{E(r)}: {', '.join(so['key'][r])}</li>" for r in so["rows"]) if so.get("key") else "<li>Open answers</li>"
-    p4 = f"""<div class="page">{head}<div class="stamp">ANSWER KEY</div>
-<p class="ins">{T(lang, "For parents and teachers. Parts G and H are open answers.", "給家長及老師參考。G 和 H 部分沒有標準答案。")}</p>
-<div class="key"><h3>A. Word match</h3><ol>{ans_m}</ol><h3>B. Fill in the blanks</h3><ol>{ans_b}</ol>
-<h3>C. Multiple choice</h3><ol>{ans_c}</ol><h3>D. True or false</h3><ol>{ans_d}</ol>
-<h3>E. Story order (top to bottom)</h3><ol>{ans_e}</ol><h3>F. {E(so["title"][0])} (suggested)</h3><ul>{ans_f}</ul></div>
-<p class="ins" style="margin-top:14px">{T(lang, f"Watch the video: search “Albert & Mochi {w['search']}” on YouTube.", f"觀看影片：在 YouTube 搜尋「Albert & Mochi {w['search']}」。")}</p>
-{foot}</div>"""
-    return f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS % {"src": SRC}}</style></head><body>{p1}{p2}{p3}{p4}</body></html>'
+    head = f'<div class="hd"><img class="ic" src="{ic}"><div><h1>{E(w["title"])}</h1><div class="sub">{t["sheet"]} · {E(ep[lang]["age"])}</div></div></div>'
+    foot = f'<div class="ft"><span>Albert &amp; Mochi · {E(w["title"])}</span><span>{t["free"]} · szewang2805.github.io/albertmochi</span></div>'
+    def sec(n, title, ins=""): return f'<h2><span class="n">{n}</span> {E(title)}</h2>' + (f'<p class="ins">{E(ins)}</p>' if ins else "")
+    p1 = (f'<div class="page">{head}<div class="nm"><span>{t["name"]}:</span><span>{t["date"]}:</span></div>'
+          f'<img class="hero" src="file://{SRC}/img/{W["hero"]}">{sec("A", t["A"], t["Ai"])}<ol class="mc">'
+          + "".join(f'<li><b>{E(q)}</b><div class="opts">{"".join("<span>" + E(o) + "</span>" for o in opts)}</div></li>' for q, opts, _ in w["mc"])
+          + f"</ol>{foot}</div>")
+    so = w["sort"]; th = "".join(f"<th>{E(c)}</th>" for c in so["cols"])
+    p2 = (f'<div class="page">{head}{sec("B", t["B"], t["Bi"])}<ol class="tf">'
+          + "".join(f'<li><div class="row"><span>{E(s)}</span><span class="b">{a} / {b}</span></div>{lines(1)}</li>' for s, _, _ in w["tf"])
+          + f'</ol>{sec("C", so["title"], so["ins"])}<table class="sort"><tr><th>{E(so["corner"])}</th>{th}</tr>'
+          + "".join(f'<tr><td>{E(r)}</td>{"<td></td>" * len(so["cols"])}</tr>' for r in so["rows"]) + f"</table>{foot}</div>")
+    dr = w["draw"]
+    p3 = (f'<div class="page">{head}{sec("D", t["D"], t["Di"])}<ol class="think">'
+          + "".join(f'<li><b>{E(q)}</b>{lines(3)}</li>' for q, _ in w["think"])
+          + f'</ol>{sec("E", dr["title"], dr["ins"])}<div class="draw"><div class="box"></div><div class="lbl">'
+          + "".join(f"<p>{E(x)}</p>{lines(1)}" for x in dr["labels"]) + f"</div></div>{foot}</div>")
+    ex = w["exp"]
+    p4 = (f'<div class="page">{head}{sec("F", t["F"] + ": " + ex["title"])}'
+          f'<div class="exp"><p style="margin:0 0 4px"><b>{t["goal"]}:</b> {E(ex["goal"])}</p><div class="cols">'
+          f'<div><b>{t["mat"]}:</b><ul>{"".join("<li>" + E(m) + "</li>" for m in ex["materials"])}</ul></div>'
+          f'<div><b>{t["steps"]}:</b><ol>{"".join("<li>" + E(s) + "</li>" for s in ex["steps"])}</ol></div></div></div>'
+          f'<div class="safety">⚠️ <b>{t["safety"]}:</b> {E(ex["safety"])}</div>'
+          f'<div class="pob"><h3>{t["pred"]}</h3><p class="ins">{E(ex["predict"])}</p>{lines(2)}</div>'
+          f'<div class="pob"><h3>{t["obs"]}</h3><p class="ins">{E(ex["observe"])}</p>{lines(3)}</div>'
+          f'<div class="pob"><h3>{t["expl"]}</h3><p class="ins">{E(ex["explain"])}</p>{lines(2)}</div>{foot}</div>')
+    LET = "ABCD"
+    k_mc = "".join(f"<li>{LET[k]}. {E(opts[k])}</li>" for _, opts, k in w["mc"])
+    k_tf = "".join(f"<li>{a if v else b}{(' – ' + E(fix)) if (fix and not v) else ''}</li>" for _, v, fix in w["tf"])
+    k_so = "".join(f"<li>{E(r)}: {', '.join(E(so['cols'][i]) for i in ks)}</li>" for r, ks in zip(so["rows"], so["key"]))
+    k_th = "".join(f"<li>{E(ans)}</li>" for _, ans in w["think"])
+    p5 = (f'<div class="page">{head}<div class="stamp">{t["key"]}</div><p class="ins">{E(t["keyi"])}</p>'
+          f'<div class="key"><h3>A. {E(t["A"])}</h3><ol>{k_mc}</ol><h3>B. {E(t["B"])}</h3><ol>{k_tf}</ol>'
+          f'<h3>C. {E(so["title"])}</h3><ul>{k_so}</ul><h3>D. {E(t["D"])}</h3><ol>{k_th}</ol>'
+          f'<h3>F. {E(t["result"])}</h3><p>{E(ex["result"])}</p></div>'
+          f'<p class="ins" style="margin-top:12px">{E(t["watch"].format(s=W["search"]))}</p>{foot}</div>')
+    return f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS % {"src": SRC}}</style></head><body class="{lang}">{p1}{p2}{p3}{p4}{p5}</body></html>'
 
 def render_all(eps, outdir):
     from playwright.sync_api import sync_playwright
@@ -122,11 +132,10 @@ def render_all(eps, outdir):
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--allow-file-access-from-files"])
         pg = b.new_page()
         for slug, ep in eps.items():
-            if "worksheet" not in ep: continue
+            if "ws" not in ep: continue
             for lang in ("en", "zh"):
                 h = os.path.join("/tmp", f"ws_{slug}_{lang}.html"); open(h, "w", encoding="utf-8").write(build_html(ep, lang))
-                pg.goto("file://" + h); pg.wait_for_timeout(400)
-                pg.emulate_media(media="print")
+                pg.goto("file://" + h); pg.wait_for_timeout(400); pg.emulate_media(media="print")
                 over = pg.evaluate("Array.from(document.querySelectorAll('.page')).map((p,i)=>p.scrollHeight>p.clientHeight+2?i+1:0).filter(x=>x)")
                 if over: print("  OVERFLOW", slug, lang, "pages", over)
                 pg.pdf(path=os.path.join(outdir, f"{slug}-{lang}.pdf"), format="A4", print_background=True, prefer_css_page_size=True)

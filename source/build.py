@@ -21,7 +21,7 @@ E = html.escape
 UI = {
  "en": {"home": "Home", "playlists": "Playlists", "watch": "Watch on YouTube", "subscribe": "Subscribe", "switch": "中文", "all": "See all",
         "latest": "Latest episode", "soon": "Page coming soon", "worksheet": "Free worksheet", "dl": "Download worksheet (PDF)",
-        "dl_note": "Vocabulary, quiz, a hands-on activity and an answer key. Free for home and classroom use.",
+        "dl_note": "Science quiz, true-or-false, sorting, think-like-a-scientist questions, a hands-on experiment and an answer key. Free for home and classroom use.",
         "quick": "Quick answer", "chapters": "Chapters", "vocab": "Key words", "word": "Word", "meaning": "Meaning",
         "talk": "Talk about it", "talk_note": "Questions for parents and teachers to discuss after watching.",
         "faq": "Frequently asked questions", "sources": "Sources", "related": "Watch next", "episodes": "episodes",
@@ -30,7 +30,7 @@ UI = {
         "ep_word": "Episode", "play": "Play video"},
  "zh": {"home": "首頁", "playlists": "播放清單", "watch": "在 YouTube 觀看", "subscribe": "訂閱", "switch": "English", "all": "查看全部",
         "latest": "最新一集", "soon": "頁面即將推出", "worksheet": "免費工作紙", "dl": "下載工作紙（PDF）",
-        "dl_note": "包括生字、選擇題、動手活動及答案頁，家庭及課堂均可免費使用。",
+        "dl_note": "包括科學小測、是非題、分類、科學思考題、動手實驗及答案頁，家庭及課堂均可免費使用。",
         "quick": "快速答案", "chapters": "章節", "vocab": "重點英文生字", "word": "英文", "meaning": "中文意思",
         "talk": "親子／課堂討論", "talk_note": "看完影片後，家長和老師可以和小朋友討論以下問題。",
         "faq": "常見問題", "sources": "資料來源", "related": "延伸觀看", "episodes": "集",
@@ -56,6 +56,9 @@ def load_episodes():
         eps[m.EP["slug"]] = m.EP
     return eps
 EPS = load_episodes()
+for _f in sorted(glob.glob(os.path.join(ROOT, "ws", "*.py"))):
+    _sp = importlib.util.spec_from_file_location("ws_" + os.path.basename(_f)[:-3], _f); _m = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_m)
+    if _m.WS["slug"] in EPS: EPS[_m.WS["slug"]]["ws"] = _m.WS
 for _c in S["catalog"]: _c["page"] = _c["slug"] in EPS
 CAT = {c["slug"]: c for c in S["catalog"]}
 PL = {p["id"]: p for p in S["playlists"]}
@@ -229,7 +232,7 @@ def episode_page(lang, ep):
   <div class="ws-ic">📄</div>
   <div><h2>{t['worksheet']}: {KW}</h2><p>{E(t['dl_note'])}</p>
   <a class="btn dl" href="{asset('worksheets/' + slug + '-' + lang + '.pdf')}" download>⬇ {t['dl']}</a>
-  {f'<a class="btn ghost" href="{asset("worksheets/" + slug + "-" + ("zh" if lang == "en" else "en") + ".pdf")}" download>{"中英對照版" if lang == "en" else "English-only version"}</a>'}</div>
+  {f'<a class="btn ghost" href="{asset("worksheets/" + slug + "-" + ("zh" if lang == "en" else "en") + ".pdf")}" download>{"中文版" if lang == "en" else "English version"}</a>'}</div>
 </aside>"""
     art = ""
     for i, s in enumerate(c["sections"]):
