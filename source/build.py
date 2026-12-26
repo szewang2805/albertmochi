@@ -196,8 +196,16 @@ def crumbs_ld(lang, items):
 def secs(ts):
     p = [int(x) for x in ts.split(":")]; return p[0] * 60 + p[1]
 
+def seo_desc(c):
+    """SEO description = the question + the quick answer (plain text)."""
+    import re
+    a = re.sub(r"<[^>]+>", "", c["quick_a"]).strip()
+    return f"{c['quick_q']} {a}" if lang_space(c) else f"{c['quick_q']}{a}"
+def lang_space(c):
+    return not any("\u4e00" <= ch <= "\u9fff" for ch in c["quick_q"])
+
 def episode_page(lang, ep):
-    t = UI[lang]; c = ep[lang]; slug = ep["slug"]; path = f"episodes/{slug}/"; p0 = PL[ep["playlists"][0]]
+    t = UI[lang]; c = dict(ep[lang]); c["description"] = seo_desc(c); slug = ep["slug"]; path = f"episodes/{slug}/"; p0 = PL[ep["playlists"][0]]
     vid = ep.get("youtube_id")
     thumb = asset("img/" + ep["thumb"]); athumb = aasset("img/" + ep["thumb"])
     if vid:
