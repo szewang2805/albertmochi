@@ -42,13 +42,14 @@ table{border-collapse:collapse;width:100%%}
 .taste th,.taste td{border:2px solid #22203a;padding:3px;text-align:center}.taste th{background:#1d1b4b;color:#fff;font-weight:600}
 .taste td:first-child{text-align:left;font-weight:700;padding-left:10px}
 .draw{display:flex;gap:18px;align-items:flex-start}
+.pz.box{border-radius:14px;border-color:#22203a;background:#fff;box-shadow:none}
 .pz{width:80mm;height:80mm;border-radius:50%%;border:6px solid #d99a4e;background:#fff8e6;flex:none;box-shadow:inset 0 0 0 10px #ffe2a6}
 .wl{flex:1}.wl .l{border-bottom:2px solid #999;height:26px}
 .ft{margin-top:auto;font-size:8.5pt;color:#888;display:flex;justify-content:space-between;border-top:1px solid #ddd;padding-top:4px}
 .hero{width:100%%;height:52mm;object-fit:cover;border-radius:12px;border:3px solid #22203a;margin-bottom:6px}
 .key{columns:2;column-gap:24px;font-size:11.5pt}.key h3{font:13pt LG;margin:10px 0 4px;break-after:avoid}
 .key p,.key li{margin:2px 0}
-.stamp{position:absolute;right:0;top:0;transform:rotate(6deg);background:#ffd23f;border:3px solid #22203a;border-radius:12px;padding:4px 12px;font:12pt LG}
+.stamp{position:absolute;right:0;top:64px;transform:rotate(6deg);background:#ffd23f;border:3px solid #22203a;border-radius:12px;padding:4px 12px;font:12pt LG}
 """
 
 def build_html(ep, lang):
@@ -57,11 +58,11 @@ def build_html(ep, lang):
     rnd = random.Random(slug); defs = w["match"][:]; rnd.shuffle(defs)
     ic = f"file://{SRC}/img/icon-192.png"
     title = E(w["title"]) + (f'<span class="zh" style="font-size:11pt">{E(w["zh_title"])}</span>' if lang == "zh" else "")
-    foot = f'<div class="ft"><span>Albert &amp; Mochi · {E(w["title"])}</span><span>Free for home &amp; classroom use · albertandmochi</span></div>'
+    foot = f'<div class="ft"><span>Albert &amp; Mochi · {E(w["title"])}</span><span>Free for home &amp; classroom use · szewang2805.github.io/albertmochi</span></div>'
     head = f'<div class="hd"><img class="ic" src="{ic}"><div><h1>{title}</h1><div class="sub">Albert &amp; Mochi Worksheet · Ages 6–12</div></div></div>'
     p1 = f"""<div class="page">{head}
 <div class="nm"><span>Name{'／姓名' if lang == 'zh' else ''}:</span><span>Date{'／日期' if lang == 'zh' else ''}:</span></div>
-<img class="hero" src="file://{SRC}/img/hp-s4.webp">
+<img class="hero" src="file://{SRC}/img/{w.get('hero', 'hp-s4.webp')}">
 <h2><span class="n">A</span> {T(lang, "Word match", "生字配對")}</h2>
 <p class="ins">{T(lang, "Draw a line from each word to its meaning.", "把每個英文生字連到正確的意思。")}</p>
 <div class="match">""" + "".join(
@@ -82,20 +83,21 @@ def build_html(ep, lang):
 <h2><span class="n">E</span> {T(lang, "Put the story in order", "故事排序")}</h2>
 <p class="ins">{T(lang, "Write 1 to 5 in the boxes.", "在方框內寫上 1 至 5。")}</p>
 <table class="ord">""" + "".join(f'<tr><td style="width:50px"><div class="box"></div></td><td>{E(w["order"][k][0])}</td></tr>' for k in w["order_show"]) + "</table>"
-    th = "".join(f"<th>{t}{('<br>' + ZH[t]) if lang == 'zh' else ''}</th>" for t in TASTES)
+    so = w["sort"]; cr = w["create"]; op = w["opinion"]
+    th = "".join(f"<th>{E(c[0])}{('<br>' + E(c[1])) if lang == 'zh' else ''}</th>" for c in so["cols"])
+    shape = "pz" if cr.get("shape", "circle") == "circle" else "pz box"
+    labels = "".join(f'<p><b>{T(lang, a, b)}</b></p><div class="l"></div>' for a, b in cr["labels"])
+    stem = E(op["stem"]).replace("____", '<span class="line" style="min-width:200px"></span>', 1).replace("____", '<span class="line" style="min-width:300px"></span>')
     p3 = f"""
-<h2><span class="n">F</span> {T(lang, "Taste detective", "味道偵探")}</h2>
-<p class="ins">{T(lang, "Which tastes does each food have? Tick (✓) the boxes. Some foods have more than one! Ask a grown-up if you want to do a real taste test.", "每種食物有甚麼味道？在方格內打 ✓，有些食物不只一種味道！想真的試味道，請先問大人。")}</p>
-<table class="taste"><tr><th>Food</th>{th}</tr>""" + "".join(f'<tr><td>{E(f)}</td>{"<td></td>" * 5}</tr>' for f in w["taste_foods"]) + f"""</table>
-{foot}</div><div class="page">{head}<h2><span class="n">G</span> {T(lang, "Invent your own pizza!", "發明你的披薩！")}</h2>
-<p class="ins">{T(lang, "Just like Sam in 1962: draw your toppings, then answer the questions.", "像 1962 年的 Sam 一樣：畫出你的配料，然後回答問題。")}</p>
-<div class="draw"><div class="pz"></div><div class="wl">
-<p><b>{T(lang, "My pizza is called:", "我的披薩名字：")}</b></p><div class="l"></div>
-<p><b>{T(lang, "My toppings are:", "我的配料：")}</b></p><div class="l"></div><div class="l"></div>
-<p><b>{T(lang, "It tastes (sweet / salty / sour / bitter / umami):", "它的味道（甜／鹹／酸／苦／鮮）：")}</b></p><div class="l"></div></div></div>
+<h2><span class="n">F</span> {T(lang, *so["title"])}</h2>
+<p class="ins">{T(lang, *so["ins"])}</p>
+<table class="taste"><tr><th>{T(lang, *so.get("corner", ("Item", "項目")))}</th>{th}</tr>""" + "".join(f'<tr><td>{E(r)}</td>{"<td></td>" * len(so["cols"])}</tr>' for r in so["rows"]) + f"""</table>
+{foot}</div><div class="page">{head}<h2><span class="n">G</span> {T(lang, *cr["title"])}</h2>
+<p class="ins">{T(lang, *cr["ins"])}</p>
+<div class="draw"><div class="{shape}"></div><div class="wl">{labels}</div></div>
 <h2><span class="n">H</span> {T(lang, "Your opinion", "你的意見")}</h2>
-<p class="ins">{T(lang, "Team pineapple or team no pineapple? Write two sentences. Remember: it's an opinion, so there's no wrong answer!", "你是菠蘿派還是反菠蘿派？用英文寫兩句。這是意見，沒有錯的答案！")}</p>
-<p>I am team <span class="line" style="min-width:200px"></span> because <span class="line" style="min-width:330px"></span></p>
+<p class="ins">{T(lang, *op["ins"])}</p>
+<p>{stem}</p>
 <div class="wl"><div class="l"></div><div class="l"></div></div>
 {foot}</div>"""
     ans_m = "".join(f"<li>{E(a)} – {E(vocab[a])}</li>" for a in w["match"])
@@ -103,13 +105,13 @@ def build_html(ep, lang):
     ans_c = "".join(f"<li>{L[k]}. {E(opts[k])}</li>" for _, opts, k in w["mc"])
     ans_d = "".join(f"<li>{'T' if v else 'F'}</li>" for _, v in w["tf"])
     ans_e = "".join(f"<li>{w['order'][k][1]}</li>" for k in w["order_show"])
-    ans_f = "".join(f"<li>{E(f)}: {', '.join(w['taste_key'][f])}</li>" for f in w["taste_foods"])
+    ans_f = "".join(f"<li>{E(r)}: {', '.join(so['key'][r])}</li>" for r in so["rows"]) if so.get("key") else "<li>Open answers</li>"
     p4 = f"""<div class="page">{head}<div class="stamp">ANSWER KEY</div>
 <p class="ins">{T(lang, "For parents and teachers. Parts G and H are open answers.", "給家長及老師參考。G 和 H 部分沒有標準答案。")}</p>
 <div class="key"><h3>A. Word match</h3><ol>{ans_m}</ol><h3>B. Fill in the blanks</h3><ol>{ans_b}</ol>
 <h3>C. Multiple choice</h3><ol>{ans_c}</ol><h3>D. True or false</h3><ol>{ans_d}</ol>
-<h3>E. Story order (top to bottom)</h3><ol>{ans_e}</ol><h3>F. Taste detective (suggested)</h3><ul>{ans_f}</ul></div>
-<p class="ins" style="margin-top:14px">{T(lang, "Watch the video: search “Albert & Mochi Hawaiian pizza” on YouTube.", "觀看影片：在 YouTube 搜尋「Albert & Mochi Hawaiian pizza」。")}</p>
+<h3>E. Story order (top to bottom)</h3><ol>{ans_e}</ol><h3>F. {E(so["title"][0])} (suggested)</h3><ul>{ans_f}</ul></div>
+<p class="ins" style="margin-top:14px">{T(lang, f"Watch the video: search “Albert & Mochi {w['search']}” on YouTube.", f"觀看影片：在 YouTube 搜尋「Albert & Mochi {w['search']}」。")}</p>
 {foot}</div>"""
     return f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS % {"src": SRC}}</style></head><body>{p1}{p2}{p3}{p4}</body></html>'
 

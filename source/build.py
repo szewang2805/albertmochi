@@ -56,6 +56,7 @@ def load_episodes():
         eps[m.EP["slug"]] = m.EP
     return eps
 EPS = load_episodes()
+for _c in S["catalog"]: _c["page"] = _c["slug"] in EPS
 CAT = {c["slug"]: c for c in S["catalog"]}
 PL = {p["id"]: p for p in S["playlists"]}
 
@@ -220,7 +221,7 @@ def episode_page(lang, ep):
     talk = "".join(f"<li>{E(q)}</li>" for q in c["talk"])
     faq = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in c["faq"])
     srcs = ep["en"]["sources"]
-    src = "".join(f'<li><a href="{E(h)}" rel="noopener" target="_blank">{E(n)}</a></li>' for n, h in srcs)
+    src = "".join((f'<li><a href="{E(h)}" rel="noopener" target="_blank">{E(n)}</a></li>' if h else f"<li>{E(n)}</li>") for n, h in srcs)
     rel = "".join(card(lang, CAT[r]) for r in ep.get("related", []) if r in CAT)
     tags = "".join(f'<a class="tag" style="--c:{PL[p]["color"]}" href="{u(lang, "playlists/" + p + "/")}">{PL[p]["emoji"]} {E(PL[p][lang]["name"])}</a>' for p in ep["playlists"])
     body = f"""<div class="wrap ep">
