@@ -135,3 +135,4 @@ h2{font-size:1.45rem}
 
 .h1-sub{display:block;font-size:.55em;color:#ff7a1a;margin-top:6px}
 .kw-intro{background:#fff;border-left:6px solid var(--mint);border-radius:10px;padding:10px 14px}
+.faq .qa{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:12px 16px;margin:10px 0}.faq .qa h3{font-size:1.05rem;margin:0 0 4px}.faq .qa p{margin:0}

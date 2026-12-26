@@ -221,7 +221,9 @@ def episode_page(lang, ep):
     intro = (f"<p class=\"kw-intro\"><strong>{kwq}</strong> In this explained video for kids, Albert and Mochi answer the question “{KW}” step by step. Below you'll find the full answer, key words, discussion questions, FAQs and a free worksheet for “{KW}”.</p>"
              if lang == "en" else
              f"<p class=\"kw-intro\"><strong>{kwq}</strong>在這部解說影片中，Albert 和 Mochi 一步一步解答「{KW}」這個問題。下面有完整答案、重點生字、討論問題、常見問題，以及關於「{KW}」的免費工作紙。</p>")
-    faq_items = [(c["quick_q"], re.sub(r"<[^>]+>", "", c["quick_a"]).strip())] + list(c["faq"]); slug = ep["slug"]; path = f"episodes/{slug}/"; p0 = PL[ep["playlists"][0]]
+    faq_items = [(c["quick_q"], re.sub(r"<[^>]+>", "", c["quick_a"]).strip())] + list(c["faq"])
+    if ep.get("ws"): faq_items += [(q, a) for q, a in ep["ws"][lang]["think"]]   # science "why" questions from the worksheet
+    _seen = set(); faq_items = [x for x in faq_items if not (x[0] in _seen or _seen.add(x[0]))]; slug = ep["slug"]; path = f"episodes/{slug}/"; p0 = PL[ep["playlists"][0]]
     vid = ep.get("youtube_id")
     thumb = asset("img/" + ep["thumb"]); athumb = aasset("img/" + ep["thumb"])
     if vid:
@@ -244,7 +246,7 @@ def episode_page(lang, ep):
         if i == 2: art += ws.replace('class="ws-box"', 'class="ws-box mid"')
     vocab = "".join(f"<tr><td><b>{E(w)}</b></td><td>{E(m)}</td></tr>" for w, m in c["vocab"])
     talk = "".join(f"<li>{E(q)}</li>" for q in c["talk"])
-    faq = "".join(f"<details{' open' if i == 0 else ''}><summary>{E(q)}</summary><p>{E(a)}</p></details>" for i, (q, a) in enumerate(faq_items))
+    faq = "".join(f'<div class="qa"><h3>{E(q)}</h3><p>{E(a)}</p></div>' for q, a in faq_items)
     srcs = ep["en"]["sources"]
     src = "".join((f'<li><a href="{E(h)}" rel="noopener" target="_blank">{E(n)}</a></li>' if h else f"<li>{E(n)}</li>") for n, h in srcs)
     rel = "".join(card(lang, CAT[r]) for r in ep.get("related", []) if r in CAT)
