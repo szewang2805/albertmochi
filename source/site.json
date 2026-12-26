@@ -1,0 +1,250 @@
+{
+ "name": "Albert & Mochi",
+ "base_url": "https://szewang2805.github.io",
+ "path_prefix": "/albertmochi",
+ "youtube_channel": "https://www.youtube.com/@AlbertAndMochi",
+ "tagline": {
+  "en": "Fun science, space and history videos for curious kids, with free worksheets.",
+  "zh": "為好奇的小朋友而設的科學、太空與歷史動畫，附免費工作紙。"
+ },
+ "playlists": [
+  {
+   "id": "space",
+   "emoji": "🚀",
+   "color": "#5b6cff",
+   "en": {
+    "name": "Space & Rockets",
+    "desc": "Stars, Mars, the Moon, rockets and the biggest questions about the universe."
+   },
+   "zh": {
+    "name": "太空與火箭",
+    "desc": "星星、火星、月球、火箭，以及宇宙最大的謎題。"
+   }
+  },
+  {
+   "id": "food",
+   "emoji": "🍕",
+   "color": "#ff8a3d",
+   "en": {
+    "name": "Food Science & Myths",
+    "desc": "The surprising science and history behind the food we eat."
+   },
+   "zh": {
+    "name": "食物科學與迷思",
+    "desc": "每天吃的食物，背後原來有這麼多科學與歷史。"
+   }
+  },
+  {
+   "id": "myths",
+   "emoji": "🧠",
+   "color": "#e5487b",
+   "en": {
+    "name": "Myth Busters",
+    "desc": "Things everybody believes... but are they true?"
+   },
+   "zh": {
+    "name": "迷思破解",
+    "desc": "人人都相信的說法，究竟是不是真的？"
+   }
+  },
+  {
+   "id": "future",
+   "emoji": "🤖",
+   "color": "#18b28a",
+   "en": {
+    "name": "Future & Technology",
+    "desc": "AI, robots, money and the big ideas shaping tomorrow."
+   },
+   "zh": {
+    "name": "未來與科技",
+    "desc": "AI、機械人、金錢，以及改變未來的大構想。"
+   }
+  },
+  {
+   "id": "holidays",
+   "emoji": "🎄",
+   "color": "#d23b3b",
+   "en": {
+    "name": "Holiday Specials",
+    "desc": "Christmas science and history, explained for kids."
+   },
+   "zh": {
+    "name": "節日特輯",
+    "desc": "聖誕節的科學與歷史，小朋友也看得懂。"
+   }
+  }
+ ],
+ "catalog": [
+  {
+   "slug": "hawaiian-pizza",
+   "page": true,
+   "playlists": [
+    "food"
+   ],
+   "thumb": "hawaiian-pizza",
+   "en": "Hawaiian Pizza Is NOT From Hawaii?!",
+   "zh": "夏威夷披薩竟然不是來自夏威夷？！"
+  },
+  {
+   "slug": "carrots-night-vision",
+   "page": false,
+   "playlists": [
+    "food",
+    "myths"
+   ],
+   "thumb": "carrots",
+   "en": "Can Carrots Make You See in the Dark?",
+   "zh": "食紅蘿蔔可以夜視？"
+  },
+  {
+   "slug": "brain-10-percent",
+   "page": false,
+   "playlists": [
+    "myths"
+   ],
+   "thumb": "brain10",
+   "en": "Do We Really Only Use 10% of Our Brain?",
+   "zh": "人真的只用了 10% 的大腦？"
+  },
+  {
+   "slug": "artemis-ii",
+   "page": false,
+   "playlists": [
+    "space"
+   ],
+   "thumb": "artemis2",
+   "en": "Artemis II: Humans Back to the Moon",
+   "zh": "Artemis II：人類重返月球"
+  },
+  {
+   "slug": "starship",
+   "page": false,
+   "playlists": [
+    "space"
+   ],
+   "thumb": "starship",
+   "en": "The Story of SpaceX Starship",
+   "zh": "SpaceX 星艦的故事"
+  },
+  {
+   "slug": "mars-city",
+   "page": false,
+   "playlists": [
+    "space"
+   ],
+   "thumb": "mars",
+   "en": "Can We Live on Mars?",
+   "zh": "人類可以在火星生活嗎？"
+  },
+  {
+   "slug": "big-bang",
+   "page": false,
+   "playlists": [
+    "space"
+   ],
+   "thumb": "bigbang",
+   "en": "What Came Before the Big Bang?",
+   "zh": "大爆炸之前有甚麼？"
+  },
+  {
+   "slug": "life-of-a-star",
+   "page": false,
+   "playlists": [
+    "space"
+   ],
+   "thumb": "star",
+   "en": "Stars Die Too! What Happens to a Star?",
+   "zh": "星星也會死？一顆星的一生"
+  },
+  {
+   "slug": "roman-telescope",
+   "page": false,
+   "playlists": [
+    "space"
+   ],
+   "thumb": "roman",
+   "en": "300 Million Stars in One Photo! NASA Roman Telescope",
+   "zh": "一張相片拍到 3 億顆星！NASA 羅曼望遠鏡"
+  },
+  {
+   "slug": "where-are-the-aliens",
+   "page": false,
+   "playlists": [
+    "space"
+   ],
+   "thumb": "fermi",
+   "en": "Where Are All the Aliens? The Fermi Paradox",
+   "zh": "外星人去了哪裡？費米悖論"
+  },
+  {
+   "slug": "ai-jobs",
+   "page": false,
+   "playlists": [
+    "future"
+   ],
+   "thumb": "aijobs",
+   "en": "Will AI Take ALL the Jobs?",
+   "zh": "AI 會搶走所有工作嗎？"
+  },
+  {
+   "slug": "ubi-free-money",
+   "page": false,
+   "playlists": [
+    "future"
+   ],
+   "thumb": "ubi",
+   "en": "Free Money for Everyone? UBI Explained",
+   "zh": "人人都有免費錢？UBI 解說"
+  },
+  {
+   "slug": "quantum-bitcoin",
+   "page": false,
+   "playlists": [
+    "future"
+   ],
+   "thumb": "btc",
+   "en": "Can Quantum Computers Break Bitcoin?",
+   "zh": "量子電腦能破解比特幣嗎？"
+  },
+  {
+   "slug": "simulation",
+   "page": false,
+   "playlists": [
+    "future"
+   ],
+   "thumb": "sim",
+   "en": "Are We Living in a Simulation?",
+   "zh": "我們活在模擬世界嗎？"
+  },
+  {
+   "slug": "epic-income",
+   "page": false,
+   "playlists": [
+    "future"
+   ],
+   "thumb": "epic",
+   "en": "Will Robots Pay Us All? Universal Epic Income",
+   "zh": "機械人會養活我們嗎？Universal Epic Income"
+  },
+  {
+   "slug": "who-invented-santa",
+   "page": false,
+   "playlists": [
+    "holidays"
+   ],
+   "thumb": "santa",
+   "en": "Who Invented Santa? 1,700 Years of History",
+   "zh": "聖誕老人是誰發明的？1,700 年歷史"
+  },
+  {
+   "slug": "santa-one-night",
+   "page": false,
+   "playlists": [
+    "holidays"
+   ],
+   "thumb": "xmas",
+   "en": "Can Santa Deliver Every Present in One Night?",
+   "zh": "聖誕老人真的能一晚送完所有禮物嗎？"
+  }
+ ]
+}

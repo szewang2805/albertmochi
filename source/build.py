@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""Albert & Mochi website builder.
+
+    python3 build.py            -> builds the static site into dist/
+    python3 build.py --pdf      -> also renders the worksheet PDFs (needs playwright + Chrome)
+
+Content lives in site.json (playlists + every episode card) and episodes/<slug>.py (full episode pages).
+To add an episode page: copy episodes/hawaiian_pizza.py, edit the text, set "page": true in site.json, rebuild.
+"""
+import html, importlib.util, json, os, shutil, sys, glob, datetime
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DIST = os.path.join(ROOT, "dist")
+S = json.load(open(os.path.join(ROOT, "site.json"), encoding="utf-8"))
+BASE = S["base_url"].rstrip("/"); PFX = S.get("path_prefix", "").rstrip("/")
+YT = S["youtube_channel"]
+LANGS = ("en", "zh")
+HL = {"en": "en", "zh": "zh-Hant"}
+E = html.escape
+
+UI = {
+ "en": {"home": "Home", "playlists": "Playlists", "watch": "Watch on YouTube", "subscribe": "Subscribe", "switch": "中文", "all": "See all",
+        "latest": "Latest episode", "soon": "Page coming soon", "worksheet": "Free worksheet", "dl": "Download worksheet (PDF)",
+        "dl_note": "Vocabulary, quiz, a hands-on activity and an answer key. Free for home and classroom use.",
+        "quick": "Quick answer", "chapters": "Chapters", "vocab": "Key words", "word": "Word", "meaning": "Meaning",
+        "talk": "Talk about it", "talk_note": "Questions for parents and teachers to discuss after watching.",
+        "faq": "Frequently asked questions", "sources": "Sources", "related": "Watch next", "episodes": "episodes",
+        "video_soon": "Video coming soon", "about": "Albert is a curious alien. Mochi is a pizza-loving cat. Together they explain big ideas in simple English for kids aged 6–12.",
+        "made": "Made for curious kids, parents and teachers.", "ill": "Illustrations are cartoons; real people are shown as stick figures.",
+        "ep_word": "Episode", "play": "Play video"},
+ "zh": {"home": "首頁", "playlists": "播放清單", "watch": "在 YouTube 觀看", "subscribe": "訂閱", "switch": "English", "all": "查看全部",
+        "latest": "最新一集", "soon": "頁面即將推出", "worksheet": "免費工作紙", "dl": "下載工作紙（PDF）",
+        "dl_note": "包括生字、選擇題、動手活動及答案頁，家庭及課堂均可免費使用。",
+        "quick": "快速答案", "chapters": "章節", "vocab": "重點英文生字", "word": "英文", "meaning": "中文意思",
+        "talk": "親子／課堂討論", "talk_note": "看完影片後，家長和老師可以和小朋友討論以下問題。",
+        "faq": "常見問題", "sources": "資料來源", "related": "延伸觀看", "episodes": "集",
+        "video_soon": "影片即將推出", "about": "Albert 是一個好奇的外星人，Mochi 是一隻愛吃披薩的貓。他們用簡單英語，為 6–12 歲小朋友講解科學與大道理。",
+        "made": "為好奇的小朋友、家長和老師而設。", "ill": "插圖為卡通繪畫，真實人物以火柴人表示。",
+        "ep_word": "集數", "play": "播放影片"},
+}
+
+CUR = [""]   # directory of the page being rendered, e.g. "zh/episodes/x/"
+def _rel(target):
+    return "../" * CUR[0].count("/") + target
+def u(lang, path=""):
+    """relative link to a page ('' = home); works from file:// and on any host."""
+    return _rel(("zh/" if lang == "zh" else "") + path + ("index.html" if path == "" or path.endswith("/") else ""))
+def absu(lang, path=""): return f"{BASE}{PFX}{'/zh' if lang == 'zh' else ''}/{path}"
+def asset(p): return _rel("assets/" + p)
+def aasset(p): return f"{BASE}{PFX}/assets/{p}"
+
+def load_episodes():
+    eps = {}
+    for f in sorted(glob.glob(os.path.join(ROOT, "episodes", "*.py"))):
+        spec = importlib.util.spec_from_file_location(os.path.basename(f)[:-3], f); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        eps[m.EP["slug"]] = m.EP
+    return eps
+EPS = load_episodes()
+CAT = {c["slug"]: c for c in S["catalog"]}
+PL = {p["id"]: p for p in S["playlists"]}
+
+# ------------------------------------------------------------------ layout
+def layout(lang, title, desc, path, body, jsonld=(), og_img=None, og_type="website"):
+    t = UI[lang]; other = "zh" if lang == "en" else "en"
+    og_img = og_img or aasset("img/hero-banner.webp")
+    alts = "".join(f'<link rel="alternate" hreflang="{HL[l]}" href="{absu(l, path)}">' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{absu("en", path)}">'
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in jsonld)
+    nav = "".join(f'<a href="{u(lang, "playlists/" + p["id"] + "/")}">{p["emoji"]} {E(p[lang]["name"])}</a>' for p in S["playlists"])
+    font = "https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700;900&display=swap" if lang == "zh" else ""
+    return f"""<!DOCTYPE html>
+<html lang="{HL[lang]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{absu(lang, path)}">
+{alts}
+<meta property="og:type" content="{og_type}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{absu(lang, path)}"><meta property="og:image" content="{og_img}"><meta property="og:site_name" content="{E(S['name'])}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{asset('img/favicon-32.png')}" sizes="32x32"><link rel="apple-touch-icon" href="{asset('img/apple-touch-icon.png')}">
+<link rel="preload" href="{asset('fonts/LuckiestGuy.woff2')}" as="font" type="font/woff2" crossorigin>
+{'<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="' + font + '">' if font else ''}
+<link rel="stylesheet" href="{asset('style.css')}">
+{ld}
+</head>
+<body class="lang-{lang}">
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="{u(lang)}"><img src="{asset('img/icon-192.png')}" alt="" width="40" height="40"><span>Albert <b>&amp;</b> Mochi</span></a>
+    <nav class="nav">
+      <details class="pl-menu"><summary>{t['playlists']}</summary><div class="pl-drop">{nav}</div></details>
+      <a class="lang" href="{u(other, path)}" hreflang="{HL[other]}">{t['switch']}</a>
+      <a class="btn yt" href="{YT}?sub_confirmation=1" rel="noopener" target="_blank">▶ {t['subscribe']}</a>
+    </nav>
+  </div>
+</header>
+<main>
+{body}
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-logo">Albert <b>&amp;</b> Mochi</p>
+    <p>{E(t['about'])}</p>
+    <p class="foot-pl">{nav}</p>
+    <p class="small">{E(t['made'])} {E(t['ill'])} © {datetime.date.today().year} Albert &amp; Mochi</p>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('.yt-lite[data-id]').forEach(function(el){{
+  el.addEventListener('click',function(){{
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+el.dataset.id+'?autoplay=1&rel=0'+(el.dataset.start?'&start='+el.dataset.start:'');
+    f.title=el.getAttribute('aria-label')||'YouTube video'; f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture'; f.allowFullscreen=true;
+    el.replaceWith(f);
+  }});
+}});
+document.querySelectorAll('a.seek').forEach(function(a){{
+  a.addEventListener('click',function(e){{
+    var el=document.querySelector('.yt-lite[data-id]'); if(!el) return; e.preventDefault(); el.dataset.start=a.dataset.t; el.click();
+    document.querySelector('.player').scrollIntoView({{behavior:'smooth'}});
+  }});
+}});
+</script>
+</body>
+</html>"""
+
+# ------------------------------------------------------------------ pieces
+def card(lang, c, big=False):
+    t = UI[lang]
+    img = f'<img src="{asset("img/thumbs/" + c["thumb"] + ".webp")}" alt="{E(c[lang])}" width="640" height="360" loading="lazy">'
+    tags = "".join(f'<span class="tag" style="--c:{PL[p]["color"]}">{PL[p]["emoji"]} {E(PL[p][lang]["name"])}</span>' for p in c["playlists"])
+    if c.get("page"):
+        return f'<a class="card{" big" if big else ""}" href="{u(lang, "episodes/" + c["slug"] + "/")}"><div class="th">{img}<span class="play">▶</span></div><div class="cb"><h3>{E(c[lang])}</h3><div class="tags">{tags}<span class="tag ws">📄 {t["worksheet"]}</span></div></div></a>'
+    href = c.get("youtube") or YT
+    return f'<a class="card soon" href="{href}" target="_blank" rel="noopener"><div class="th">{img}<span class="play">▶</span></div><div class="cb"><h3>{E(c[lang])}</h3><div class="tags">{tags}<span class="tag muted">{t["watch"]}</span></div></div></a>'
+
+def shelf(lang, p, limit=None):
+    t = UI[lang]; items = [c for c in S["catalog"] if p["id"] in c["playlists"]]
+    cards = "".join(card(lang, c) for c in (items[:limit] if limit else items))
+    return f"""<section class="shelf" id="{p['id']}" style="--c:{p['color']}">
+  <div class="shelf-h"><h2><span class="em">{p['emoji']}</span> {E(p[lang]['name'])} <small>{len(items)} {t['episodes']}</small></h2>
+  <a class="more" href="{u(lang, 'playlists/' + p['id'] + '/')}">{t['all']} →</a></div>
+  <p class="shelf-d">{E(p[lang]['desc'])}</p>
+  <div class="row">{cards}</div>
+</section>"""
+
+def org_ld():
+    return {"@context": "https://schema.org", "@type": "Organization", "name": S["name"], "url": BASE + PFX + "/",
+            "logo": aasset("img/icon-512.png"), "sameAs": [YT]}
+
+# ------------------------------------------------------------------ pages
+def home(lang):
+    t = UI[lang]
+    latest = next(c for c in S["catalog"] if c.get("page"))
+    chips = "".join(f'<a class="chip" style="--c:{p["color"]}" href="#{p["id"]}">{p["emoji"]} {E(p[lang]["name"])}</a>' for p in S["playlists"])
+    h1 = "Fun science videos for curious kids" if lang == "en" else "給好奇小朋友的科學動畫"
+    body = f"""
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <h1>{h1}</h1>
+      <p>{E(S['tagline'][lang])}</p>
+      <div class="chips">{chips}</div>
+    </div>
+    <img class="hero-img" src="{asset('img/hero-banner.webp')}" alt="Albert the alien and Mochi the cat" width="1200" height="520">
+  </div>
+</section>
+<div class="wrap">
+  <section class="latest"><h2>⭐ {t['latest']}</h2>{card(lang, latest, big=True)}</section>
+  {''.join(shelf(lang, p, 8) for p in S['playlists'])}
+</div>"""
+    title = f"{S['name']} | " + ("Science Videos & Free Worksheets for Kids" if lang == "en" else "兒童科學動畫與免費工作紙")
+    ld = [org_ld(), {"@context": "https://schema.org", "@type": "WebSite", "name": S["name"], "url": absu(lang), "inLanguage": HL[lang]}]
+    return layout(lang, title, S["tagline"][lang], "", body, ld)
+
+def playlist_page(lang, p):
+    t = UI[lang]; items = [c for c in S["catalog"] if p["id"] in c["playlists"]]
+    body = f"""<div class="wrap">
+<nav class="crumbs"><a href="{u(lang)}">{t['home']}</a> › <span>{E(p[lang]['name'])}</span></nav>
+<header class="pl-head" style="--c:{p['color']}"><h1><span class="em">{p['emoji']}</span> {E(p[lang]['name'])}</h1><p>{E(p[lang]['desc'])}</p></header>
+<div class="grid">{''.join(card(lang, c) for c in items)}</div></div>"""
+    path = f"playlists/{p['id']}/"
+    title = f"{p[lang]['name']} | " + ("Kids Videos & Worksheets" if lang == "en" else "兒童動畫與工作紙") + f" | {S['name']}"
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": p[lang]["name"], "description": p[lang]["desc"], "url": absu(lang, path), "inLanguage": HL[lang],
+           "hasPart": [{"@type": "CreativeWork", "name": c[lang], "url": absu(lang, "episodes/" + c["slug"] + "/")} for c in items if c.get("page")]},
+          crumbs_ld(lang, [(t["home"], ""), (p[lang]["name"], path)])]
+    return layout(lang, title, p[lang]["desc"], path, body, ld)
+
+def crumbs_ld(lang, items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": absu(lang, p)} for i, (n, p) in enumerate(items)]}
+
+def secs(ts):
+    p = [int(x) for x in ts.split(":")]; return p[0] * 60 + p[1]
+
+def episode_page(lang, ep):
+    t = UI[lang]; c = ep[lang]; slug = ep["slug"]; path = f"episodes/{slug}/"; p0 = PL[ep["playlists"][0]]
+    vid = ep.get("youtube_id")
+    thumb = asset("img/" + ep["thumb"]); athumb = aasset("img/" + ep["thumb"])
+    if vid:
+        player = f'<div class="yt-lite" data-id="{vid}" role="button" tabindex="0" aria-label="{t["play"]}: {E(c["h1"])}" style="background-image:url(https://i.ytimg.com/vi/{vid}/maxresdefault.jpg)"><span class="big-play">▶</span></div>'
+    else:
+        player = f'<div class="yt-lite soon" style="background-image:url({thumb})"><span class="soon-badge">{t["video_soon"]}</span></div>'
+    chap = "".join(f'<li><a class="seek" href="{"https://www.youtube.com/watch?v=" + vid + "&t=" + str(secs(ts)) + "s" if vid else "#" + k}" data-t="{secs(ts)}"><b>{ts}</b> {E(c["chapters"][k])}</a></li>' for ts, k in ep["chapters"])
+    ws = f"""<aside class="ws-box">
+  <div class="ws-ic">📄</div>
+  <div><h2>{t['worksheet']}</h2><p>{E(t['dl_note'])}</p>
+  <a class="btn dl" href="{asset('worksheets/' + slug + '-' + lang + '.pdf')}" download>⬇ {t['dl']}</a>
+  {f'<a class="btn ghost" href="{asset("worksheets/" + slug + "-" + ("zh" if lang == "en" else "en") + ".pdf")}" download>{"中英對照版" if lang == "en" else "English-only version"}</a>'}</div>
+</aside>"""
+    art = ""
+    for i, s in enumerate(c["sections"]):
+        fig = f'<figure><img src="{asset("img/" + s["img"])}" alt="{E(s["alt"])}" width="1200" height="675" loading="lazy"></figure>' if s.get("img") else ""
+        extra = f'<figure class="diag"><img src="{asset("img/" + s["fig"][0])}" alt="{E(s["fig"][1])}" width="1200" height="675" loading="lazy"><figcaption>{E(s["fig"][1])}</figcaption></figure>' if s.get("fig") else ""
+        art += f'<section class="art-s"><h2>{E(s["h2"])}</h2>{fig}{"".join("<p>" + p + "</p>" for p in s["p"])}{extra}</section>'
+        if i == 2: art += ws.replace('class="ws-box"', 'class="ws-box mid"')
+    vocab = "".join(f"<tr><td><b>{E(w)}</b></td><td>{E(m)}</td></tr>" for w, m in c["vocab"])
+    talk = "".join(f"<li>{E(q)}</li>" for q in c["talk"])
+    faq = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in c["faq"])
+    srcs = ep["en"]["sources"]
+    src = "".join(f'<li><a href="{E(h)}" rel="noopener" target="_blank">{E(n)}</a></li>' for n, h in srcs)
+    rel = "".join(card(lang, CAT[r]) for r in ep.get("related", []) if r in CAT)
+    tags = "".join(f'<a class="tag" style="--c:{PL[p]["color"]}" href="{u(lang, "playlists/" + p + "/")}">{PL[p]["emoji"]} {E(PL[p][lang]["name"])}</a>' for p in ep["playlists"])
+    body = f"""<div class="wrap ep">
+<nav class="crumbs"><a href="{u(lang)}">{t['home']}</a> › <a href="{u(lang, 'playlists/' + p0['id'] + '/')}">{E(p0[lang]['name'])}</a> › <span>{E(c['h1'])}</span></nav>
+<article>
+<header class="ep-head"><div class="tags">{tags}<span class="tag age">👧 {E(c['age'])}</span></div><h1>{E(c['h1'])}</h1><p class="lede">{E(c['lede'])}</p></header>
+<div class="player">{player}</div>
+<div class="ep-grid">
+  <div class="ep-main">
+    <section class="quick"><h2>💡 {t['quick']}: {E(c['quick_q'])}</h2><p>{c['quick_a']}</p></section>
+    {art}
+    <section class="vocab"><h2>📚 {t['vocab']}</h2><table><thead><tr><th>{t['word']}</th><th>{t['meaning']}</th></tr></thead><tbody>{vocab}</tbody></table></section>
+    <section class="talk"><h2>💬 {t['talk']}</h2><p>{E(t['talk_note'])}</p><ol>{talk}</ol></section>
+    {ws}
+    <section class="faq"><h2>❓ {t['faq']}</h2>{faq}</section>
+    <section class="src"><h2>{t['sources']}</h2><ul>{src}</ul><p class="small">{E(t['ill'])}</p></section>
+  </div>
+  <aside class="ep-side">
+    <div class="side-box"><h2>⏱ {t['chapters']}</h2><ol class="chap">{chap}</ol></div>
+    <a class="btn yt wide" href="{('https://www.youtube.com/watch?v=' + vid) if vid else YT}" target="_blank" rel="noopener">▶ {t['watch']}</a>
+    <a class="btn dl wide" href="{asset('worksheets/' + slug + '-' + lang + '.pdf')}" download>⬇ {t['dl']}</a>
+  </aside>
+</div>
+</article>
+<section class="related"><h2>🍿 {t['related']}</h2><div class="grid">{rel}</div></section>
+</div>"""
+    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": c["h1"], "description": c["description"], "inLanguage": HL[lang],
+           "image": athumb, "datePublished": ep["upload_date"], "author": {"@type": "Organization", "name": S["name"]},
+           "publisher": org_ld(), "mainEntityOfPage": absu(lang, path),
+           "educationalLevel": "Primary school", "audience": {"@type": "EducationalAudience", "educationalRole": "student"}},
+          {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c["faq"]]},
+          crumbs_ld(lang, [(t["home"], ""), (p0[lang]["name"], f"playlists/{p0['id']}/"), (c["h1"], path)])]
+    if vid:
+        ld.append({"@context": "https://schema.org", "@type": "VideoObject", "name": c["h1"], "description": c["description"],
+                   "thumbnailUrl": [f"https://i.ytimg.com/vi/{vid}/maxresdefault.jpg"], "uploadDate": ep["upload_date"], "duration": ep["duration"],
+                   "embedUrl": f"https://www.youtube.com/embed/{vid}", "contentUrl": f"https://www.youtube.com/watch?v={vid}",
+                   "hasPart": [{"@type": "Clip", "name": c["chapters"][k], "startOffset": secs(ts), "url": f"https://www.youtube.com/watch?v={vid}&t={secs(ts)}s"} for ts, k in ep["chapters"]]})
+    return layout(lang, c["title"], c["description"], path, body, ld, og_img=athumb, og_type="article")
+
+def page404():
+    body = f'<div class="wrap nf"><h1>404</h1><p>Mochi ate this page! 🍕 / 這一頁被 Mochi 吃掉了！</p><p><a class="btn dl" href="{u("en")}">Home</a> <a class="btn ghost" href="{u("zh")}">首頁</a></p></div>'
+    return layout("en", "Page not found | " + S["name"], "Page not found", "404.html", body)
+
+# ------------------------------------------------------------------ build
+def write(path, txt):
+    p = os.path.join(DIST, path.lstrip("/")); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, "w", encoding="utf-8").write(txt)
+
+def main():
+    if os.path.exists(DIST): shutil.rmtree(DIST)
+    os.makedirs(DIST)
+    shutil.copytree(os.path.join(ROOT, "src"), os.path.join(DIST, "assets"))
+    pages = []
+    for lang in LANGS:
+        pre = "zh/" if lang == "zh" else ""
+        CUR[0] = pre; write(pre + "index.html", home(lang)); pages.append("")
+        for p in S["playlists"]:
+            CUR[0] = f"{pre}playlists/{p['id']}/"; write(f"{pre}playlists/{p['id']}/index.html", playlist_page(lang, p)); pages.append(f"playlists/{p['id']}/")
+        for slug, ep in EPS.items():
+            if CAT.get(slug, {}).get("page"):
+                CUR[0] = f"{pre}episodes/{slug}/"; write(f"{pre}episodes/{slug}/index.html", episode_page(lang, ep)); pages.append(f"episodes/{slug}/")
+    CUR[0] = ""; write("404.html", page404())
+    today = datetime.date.today().isoformat()
+    urls = ""
+    for path in dict.fromkeys(pages):
+        for lang in LANGS:
+            alts = "".join(f'<xhtml:link rel="alternate" hreflang="{HL[l]}" href="{absu(l, path)}"/>' for l in LANGS)
+            urls += f"<url><loc>{absu(lang, path)}</loc><lastmod>{today}</lastmod>{alts}</url>\n"
+    write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}</urlset>\n')
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}{PFX}/sitemap.xml\n")
+    write(".nojekyll", "")
+    if "--pdf" in sys.argv:
+        import worksheet; worksheet.render_all(EPS, os.path.join(DIST, "assets", "worksheets"))
+        os.makedirs(os.path.join(ROOT, "src", "worksheets"), exist_ok=True)
+        for f in glob.glob(os.path.join(DIST, "assets", "worksheets", "*.pdf")): shutil.copy(f, os.path.join(ROOT, "src", "worksheets"))
+    print("built", len(pages) * 1, "pages ->", DIST)
+
+if __name__ == "__main__":
+    main()
