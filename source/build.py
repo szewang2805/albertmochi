@@ -201,7 +201,7 @@ def episode_page(lang, ep):
     vid = ep.get("youtube_id")
     thumb = asset("img/" + ep["thumb"]); athumb = aasset("img/" + ep["thumb"])
     if vid:
-        player = f'<div class="yt-lite" data-id="{vid}" role="button" tabindex="0" aria-label="{t["play"]}: {E(c["h1"])}" style="background-image:url(https://i.ytimg.com/vi/{vid}/maxresdefault.jpg)"><span class="big-play">▶</span></div>'
+        player = f'<div class="yt-lite" data-id="{vid}" role="button" tabindex="0" aria-label="{t["play"]}: {E(c["h1"])}" style="background-image:url({thumb})"><span class="big-play">▶</span></div>'
     else:
         player = f'<div class="yt-lite soon" style="background-image:url({thumb})"><span class="soon-badge">{t["video_soon"]}</span></div>'
     chap = "".join(f'<li><a class="seek" href="{"https://www.youtube.com/watch?v=" + vid + "&t=" + str(secs(ts)) + "s" if vid else "#" + k}" data-t="{secs(ts)}"><b>{ts}</b> {E(c["chapters"][k])}</a></li>' for ts, k in ep["chapters"])
@@ -256,7 +256,7 @@ def episode_page(lang, ep):
           crumbs_ld(lang, [(t["home"], ""), (p0[lang]["name"], f"playlists/{p0['id']}/"), (c["h1"], path)])]
     if vid:
         ld.append({"@context": "https://schema.org", "@type": "VideoObject", "name": c["h1"], "description": c["description"],
-                   "thumbnailUrl": [f"https://i.ytimg.com/vi/{vid}/maxresdefault.jpg"], "uploadDate": ep["upload_date"], "duration": ep["duration"],
+                   "thumbnailUrl": [athumb, f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"], "uploadDate": ep["upload_date"], "duration": ep["duration"],
                    "embedUrl": f"https://www.youtube.com/embed/{vid}", "contentUrl": f"https://www.youtube.com/watch?v={vid}",
                    "hasPart": [{"@type": "Clip", "name": c["chapters"][k], "startOffset": secs(ts), "url": f"https://www.youtube.com/watch?v={vid}&t={secs(ts)}s"} for ts, k in ep["chapters"]]})
     return layout(lang, c["title"], c["description"], path, body, ld, og_img=athumb, og_type="article")
