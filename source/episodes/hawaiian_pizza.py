@@ -2,7 +2,7 @@
 EP = {
 "slug": "hawaiian-pizza",
 "youtube_id": "",            # fill in after upload, e.g. "dQw4w9WgXcQ"
-"upload_date": "2026-12-26",
+"upload_date": "2026-12-26", "updated": "2026-12-26",
 "duration": "PT6M57S",
 "playlists": ["food"],
 "thumb": "hp-thumb.jpg",

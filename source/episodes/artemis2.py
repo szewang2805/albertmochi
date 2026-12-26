@@ -1,5 +1,5 @@
 EP = {
-"slug": "artemis-ii", "youtube_id": "ccuDy3JjjfY", "upload_date": "2026-12-17", "duration": "PT9M40S",
+"slug": "artemis-ii", "youtube_id": "ccuDy3JjjfY", "upload_date": "2026-12-17", "updated": "2026-12-26", "duration": "PT9M40S",
 "playlists": ["space"], "thumb": "artemis2-thumb.jpg", "related": ["starship", "mars-city"],
 "chapters": [("0:00", "intro"), ("0:47", "p1"), ("2:21", "p2"), ("4:03", "p3"), ("5:14", "p4"), ("6:40", "p5"), ("8:37", "ff")],
 "en": {

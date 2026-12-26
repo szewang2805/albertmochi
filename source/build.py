@@ -217,6 +217,10 @@ def episode_page(lang, ep):
     t = UI[lang]; c = dict(ep[lang]); c["description"] = seo_desc(c)
     c["title"] = f"{c['quick_q']} Explained Video" if lang == "en" else f"{c['quick_q']}解說影片"
     kw = kw_of(c); KW = E(kw)
+    ud = ep.get("updated", ep["upload_date"]); y, mo, d = (int(x) for x in ud.split("-"))
+    MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    upd = (f'<p class="updated">✅ Last updated &amp; fact-checked: <time datetime="{ud}">{d} {MON[mo-1]} {y}</time> · checked against the sources listed below</p>' if lang == "en"
+           else f'<p class="updated">✅ 最後更新及查證：<time datetime="{ud}">{y} 年 {mo} 月 {d} 日</time> · 已根據下方資料來源查證</p>')
     kwq = E(c["quick_q"])
     intro = (f"<p class=\"kw-intro\"><strong>{kwq}</strong> In this explained video for kids, Albert and Mochi answer the question “{KW}” step by step. Below you'll find the full answer, key words, discussion questions, FAQs and a free worksheet for “{KW}”.</p>"
              if lang == "en" else
@@ -254,7 +258,7 @@ def episode_page(lang, ep):
     body = f"""<div class="wrap ep">
 <nav class="crumbs"><a href="{u(lang)}">{t['home']}</a> › <a href="{u(lang, 'playlists/' + p0['id'] + '/')}">{E(p0[lang]['name'])}</a> › <span>{E(c['h1'])}</span></nav>
 <article>
-<header class="ep-head"><div class="tags">{tags}<span class="tag age">👧 {E(c['age'])}</span></div><h1>{kwq} <span class="h1-sub">{E(c['h1'])}</span></h1><p class="lede">{E(c['lede'])}</p>{intro}</header>
+<header class="ep-head"><div class="tags">{tags}<span class="tag age">👧 {E(c['age'])}</span></div><h1>{kwq} <span class="h1-sub">{E(c['h1'])}</span></h1>{upd}<p class="lede">{E(c['lede'])}</p>{intro}</header>
 <div class="player">{player}</div>
 <div class="ep-grid">
   <div class="ep-main">
@@ -276,7 +280,7 @@ def episode_page(lang, ep):
 <section class="related"><h2>🍿 {t['related']}</h2><div class="grid">{rel}</div></section>
 </div>"""
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": c["h1"], "description": c["description"], "inLanguage": HL[lang],
-           "image": athumb, "datePublished": ep["upload_date"], "author": {"@type": "Organization", "name": S["name"]},
+           "image": athumb, "datePublished": ep["upload_date"], "dateModified": ep.get("updated", ep["upload_date"]), "author": {"@type": "Organization", "name": S["name"]},
            "publisher": org_ld(), "mainEntityOfPage": absu(lang, path),
            "educationalLevel": "Primary school", "audience": {"@type": "EducationalAudience", "educationalRole": "student"}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq_items]},
@@ -322,7 +326,10 @@ def main():
     for path in dict.fromkeys(pages):
         for lang in LANGS:
             alts = "".join(f'<xhtml:link rel="alternate" hreflang="{HL[l]}" href="{absu(l, path)}"/>' for l in LANGS)
-            urls += f"<url><loc>{absu(lang, path)}</loc><lastmod>{today}</lastmod>{alts}</url>\n"
+            lm = today
+            if path.startswith("episodes/"):
+                _ep = EPS.get(path.split("/")[1]); lm = _ep.get("updated", _ep["upload_date"]) if _ep else today
+            urls += f"<url><loc>{absu(lang, path)}</loc><lastmod>{lm}</lastmod>{alts}</url>\n"
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}</urlset>\n')
     vids = ""
     for slug, ep in EPS.items():

@@ -1,5 +1,5 @@
 EP = {
-"slug": "santa-one-night", "youtube_id": "pRdpT3HbG0I", "upload_date": "2026-12-13", "duration": "PT7M55S",
+"slug": "santa-one-night", "youtube_id": "pRdpT3HbG0I", "upload_date": "2026-12-13", "updated": "2026-12-26", "duration": "PT7M55S",
 "playlists": ["holidays"], "thumb": "xmas-thumb.jpg", "related": ["who-invented-santa", "artemis-ii"],
 "chapters": [("0:00", "intro"), ("0:46", "p1"), ("1:16", "p2"), ("2:04", "p3"), ("2:52", "p4"), ("3:47", "p5"), ("5:22", "ff")],
 "en": {

@@ -1,5 +1,5 @@
 EP = {
-"slug": "simulation", "youtube_id": "aVcsovAjHBA", "upload_date": "2026-12-06", "duration": "PT3M52S",
+"slug": "simulation", "youtube_id": "aVcsovAjHBA", "upload_date": "2026-12-06", "updated": "2026-12-26", "duration": "PT3M52S",
 "playlists": ["future"], "thumb": "sim-thumb.jpg", "related": ["where-are-the-aliens", "quantum-bitcoin"],
 "chapters": [("0:00", "intro"), ("0:21", "p1"), ("0:43", "p2"), ("1:19", "p3"), ("1:42", "p4"), ("1:59", "p5")],
 "en": {

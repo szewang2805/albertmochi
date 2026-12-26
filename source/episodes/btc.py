@@ -1,5 +1,5 @@
 EP = {
-"slug": "quantum-bitcoin", "youtube_id": "SGWN9w2rqaw", "upload_date": "2026-12-08", "duration": "PT7M06S",
+"slug": "quantum-bitcoin", "youtube_id": "SGWN9w2rqaw", "upload_date": "2026-12-08", "updated": "2026-12-26", "duration": "PT7M06S",
 "playlists": ["future"], "thumb": "btc-thumb.jpg", "related": ["ai-jobs", "simulation"],
 "chapters": [("0:00", "intro"), ("0:44", "p1"), ("2:12", "p2"), ("2:53", "p3"), ("3:47", "p4"), ("4:58", "p5"), ("6:06", "ff")],
 "en": {

@@ -1,5 +1,5 @@
 EP = {
-"slug": "brain-10-percent", "youtube_id": "OjAd33P6F4Y", "upload_date": "2026-12-18", "duration": "PT6M23S",
+"slug": "brain-10-percent", "youtube_id": "OjAd33P6F4Y", "upload_date": "2026-12-18", "updated": "2026-12-26", "duration": "PT6M23S",
 "playlists": ["myths"], "thumb": "brain10-thumb.jpg", "related": ["carrots-night-vision", "ai-jobs"],
 "chapters": [("0:00", "intro"), ("0:33", "p1"), ("1:44", "p2"), ("2:32", "p3"), ("3:36", "p4"), ("4:25", "p5"), ("5:33", "ff")],
 "en": {

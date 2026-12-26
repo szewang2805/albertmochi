@@ -1,5 +1,5 @@
 EP = {
-"slug": "life-of-a-star", "youtube_id": "0uZD-xm-m2w", "upload_date": "2026-12-10", "duration": "PT7M35S",
+"slug": "life-of-a-star", "youtube_id": "0uZD-xm-m2w", "upload_date": "2026-12-10", "updated": "2026-12-26", "duration": "PT7M35S",
 "playlists": ["space"], "thumb": "star-thumb.jpg", "related": ["big-bang", "roman-telescope"],
 "chapters": [("0:00", "intro"), ("0:41", "p1"), ("2:06", "p2"), ("3:43", "p3"), ("5:08", "p4"), ("6:30", "ff")],
 "en": {
