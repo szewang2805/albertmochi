@@ -210,6 +210,35 @@ def seo_desc(c):
 def lang_space(c):
     return not any("\u4e00" <= ch <= "\u9fff" for ch in c["quick_q"])
 
+def transcript(ep, lang, c, vid):
+    """Full transcript grouped by chapter. English from lines.txt; Chinese from transcripts/<slug>.zh.json."""
+    f = os.path.join(ROOT, "transcripts", ep["slug"] + ".json")
+    if not os.path.exists(f): return "", ""
+    groups = json.load(open(f, encoding="utf-8"))
+    zh = {}
+    if lang == "zh":
+        fz = os.path.join(ROOT, "transcripts", ep["slug"] + ".zh.json")
+        if not os.path.exists(fz): return "", ""
+        zh = json.load(open(fz, encoding="utf-8"))
+    times = {k: ts for ts, k in ep["chapters"]}
+    names = {"en": {"Albert": "Albert", "Mochi": "Mochi", "Narrator": "Narrator"}, "zh": {"Albert": "Albert", "Mochi": "Mochi", "Narrator": "旁白"}}[lang]
+    endt = "Ending" if lang == "en" else "結尾"
+    kw = kw_of(c); out = []; plain = []
+    for g in groups:
+        k = g["ch"]; title = c["chapters"].get(k, endt) if k != "end" else endt
+        ts = times.get(k)
+        tlink = (f'<a class="seek" href="{"https://www.youtube.com/watch?v=" + vid + "&t=" + str(secs(ts)) + "s" if vid else "#"}" data-t="{secs(ts)}">{ts}</a> ' if ts else "")
+        out.append(f"<h3>{tlink}{E(title)}</h3>")
+        for i, sp, tx in g["lines"]:
+            tx = zh.get(i, tx) if lang == "zh" else tx
+            out.append(f'<p class="tl"><b class="sp-{sp.lower()}">{E(names[sp])}:</b> {E(tx)}</p>' if lang == "en" else f'<p class="tl"><b class="sp-{sp.lower()}">{E(names[sp])}：</b>{E(tx)}</p>')
+            plain.append(f"{names[sp]}: {tx}")
+    h2 = f"📜 Full transcript: {E(kw)} explained video" if lang == "en" else f"📜 完整文字稿：{E(kw)}解說影片"
+    summ = "Read the full transcript ▾" if lang == "en" else "閱讀完整文字稿 ▾"
+    note = "" if lang == "en" else '<p class="small">（影片為英文，以下為中文翻譯。）</p>'
+    html_ = f'<section class="tx"><h2>{h2}</h2>{note}<details><summary>{summ}</summary>{"".join(out)}</details></section>'
+    return html_, "\n".join(plain)
+
 def kw_of(c):
     return c["quick_q"].rstrip("?？ ")
 
@@ -249,6 +278,7 @@ def episode_page(lang, ep):
         art += f'<section class="art-s"><h2>{E(s["h2"])}</h2>{fig}{"".join("<p>" + p + "</p>" for p in s["p"])}{extra}</section>'
         if i == 2: art += ws.replace('class="ws-box"', 'class="ws-box mid"')
     vocab = "".join(f"<tr><td><b>{E(w)}</b></td><td>{E(m)}</td></tr>" for w, m in c["vocab"])
+    tx_html, tx_text = transcript(ep, lang, c, vid)
     talk = "".join(f"<li>{E(q)}</li>" for q in c["talk"])
     faq = "".join(f'<div class="qa"><h3>{E(q)}</h3><p>{E(a)}</p></div>' for q, a in faq_items)
     srcs = ep["en"]["sources"]
@@ -268,6 +298,7 @@ def episode_page(lang, ep):
     <section class="talk"><h2>💬 {t['talk']}: {KW}</h2><p>{E(t['talk_note'])}</p><ol>{talk}</ol></section>
     {ws}
     <section class="faq"><h2>❓ {t['faq']}: {KW}</h2>{faq}</section>
+    {tx_html}
     <section class="src"><h2>{t['sources']}</h2><ul>{src}</ul><p class="small">{E(t['ill'])}</p></section>
   </div>
   <aside class="ep-side">
@@ -289,7 +320,7 @@ def episode_page(lang, ep):
         ld.append({"@context": "https://schema.org", "@type": "VideoObject", "name": c["h1"], "description": c["description"],
                    "thumbnailUrl": [athumb, f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"], "uploadDate": ep["upload_date"], "duration": ep["duration"],
                    "embedUrl": f"https://www.youtube.com/embed/{vid}", "contentUrl": f"https://www.youtube.com/watch?v={vid}", "inLanguage": "en", "isFamilyFriendly": True,
-                   "publisher": org_ld(), "keywords": kw, "potentialAction": {"@type": "SeekToAction", "target": f"https://www.youtube.com/watch?v={vid}&t={{seek_to_second_number}}", "startOffset-input": "required name=seek_to_second_number"},
+                   "publisher": org_ld(), "keywords": kw, **({"transcript": tx_text} if tx_text else {}), "potentialAction": {"@type": "SeekToAction", "target": f"https://www.youtube.com/watch?v={vid}&t={{seek_to_second_number}}", "startOffset-input": "required name=seek_to_second_number"},
                    "hasPart": [{"@type": "Clip", "name": c["chapters"][k], "startOffset": secs(ts), "url": f"https://www.youtube.com/watch?v={vid}&t={secs(ts)}s"} for ts, k in ep["chapters"]]})
     xh = ""
     if vid:

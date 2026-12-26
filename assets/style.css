@@ -137,3 +137,7 @@ h2{font-size:1.45rem}
 .kw-intro{background:#fff;border-left:6px solid var(--mint);border-radius:10px;padding:10px 14px}
 .faq .qa{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:12px 16px;margin:10px 0}.faq .qa h3{font-size:1.05rem;margin:0 0 4px}.faq .qa p{margin:0}
 .updated{font-size:.9rem;color:#0d7a5d;font-weight:600;margin:4px 0 10px}
+.tx details{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 18px}
+.tx summary{font-weight:700;cursor:pointer;color:#3a49d8}
+.tx h3{font-size:1.05rem;margin:18px 0 6px;color:var(--navy)}.tx h3 a{text-decoration:none;color:#3a49d8;margin-right:4px}
+.tx .tl{margin:4px 0}.sp-albert{color:#0d7a5d}.sp-mochi{color:#e06a00}.sp-narrator{color:#555}
