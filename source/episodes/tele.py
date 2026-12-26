@@ -1,5 +1,5 @@
 EP = {
-"slug": "roman-telescope", "youtube_id": "", "upload_date": "2026-12-10", "duration": "PT8M32S",
+"slug": "roman-telescope", "youtube_id": "Ve8HBca570g", "upload_date": "2026-12-10", "duration": "PT8M32S",
 "playlists": ["space"], "thumb": "tele-thumb.jpg", "related": ["life-of-a-star", "big-bang"],
 "chapters": [("0:00", "intro"), ("0:40", "p1"), ("1:28", "p2"), ("2:41", "p3"), ("3:59", "p4"), ("5:37", "p5"), ("6:48", "p6"), ("7:32", "ff")],
 "en": {

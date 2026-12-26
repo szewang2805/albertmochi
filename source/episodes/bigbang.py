@@ -1,5 +1,5 @@
 EP = {
-"slug": "big-bang", "youtube_id": "", "upload_date": "2026-12-17", "duration": "PT8M38S",
+"slug": "big-bang", "youtube_id": "xIbnM5u7oPk", "upload_date": "2026-12-17", "duration": "PT8M38S",
 "playlists": ["space"], "thumb": "bigbang-thumb.jpg", "related": ["life-of-a-star", "where-are-the-aliens"],
 "chapters": [("0:00", "intro"), ("0:27", "p1"), ("1:27", "p2"), ("2:48", "p3"), ("3:59", "p4"), ("6:55", "p5"), ("7:42", "ff")],
 "en": {
