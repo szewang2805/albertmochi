@@ -8,6 +8,7 @@ Content lives in site.json (playlists + every episode card) and episodes/<slug>.
 To add an episode page: copy episodes/hawaiian_pizza.py, edit the text, set "page": true in site.json, rebuild.
 """
 import html, importlib.util, json, os, shutil, sys, glob, datetime
+from info_pages import AUTHOR, PAGES
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
@@ -109,6 +110,7 @@ def layout(lang, title, desc, path, body, jsonld=(), og_img=None, og_type="websi
     <p class="foot-logo">Albert <b>&amp;</b> Mochi</p>
     <p>{E(t['about'])}</p>
     <p class="foot-pl">{nav}</p>
+    <p class="foot-info"><a href="{u(lang, 'about/')}">{'About' if lang == 'en' else '關於我們'}</a> · <a href="{u(lang, 'how-we-make/')}">{'How we make our videos' if lang == 'en' else '我們如何製作影片'}</a> · <a href="{u(lang, 'privacy/')}">{'Privacy' if lang == 'en' else '私隱政策'}</a></p>
     <p class="small">{E(t['made'])} {E(t['ill'])} © {datetime.date.today().year} Albert &amp; Mochi</p>
   </div>
 </footer>
@@ -153,9 +155,30 @@ def shelf(lang, p, limit=None):
   <div class="row">{cards}</div>
 </section>"""
 
+def person_ld(lang="en", full=False):
+    p = {"@type": "Person", "@id": absu("en", "about/") + "#andy-suk", "name": AUTHOR["name"], "url": absu(lang, "about/")}
+    if full:
+        p.update({"jobTitle": AUTHOR[lang + "_job"], "knowsAbout": AUTHOR["knows"],
+                  "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": AUTHOR["cred"]},
+                  "description": PAGES["about"][lang]["desc"], "sameAs": [YT]})
+    return p
+
 def org_ld():
-    return {"@context": "https://schema.org", "@type": "Organization", "name": S["name"], "url": BASE + PFX + "/",
-            "logo": aasset("img/icon-512.png"), "sameAs": [YT]}
+    return {"@context": "https://schema.org", "@type": "Organization", "@id": BASE + PFX + "/#org", "name": S["name"], "url": BASE + PFX + "/",
+            "logo": aasset("img/icon-512.png"), "sameAs": [YT], "founder": person_ld()}
+
+def info_page(lang, key):
+    t = UI[lang]; c = PAGES[key][lang]; path = key + "/"
+    html_ = c["html"].replace("{icon}", asset("img/icon-192.png")).replace("{how}", u(lang, "how-we-make/")).replace("{yt}", YT).replace("{img}", asset("img/"))
+    body = f'<div class="wrap info"><nav class="crumbs"><a href="{u(lang)}">{t["home"]}</a> › <span>{E(c["h1"])}</span></nav><article><h1>{E(c["h1"])}</h1>{html_}</article></div>'
+    ld = [crumbs_ld(lang, [(t["home"], ""), (c["h1"], path)])]
+    if key == "about":
+        ld.append({"@context": "https://schema.org", "@type": "ProfilePage", "name": c["title"], "url": absu(lang, path), "inLanguage": HL[lang],
+                   "mainEntity": person_ld(lang, full=True), "about": {"@id": BASE + PFX + "/#org"}})
+        ld.append(org_ld())
+    else:
+        ld.append({"@context": "https://schema.org", "@type": "WebPage", "name": c["title"], "url": absu(lang, path), "inLanguage": HL[lang], "publisher": {"@id": BASE + PFX + "/#org"}})
+    return layout(lang, c["title"], c["desc"], path, body, ld)
 
 # ------------------------------------------------------------------ pages
 def home(lang):
@@ -250,6 +273,8 @@ def episode_page(lang, ep):
     MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
     upd = (f'<p class="updated">✅ Last updated &amp; fact-checked: <time datetime="{ud}">{d} {MON[mo-1]} {y}</time> · checked against the sources listed below</p>' if lang == "en"
            else f'<p class="updated">✅ 最後更新及查證：<time datetime="{ud}">{y} 年 {mo} 月 {d} 日</time> · 已根據下方資料來源查證</p>')
+    upd += (f'<p class="byline">✍️ By <a href="{u(lang, "about/")}" rel="author">Andy Suk</a> · 💭 A real question from a curious kid · 🤖 Drafted with AI, then reviewed &amp; fact-checked by a human · <a href="{u(lang, "how-we-make/")}">How we make our videos</a></p>' if lang == "en"
+            else f'<p class="byline">✍️ 作者：<a href="{u(lang, "about/")}" rel="author">Andy Suk</a> · 💭 題目來自小朋友的真實提問 · 🤖 AI 協助起草，再經真人審閱及查證 · <a href="{u(lang, "how-we-make/")}">我們如何製作影片</a></p>')
     kwq = E(c["quick_q"])
     intro = (f"<p class=\"kw-intro\"><strong>{kwq}</strong> In this explained video for kids, Albert and Mochi answer the question “{KW}” step by step. Below you'll find the full answer, key words, discussion questions, FAQs and a free worksheet for “{KW}”.</p>"
              if lang == "en" else
@@ -311,11 +336,13 @@ def episode_page(lang, ep):
 <section class="related"><h2>🍿 {t['related']}</h2><div class="grid">{rel}</div></section>
 </div>"""
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": c["h1"], "description": c["description"], "inLanguage": HL[lang],
-           "image": athumb, "datePublished": ep["upload_date"], "dateModified": ep.get("updated", ep["upload_date"]), "author": {"@type": "Organization", "name": S["name"]},
+           "image": athumb, "datePublished": ep["upload_date"], "dateModified": ep.get("updated", ep["upload_date"]), "author": person_ld(lang),
            "publisher": org_ld(), "mainEntityOfPage": absu(lang, path),
            "educationalLevel": "Primary school", "audience": {"@type": "EducationalAudience", "educationalRole": "student"}},
           {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq_items]},
-          crumbs_ld(lang, [(t["home"], ""), (p0[lang]["name"], f"playlists/{p0['id']}/"), (c["h1"], path)])]
+          crumbs_ld(lang, [(t["home"], ""), (p0[lang]["name"], f"playlists/{p0['id']}/"), (c["h1"], path)]),
+          {"@context": "https://schema.org", "@type": "WebPage", "url": absu(lang, path), "name": c["title"], "inLanguage": HL[lang],
+           "reviewedBy": person_ld(lang), "lastReviewed": ep.get("updated", ep["upload_date"]), "author": person_ld(lang), "publisher": {"@id": BASE + PFX + "/#org"}}]
     if vid:
         ld.append({"@context": "https://schema.org", "@type": "VideoObject", "name": c["h1"], "description": c["description"],
                    "thumbnailUrl": [athumb, f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"], "uploadDate": ep["upload_date"], "duration": ep["duration"],
@@ -351,6 +378,8 @@ def main():
         for slug, ep in EPS.items():
             if CAT.get(slug, {}).get("page"):
                 CUR[0] = f"{pre}episodes/{slug}/"; write(f"{pre}episodes/{slug}/index.html", episode_page(lang, ep)); pages.append(f"episodes/{slug}/")
+        for key in PAGES:
+            CUR[0] = f"{pre}{key}/"; write(f"{pre}{key}/index.html", info_page(lang, key)); pages.append(f"{key}/")
     CUR[0] = ""; write("404.html", page404().replace('href="zh/404.html"', 'href="zh/index.html"').replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"'))
     today = datetime.date.today().isoformat()
     urls = ""
