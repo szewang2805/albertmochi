@@ -76,6 +76,7 @@ def layout(lang, title, desc, path, body, jsonld=(), og_img=None, og_type="websi
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="Hyfr9IAHyZ7yj-QbscYGizQPVhBKiuF5eELmPvBva_U" />
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{absu(lang, path)}">
