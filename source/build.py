@@ -160,7 +160,7 @@ def person_ld(lang="en", full=False):
     if full:
         p.update({"jobTitle": AUTHOR[lang + "_job"], "knowsAbout": AUTHOR["knows"],
                   "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "degree", "name": AUTHOR["cred"]},
-                  "description": PAGES["about"][lang]["desc"], "sameAs": [YT]})
+                  "description": PAGES["about"][lang]["desc"], "email": AUTHOR["email"], "sameAs": [YT]})
     return p
 
 def org_ld():
