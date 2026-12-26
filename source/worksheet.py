@@ -126,6 +126,9 @@ def render_all(eps, outdir):
             for lang in ("en", "zh"):
                 h = os.path.join("/tmp", f"ws_{slug}_{lang}.html"); open(h, "w", encoding="utf-8").write(build_html(ep, lang))
                 pg.goto("file://" + h); pg.wait_for_timeout(400)
+                pg.emulate_media(media="print")
+                over = pg.evaluate("Array.from(document.querySelectorAll('.page')).map((p,i)=>p.scrollHeight>p.clientHeight+2?i+1:0).filter(x=>x)")
+                if over: print("  OVERFLOW", slug, lang, "pages", over)
                 pg.pdf(path=os.path.join(outdir, f"{slug}-{lang}.pdf"), format="A4", print_background=True, prefer_css_page_size=True)
                 print("worksheet", slug, lang)
         b.close()
