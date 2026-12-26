@@ -1,0 +1,377 @@
+[
+{
+"ch": "intro",
+"lines": [
+[
+"a01",
+"Mochi",
+"Albert! I just remembered how I got here!"
+],
+[
+"a02",
+"Albert",
+"You were eating pizza in your garden."
+],
+[
+"a03",
+"Mochi",
+"Sweet chilli chicken pizza! And then, whoosh! A green light, and I woke up on your UFO!"
+],
+[
+"a04",
+"Albert",
+"That was an accident. You were not on the research list."
+],
+[
+"a05",
+"Mochi",
+"Which makes me wonder. The universe is huge. So why has nobody on Earth ever met an alien? Except me."
+],
+[
+"a06",
+"Albert",
+"That question has a famous name. The Fermi Paradox."
+],
+[
+"a07",
+"Albert",
+"Galactic Rule Number One: I can't tell you the real answer. But I can tell you what Earth scientists think."
+],
+[
+"a08",
+"Mochi",
+"Fine. But I'll be watching your face, Albert."
+]
+]
+},
+{
+"ch": "p1",
+"lines": [
+[
+"n01",
+"Albert",
+"In 1950, physicist Enrico Fermi was having lunch with his colleagues, chatting about flying saucers."
+],
+[
+"n02",
+"Albert",
+"Suddenly, he asked a simple question: But where is everybody?"
+],
+[
+"n03",
+"Albert",
+"Here's the problem. The universe is about 13.8 billion years old, and our galaxy alone has hundreds of billions of stars."
+],
+[
+"n04",
+"Albert",
+"Even with slow spaceships, one civilization could spread across the whole galaxy in a few million years. That's a blink of an eye in cosmic time."
+],
+[
+"n05",
+"Albert",
+"So the galaxy should be full of aliens. But when we look, and when we listen, there is only silence."
+]
+]
+},
+{
+"ch": "p2",
+"lines": [
+[
+"n06",
+"Albert",
+"Idea number one: the Zoo Hypothesis."
+],
+[
+"n07",
+"Albert",
+"In 1973, astronomer John Ball suggested that aliens know we're here, but choose not to contact us."
+],
+[
+"n08",
+"Albert",
+"Like a nature reserve. They watch from far away, and they never interfere."
+],
+[
+"n09",
+"Albert",
+"Maybe they're waiting until we're mature enough to join the galactic club."
+],
+[
+"n10",
+"Albert",
+"The weak point? Every alien civilization would have to agree to this rule, and keep it for millions of years. That's a lot of aliens following one rule."
+],
+[
+"b01",
+"Mochi",
+"Wait. I'm a research sample. Does that mean I'm in a zoo?!"
+],
+[
+"b02",
+"Albert",
+"You're a very special guest."
+],
+[
+"b03",
+"Mochi",
+"Then I want guest food. Pizza. Sweet chilli chicken. Extra cheese."
+],
+[
+"b04",
+"Albert",
+"Noted. Let's move on. Quickly."
+]
+]
+},
+{
+"ch": "p3",
+"lines": [
+[
+"n11",
+"Albert",
+"Idea number two is darker. The Dark Forest."
+],
+[
+"n12",
+"Albert",
+"It comes from the science fiction novel The Dark Forest, by Chinese author Liu Cixin, the second book of the Three-Body series."
+],
+[
+"n13",
+"Albert",
+"It starts with two rules. One: every civilization wants to survive. Two: civilizations keep growing, but the universe has limited resources."
+],
+[
+"n14",
+"Albert",
+"Now add suspicion. You can't know if strangers are friendly. And they can't know if you are."
+],
+[
+"n15",
+"Albert",
+"Worse, a weak civilization today could suddenly become powerful tomorrow. That's called a technology explosion."
+],
+[
+"n16",
+"Albert",
+"So the universe becomes a dark forest, and every civilization is a silent hunter. The safest move is to stay quiet, and hide."
+],
+[
+"n17",
+"Albert",
+"The weak point? It assumes every alien thinks the same way, and that they're all scared and aggressive."
+],
+[
+"n18",
+"Albert",
+"Mochi, let's talk a little more quietly."
+]
+]
+},
+{
+"ch": "p4",
+"lines": [
+[
+"n19",
+"Albert",
+"Idea number three: maybe we're simply early."
+],
+[
+"n20",
+"Albert",
+"Our sun will shine for about 10 billion years. But small red dwarf stars can shine for trillions of years."
+],
+[
+"n21",
+"Albert",
+"So in cosmic terms, the party has only just started. Most of the guests haven't arrived yet."
+],
+[
+"n22",
+"Albert",
+"Some scientists think life may be even more likely in the far future, around those long-lived stars."
+],
+[
+"n23",
+"Albert",
+"And there's a bold idea called Grabby Aliens. If expanding civilizations had already appeared nearby, they would have filled our part of the sky long ago, and we wouldn't be here to ask the question."
+],
+[
+"n24",
+"Albert",
+"So the fact that we exist might mean we're one of the first."
+],
+[
+"n25",
+"Albert",
+"Well, not the very first."
+],
+[
+"c01",
+"Mochi",
+"So which one is true? The zoo? The forest? The party?"
+],
+[
+"c02",
+"Albert",
+"Classified."
+],
+[
+"c03",
+"Mochi",
+"You turned off the lights, Albert!"
+],
+[
+"c04",
+"Albert",
+"That was energy saving. Next idea!"
+]
+]
+},
+{
+"ch": "p5",
+"lines": [
+[
+"n26",
+"Albert",
+"Idea number four: the aliens are asleep."
+],
+[
+"n27",
+"Albert",
+"This is called the Aestivation Hypothesis, from a 2017 paper. Very advanced civilizations might turn into giant computers."
+],
+[
+"n28",
+"Albert",
+"And computers work more efficiently when it's cold. Right now, the universe is still too warm."
+],
+[
+"n29",
+"Albert",
+"So they might be sleeping, waiting for the universe to cool down, so the same energy can do far more thinking later."
+],
+[
+"n30",
+"Mochi",
+"Sleeping until it's cooler? That's genius! I sleep 16 hours a day."
+],
+[
+"n31",
+"Albert",
+"Yes. Sleeping is very smart."
+]
+]
+},
+{
+"ch": "p6",
+"lines": [
+[
+"n32",
+"Albert",
+"Lightning round! Five more ideas, ten seconds each!"
+],
+[
+"n33",
+"Albert",
+"The Great Filter. Maybe almost every civilization fails at some hard step. The scary question is: is that step behind us, or ahead of us?"
+],
+[
+"n34",
+"Albert",
+"Rare Earth. Maybe planets like ours, with the right moon, the right star, and the right timing, are incredibly rare."
+],
+[
+"n35",
+"Albert",
+"Too far, too slow. Messages take thousands of years to cross space. We might just be talking at different times."
+],
+[
+"n36",
+"Albert",
+"The Planetarium Hypothesis. Maybe the sky we see is a fake backdrop, made to look empty."
+],
+[
+"n37",
+"Albert",
+"And the Simulation idea. If we live in a computer simulation, maybe nobody coded the aliens in. We have a whole video on that!"
+],
+[
+"n38",
+"Albert",
+"So who's right? Nobody knows. It could be one of these ideas, or a mix of several. And scientists are still listening."
+]
+]
+},
+{
+"ch": "ff",
+"lines": [
+[
+"f01",
+"Mochi",
+"Ooh! Fun fact time! Did you know that...?"
+],
+[
+"f02",
+"Albert",
+"In 1974, the giant Arecibo radio telescope in Puerto Rico beamed a message into space, aimed at a star cluster called M13."
+],
+[
+"f03",
+"Albert",
+"It had simple pictures of humans, our DNA, and our solar system. But M13 is about 25,000 light years away, so any reply would take at least 50,000 years."
+],
+[
+"f04",
+"Mochi",
+"We already shouted in the dark forest?! Mind. Blown."
+]
+]
+},
+{
+"ch": "end",
+"lines": [
+[
+"e01",
+"Mochi",
+"Albert, I watched your face the whole time. I know the answer now!"
+],
+[
+"e02",
+"Albert",
+"You know nothing, Mochi."
+],
+[
+"e03",
+"Mochi",
+"Fine. Then just tell me one thing about your planet."
+],
+[
+"e04",
+"Albert",
+"One thing. Okay."
+],
+[
+"e05",
+"Mochi",
+"Do you have sweet chilli chicken pizza?"
+],
+[
+"e06",
+"Albert",
+"We do! But it's square."
+],
+[
+"e07",
+"Mochi",
+"Square pizza?! Nooo!"
+],
+[
+"e08",
+"Albert",
+"Which idea do you believe? The zoo, the dark forest, being early, or sleeping aliens? Tell us in the comments!"
+]
+]
+}
+]

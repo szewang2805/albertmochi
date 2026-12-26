@@ -1,0 +1,287 @@
+[
+{
+"ch": "intro",
+"lines": [
+[
+"a01",
+"Mochi",
+"Albert! Albert! Quantum computers are coming to steal my Bitcoin!"
+],
+[
+"a02",
+"Albert",
+"Your Bitcoin? Mochi, you don't have any Bitcoin."
+],
+[
+"a03",
+"Mochi",
+"You made me a wallet. I named it the Tuna Fund."
+],
+[
+"a04",
+"Albert",
+"Ah. Right. The Tuna Fund. It has 12 dollars in it."
+],
+[
+"a05",
+"Mochi",
+"And the news says a quantum computer could crack it in nine minutes!"
+],
+[
+"a06",
+"Albert",
+"Okay. Let's slow down. To answer that, we need two things. First: what is Bitcoin, really?"
+],
+[
+"a07",
+"Mochi",
+"Digital tuna money."
+]
+]
+},
+{
+"ch": "p1",
+"lines": [
+[
+"n01",
+"Albert",
+"In 2008, someone using the name Satoshi Nakamoto published a short paper describing a new kind of money: Bitcoin. In January 2009, the first block was created. To this day, nobody knows who Satoshi really is."
+],
+[
+"n02",
+"Albert",
+"Bitcoin is digital money that works without a bank. You can send it directly to anyone in the world, at any time, without asking anyone's permission."
+],
+[
+"n03",
+"Albert",
+"So who keeps track of who owns what? A giant public notebook called the blockchain. Every transaction is written into blocks, and each block is chained to the one before it."
+],
+[
+"n04",
+"Albert",
+"And this notebook isn't kept in one place. Copies live on thousands of computers around the world. If someone tries to secretly change a page, everyone else can see it doesn't match."
+],
+[
+"n05",
+"Albert",
+"New blocks are added by miners. Their computers race to solve a hard puzzle, and the winner adds the next block, and earns new bitcoin as a reward."
+],
+[
+"n06",
+"Albert",
+"But there will only ever be 21 million bitcoin. About every four years, the mining reward is cut in half. That's called the halving."
+],
+[
+"b01",
+"Mochi",
+"Mining? I have claws. I'm an excellent digger."
+],
+[
+"b02",
+"Albert",
+"Not that kind of mining, Mochi. It's computers doing math, not cats digging."
+],
+[
+"b03",
+"Mochi",
+"Math. Ugh."
+],
+[
+"b04",
+"Albert",
+"Math is exactly what protects your Tuna Fund. Let's see how."
+]
+]
+},
+{
+"ch": "p2",
+"lines": [
+[
+"n07",
+"Albert",
+"Think of a Bitcoin address like a mailbox. Anyone can drop money into it. But only one key can open it: your private key."
+],
+[
+"n08",
+"Albert",
+"When you spend your bitcoin, your wallet uses your private key to create a digital signature. It proves the money is yours, without ever revealing the key itself."
+],
+[
+"n09",
+"Albert",
+"Behind that signature is a math problem. With normal computers, working backwards from your public key to your private key would take longer than the age of the universe."
+],
+[
+"n10",
+"Albert",
+"And here's an important detail. Most modern addresses hide your public key until the moment you spend. Remember that. It will matter in a minute."
+]
+]
+},
+{
+"ch": "p3",
+"lines": [
+[
+"n11",
+"Albert",
+"So what makes quantum computers special? A normal computer uses bits, each one a zero or a one. A quantum computer uses qubits, which can be in a mix of both at the same time."
+],
+[
+"n12",
+"Albert",
+"In 1994, mathematician Peter Shor discovered an algorithm that a large quantum computer could use to solve exactly the kind of math that protects Bitcoin signatures. In theory, it could work backwards from a public key to the private key."
+],
+[
+"n13",
+"Albert",
+"But here's a common mix-up. The real danger is to signatures, the locks on your coins. Mining is much less affected."
+],
+[
+"c01",
+"Mochi",
+"So where can I buy a quantum computer?"
+],
+[
+"c02",
+"Albert",
+"You can't. Not one that can do this. Nobody has built it yet."
+],
+[
+"c03",
+"Mochi",
+"Then why is everyone panicking?"
+],
+[
+"c04",
+"Albert",
+"Because the gap is getting smaller. Let's look at the numbers."
+]
+]
+},
+{
+"ch": "p4",
+"lines": [
+[
+"n14",
+"Albert",
+"Today's best quantum computers have around 1,000 to 1,200 physical qubits. And they're noisy, so only about a hundred of them can work as reliable, error-corrected qubits."
+],
+[
+"n15",
+"Albert",
+"In March 2026, Google researchers published a new estimate. A future machine with fewer than 500,000 physical qubits might crack a Bitcoin key in about nine minutes. That's 20 times less hardware than earlier estimates."
+],
+[
+"n16",
+"Albert",
+"Then, in September, the company IonQ modeled a different design: under 20,000 physical qubits, taking about 26 days."
+],
+[
+"n17",
+"Albert",
+"So when could this happen? One recent analysis estimated about a one in six chance by 2035, around 30% by 2040, and about 60% by 2050."
+],
+[
+"n18",
+"Albert",
+"And some coins are more at risk than others. About 30% of all bitcoin sits in addresses where the public key is already visible on the blockchain. That includes about 1.1 million coins believed to belong to Satoshi, which have never moved."
+]
+]
+},
+{
+"ch": "p5",
+"lines": [
+[
+"n19",
+"Albert",
+"So how is Bitcoin fighting back? Developers have proposed upgrades. One, called BIP 360, adds a new kind of address designed to keep public keys hidden. It's a first step."
+],
+[
+"n20",
+"Albert",
+"Another proposal, BIP 361, goes much further. Over about five years, it would phase out Bitcoin's old signatures. Coins that don't move to safer addresses in time could be frozen."
+],
+[
+"n21",
+"Albert",
+"That's very controversial. Should the network freeze Satoshi's coins? Or let a future quantum attacker take them? Bitcoin has no boss, so thousands of people have to agree."
+],
+[
+"n22",
+"Albert",
+"For everyday users, experts suggest simple habits: don't reuse the same address, and follow your wallet's upgrade plans. And of course, this video isn't financial advice."
+],
+[
+"n23",
+"Albert",
+"So, can a quantum computer break Bitcoin? Not today. Not with any machine that exists. But the threat is real enough that Bitcoin is already preparing. It's a race between quantum computers and Bitcoin's upgrades."
+]
+]
+},
+{
+"ch": "ff",
+"lines": [
+[
+"f01",
+"Mochi",
+"Ooh! Fun fact time! Did you know that...?"
+],
+[
+"f02",
+"Albert",
+"On May 22nd, 2010, a programmer named Laszlo Hanyecz paid 10,000 bitcoin for two pizzas. It was one of the first times bitcoin was used to buy something real."
+],
+[
+"f03",
+"Albert",
+"At today's prices, those two pizzas would be worth hundreds of millions of dollars! Every year, Bitcoin fans celebrate May 22nd as Bitcoin Pizza Day."
+],
+[
+"f04",
+"Mochi",
+"Two pizzas?! Mind. Blown."
+]
+]
+},
+{
+"ch": "end",
+"lines": [
+[
+"e01",
+"Mochi",
+"So my Tuna Fund is safe?"
+],
+[
+"e02",
+"Albert",
+"For now, yes. All 12 dollars of it."
+],
+[
+"e03",
+"Mochi",
+"Good. But just in case, I'm moving my savings somewhere quantum computers will never look."
+],
+[
+"e04",
+"Albert",
+"Where?"
+],
+[
+"e05",
+"Mochi",
+"The litter box."
+],
+[
+"e06",
+"Albert",
+"...Please don't."
+],
+[
+"e08",
+"Mochi",
+"Meow."
+]
+]
+}
+]

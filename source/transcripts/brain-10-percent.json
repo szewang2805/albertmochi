@@ -1,0 +1,367 @@
+[
+{
+"ch": "intro",
+"lines": [
+[
+"a01",
+"Mochi",
+"Albert! This ad says humans only use ten percent of their brains! And this pill unlocks the other 90%!"
+],
+[
+"a02",
+"Mochi",
+"If I take it, I'll be a genius! I'll get pizza super powers!"
+],
+[
+"a03",
+"Albert",
+"Pizza super powers?"
+],
+[
+"a04",
+"Mochi",
+"I'll make pizza appear just by thinking about it!"
+],
+[
+"a05",
+"Albert",
+"Sorry, Mochi. That ten percent idea is a myth. A total myth!"
+],
+[
+"a06",
+"Mochi",
+"A myth?!"
+],
+[
+"a07",
+"Albert",
+"Let's scan the science behind it!"
+]
+]
+},
+{
+"ch": "p1",
+"lines": [
+[
+"n01",
+"Albert",
+"Where did the ten percent idea come from? Our story starts more than a hundred years ago."
+],
+[
+"n02",
+"Albert",
+"In 1907, a famous psychologist named William James wrote that people use only a small part of what they could do."
+],
+[
+"n03",
+"Albert",
+"He meant that we could try harder, and learn more. He never said ten percent of our brains."
+],
+[
+"n04",
+"Albert",
+"But in 1936, a writer put that idea in the opening pages of a very popular self-help book, and added a number. Ten percent!"
+],
+[
+"n05",
+"Albert",
+"The number sounded scientific. People loved the idea of a secret super brain. So it spread, and spread."
+],
+[
+"n06",
+"Albert",
+"Even movies made stories about people who unlock the rest of their brains, and get super powers."
+],
+[
+"n07",
+"Albert",
+"It's a fun story. But scientists say it's not true. Let's look at the clues!"
+],
+[
+"b01",
+"Mochi",
+"So there's no secret 90%? No pizza powers?"
+],
+[
+"b02",
+"Albert",
+"Afraid not. But your brain is already amazing."
+],
+[
+"b03",
+"Mochi",
+"Prove it, alien."
+],
+[
+"b04",
+"Albert",
+"Challenge accepted! Clue number one!"
+]
+]
+},
+{
+"ch": "p2",
+"lines": [
+[
+"n08",
+"Albert",
+"Clue number one: energy."
+],
+[
+"n09",
+"Albert",
+"Your brain is only about two percent of your body weight. But it uses about 20% of your body's energy."
+],
+[
+"n10",
+"Albert",
+"That's like a tiny phone app using up one fifth of your whole battery!"
+],
+[
+"n11",
+"Albert",
+"Bodies don't waste energy like that. If 90% of the brain did nothing, why would your body keep paying for it?"
+],
+[
+"n12",
+"Albert",
+"It's like ordering a whole pizza, and only eating one slice. Every single day."
+],
+[
+"c01",
+"Mochi",
+"Only one slice?! That's the scariest thing I've ever heard!"
+],
+[
+"c02",
+"Albert",
+"Exactly. Your body thinks so too."
+],
+[
+"c03",
+"Mochi",
+"Okay, okay. What's clue number two?"
+],
+[
+"c04",
+"Albert",
+"Let's look inside a working brain!"
+]
+]
+},
+{
+"ch": "p3",
+"lines": [
+[
+"n13",
+"Albert",
+"Clue number two: brain scans."
+],
+[
+"n14",
+"Albert",
+"Today, scientists can watch a living brain at work, with special scanners. Busy areas light up, because they need more blood and oxygen."
+],
+[
+"n15",
+"Albert",
+"And every part of the brain has a job."
+],
+[
+"n16",
+"Albert",
+"The front helps you plan and make choices. The back helps you see. The sides help you hear and understand words."
+],
+[
+"n17",
+"Albert",
+"A part at the very back, called the cerebellum, helps you balance. And the brain stem keeps you breathing, and your heart beating."
+],
+[
+"n18",
+"Albert",
+"Over a whole day, scans show that we use all of these parts. Even when you're asleep, your brain stays busy!"
+],
+[
+"n19",
+"Albert",
+"Think of an orchestra. Not every instrument plays at the same moment. But every instrument gets used in the song."
+],
+[
+"d01",
+"Mochi",
+"So my brain is an orchestra? Which part plays the pizza song?"
+],
+[
+"d02",
+"Albert",
+"Probably all of them, Mochi."
+],
+[
+"d03",
+"Mochi",
+"I knew it. I'm a pizza genius."
+]
+]
+},
+{
+"ch": "p4",
+"lines": [
+[
+"n20",
+"Albert",
+"Clue number three: what happens when a brain gets hurt."
+],
+[
+"n21",
+"Albert",
+"If 90% of the brain was unused, getting hurt there wouldn't matter much."
+],
+[
+"n22",
+"Albert",
+"But doctors know that damage to almost any part of the brain causes problems. With moving, talking, seeing, or remembering."
+],
+[
+"n23",
+"Albert",
+"There is no spare part. No secret empty room."
+],
+[
+"n24",
+"Albert",
+"And brain cells follow a simple rule: use it, or lose it. Connections that aren't used get weaker over time. A brain can't keep 90% asleep."
+],
+[
+"g01",
+"Mochi",
+"Albert, if I really used all my brain at once, would I explode?"
+],
+[
+"g02",
+"Albert",
+"No exploding. But it would not be a good idea either."
+],
+[
+"g03",
+"Mochi",
+"Why not?"
+]
+]
+},
+{
+"ch": "p5",
+"lines": [
+[
+"n25",
+"Albert",
+"Here's a tiny bit of truth hiding in the myth."
+],
+[
+"n26",
+"Albert",
+"Your brain cells don't all fire at the same time. At any moment, only some are very busy."
+],
+[
+"n27",
+"Albert",
+"And that's a good thing! If every brain cell fired at once, it would be like a storm in your head, called a seizure."
+],
+[
+"n28",
+"Albert",
+"So it's not that we use ten percent. It's that we use the right parts, at the right time."
+],
+[
+"n29",
+"Albert",
+"So can you make your brain better? Yes! But not with a magic pill."
+],
+[
+"n30",
+"Albert",
+"Get good sleep. That's when your brain saves your memories."
+],
+[
+"n31",
+"Albert",
+"Move your body! Scientists recently found that just 20 minutes of exercise can make brain areas for learning and memory light up with activity."
+],
+[
+"n32",
+"Albert",
+"And keep learning new things. Every time you learn, your brain builds new connections."
+],
+[
+"h01",
+"Mochi",
+"Albert, how much of their brains do people on your planet use?"
+],
+[
+"h02",
+"Albert",
+"My planet? Oh, we use... uh... Oh, look! A butterfly!"
+],
+[
+"h03",
+"Mochi",
+"Where?! Where?!"
+],
+[
+"h04",
+"Albert",
+"Phew."
+]
+]
+},
+{
+"ch": "ff",
+"lines": [
+[
+"f01",
+"Albert",
+"Ooh! Fun fact time! Did you know that...?"
+],
+[
+"f02",
+"Albert",
+"Your brain can't feel pain! It has no pain sensors of its own."
+],
+[
+"f03",
+"Albert",
+"That's why, for some brain surgeries, doctors keep the patient awake and talking, so they can check that everything still works!"
+],
+[
+"f04",
+"Mochi",
+"Awake during brain surgery?! Mind. Blown."
+]
+]
+},
+{
+"ch": "end",
+"lines": [
+[
+"e01",
+"Mochi",
+"So no magic pill. I'll just have to use my brain the normal way."
+],
+[
+"e02",
+"Albert",
+"You already use all of it, Mochi. Every day."
+],
+[
+"e03",
+"Mochi",
+"Then my whole brain agrees on one thing. Pizza."
+],
+[
+"e04",
+"Albert",
+"Did you believe the ten percent myth? Tell us in the comments!"
+]
+]
+}
+]

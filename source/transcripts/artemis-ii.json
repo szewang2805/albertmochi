@@ -1,0 +1,462 @@
+[
+{
+"ch": "intro",
+"lines": [
+[
+"a01",
+"Mochi",
+"Albert! The news is showing the best space pictures of the year. And so many are from the Moon trip, Artemis Two!"
+],
+[
+"a02",
+"Albert",
+"Ah, Artemis Two! I saw their little spaceship fly past our UFO window. Four humans inside, waving at the Moon."
+],
+[
+"a03",
+"Mochi",
+"Did they leave a pizza on the Moon for me?"
+],
+[
+"a04",
+"Albert",
+"They didn't even land, Mochi. They just flew around it, and came home."
+],
+[
+"a05",
+"Mochi",
+"Flew all that way, and didn't land? Then why go at all?!"
+],
+[
+"a06",
+"Albert",
+"Oh, there were lots of reasons. They broke a record, and saw parts of the Moon no human had ever seen..."
+],
+[
+"a07",
+"Albert",
+"...and they had a little problem with the toilet."
+],
+[
+"a08",
+"Mochi",
+"The toilet?!"
+],
+[
+"a09",
+"Albert",
+"Let's scan the story from the beginning!"
+]
+]
+},
+{
+"ch": "p1",
+"lines": [
+[
+"n01",
+"Albert",
+"Our story starts more than 50 years ago, with a space program called Apollo."
+],
+[
+"n02",
+"Albert",
+"Between 1968 and 1972, 24 astronauts flew to the Moon, and 12 of them walked on it."
+],
+[
+"n03",
+"Albert",
+"Then, in December 1972, the last astronauts left the Moon. And no human went back for 54 years."
+],
+[
+"n04",
+"Albert",
+"Why? Going to the Moon was super expensive. Once America had won the race to get there, many people stopped wanting to pay for it."
+],
+[
+"n05",
+"Albert",
+"So NASA switched to space jobs closer to home, like the Space Shuttle and the International Space Station."
+],
+[
+"n06",
+"Albert",
+"Imagine a famous restaurant that closed for 50 years. To open again, you can't just unlock the door. You need a new kitchen, new tools, and new cooks."
+],
+[
+"n07",
+"Albert",
+"That's what NASA had to do. A brand new rocket called SLS, and a brand new spaceship called Orion."
+],
+[
+"n08",
+"Albert",
+"They named the new Moon program Artemis."
+],
+[
+"b01",
+"Mochi",
+"Artemis? That sounds like a pizza flavor."
+],
+[
+"b02",
+"Albert",
+"Ha! In old Greek stories, Artemis was the twin sister of Apollo. So the new program is Apollo's twin!"
+],
+[
+"b03",
+"Mochi",
+"A twin sister who finishes what her brother started. I like her."
+],
+[
+"b04",
+"Albert",
+"And this time, NASA doesn't just want to visit. They want to stay on the Moon, and one day, use it as a stepping stone to Mars."
+]
+]
+},
+{
+"ch": "p2",
+"lines": [
+[
+"n09",
+"Albert",
+"Artemis One flew in 2022 with no people inside, just test dummies. Artemis Two was the real thing."
+],
+[
+"n10",
+"Albert",
+"Four astronauts were chosen. Commander Reid Wiseman, pilot Victor Glover, and mission specialist Christina Koch, from NASA..."
+],
+[
+"n11",
+"Albert",
+"...and Jeremy Hansen, from the Canadian Space Agency."
+],
+[
+"n12",
+"Albert",
+"Together they made history. Christina became the first woman to fly to the Moon, Victor the first Black astronaut, and Jeremy the first person from outside America."
+],
+[
+"n13",
+"Albert",
+"They named their spaceship Integrity. That means doing the right thing, even when nobody is watching."
+],
+[
+"n14",
+"Albert",
+"On April first, 2026, the giant SLS rocket roared off the launch pad in Florida."
+],
+[
+"n15",
+"Albert",
+"Inside, a tiny plush toy named Rise was floating around. It was their zero gravity indicator. When the toy floats, you know you've reached space!"
+],
+[
+"n16",
+"Albert",
+"The next day, Orion fired its engine for about six minutes, and pointed itself toward the Moon."
+],
+[
+"c01",
+"Mochi",
+"A floating toy that tells you you're in space? I want one! I'll call mine Pepperoni."
+],
+[
+"c02",
+"Albert",
+"Mochi, everything floats in space. Including you."
+],
+[
+"c02b",
+"Mochi",
+"Wait! If a floating toy means you're in space... why am I not floating?"
+],
+[
+"c02c",
+"Albert",
+"Because I switched on our artificial gravity! Human spaceships don't have that yet. That's why their toy floats."
+],
+[
+"c03",
+"Mochi",
+"Then how do they get to the Moon and come back, without landing?"
+],
+[
+"c04",
+"Albert",
+"That's the cleverest part. Let me show you!"
+]
+]
+},
+{
+"ch": "p3",
+"lines": [
+[
+"n17",
+"Albert",
+"Artemis Two didn't land on the Moon, or circle it again and again. It flew a giant figure eight."
+],
+[
+"n18",
+"Albert",
+"This path is called a free return trajectory."
+],
+[
+"n19",
+"Albert",
+"Think of a skateboard ramp shaped like a U. You roll down one side, swoop up the other, and the ramp itself turns you around. You don't even need to push."
+],
+[
+"n20",
+"Albert",
+"The Moon's gravity was the ramp. It swung Orion around the back of the Moon, and threw it home toward Earth."
+],
+[
+"n21",
+"Albert",
+"Why fly this way? Safety! Even if the engine broke, gravity would still bring the crew home."
+],
+[
+"n22",
+"Albert",
+"Then came the scariest moment. Behind the Moon, radio signals can't reach Earth."
+],
+[
+"n23",
+"Albert",
+"For about 40 minutes, Mission Control could not hear the astronauts at all."
+],
+[
+"n24",
+"Albert",
+"During that silence, Orion swooped about 6,500 kilometers above the Moon, at more than 5,000 kilometers per hour."
+],
+[
+"d01",
+"Mochi",
+"40 minutes without calling anyone? I'd order a pizza right away!"
+],
+[
+"d02",
+"Albert",
+"Sorry, Mochi. No pizza delivery behind the Moon."
+],
+[
+"d03",
+"Mochi",
+"Worst. Neighborhood. Ever."
+]
+]
+},
+{
+"ch": "p4",
+"lines": [
+[
+"n25",
+"Albert",
+"On April sixth, the sixth day of the mission, the crew broke a record that had stood for 56 years."
+],
+[
+"n26",
+"Albert",
+"The old record belonged to Apollo Thirteen, in 1970."
+],
+[
+"n27",
+"Albert",
+"On their way to the Moon, an oxygen tank exploded. To get home safely, they had to swing around the Moon, and they went farther from Earth than anyone ever had."
+],
+[
+"n28",
+"Albert",
+"Artemis Two beat that, reaching about 407,000 kilometers from Earth. That's around 6,600 kilometers farther than Apollo Thirteen."
+],
+[
+"n29",
+"Albert",
+"And they saw things no human eyes had ever seen. Parts of the Moon's far side, like a giant ring-shaped crater called the Orientale Basin."
+],
+[
+"n30",
+"Albert",
+"Why send people, when we have cameras? The mission's lead scientist said the human eye is the best camera there is. Our eyes catch colors and tiny details that machines can miss."
+],
+[
+"n31",
+"Albert",
+"Then the Moon slid in front of the Sun, and the crew watched a total solar eclipse from space!"
+],
+[
+"n32",
+"Albert",
+"They also watched the Earth sink behind the Moon. An Earthset!"
+],
+[
+"n33",
+"Albert",
+"And there was a quiet moment, too. The crew asked to name a crater Carroll, after the commander's wife, who had passed away."
+],
+[
+"g01",
+"Mochi",
+"Albert, what's the worst thing that can happen on a long space trip?"
+],
+[
+"g02",
+"Albert",
+"Hmm... the toilet breaks."
+],
+[
+"g03",
+"Mochi",
+"Wait, that really happened?!"
+]
+]
+},
+{
+"ch": "p5",
+"lines": [
+[
+"n34",
+"Albert",
+"Yes! Artemis Two was the first Moon spaceship with a proper toilet. The Apollo astronauts just used bags."
+],
+[
+"n35",
+"Albert",
+"But only a few hours after launch, a warning light blinked. The toilet's fan was jammed!"
+],
+[
+"n36",
+"Albert",
+"Christina Koch became the space plumber. With help from Mission Control, she got it working again."
+],
+[
+"n37",
+"Albert",
+"Later, the pipe that dumps wastewater into space got blocked. Engineers think some pee had frozen inside it."
+],
+[
+"n38",
+"Albert",
+"So for a while, the crew had to use backup pee bags, just like the old days."
+],
+[
+"n39",
+"Albert",
+"Even their email didn't work at first! Mission Control had to fix it from Earth."
+],
+[
+"n40",
+"Albert",
+"That's why it's called a test flight. You find the little problems now, so the next crew doesn't have to."
+],
+[
+"n41",
+"Albert",
+"After the Moon, the trip home took four days."
+],
+[
+"n42",
+"Albert",
+"Orion hit Earth's air at about 40,000 kilometers per hour. Its heat shield glowed at around 2,800 degrees Celsius. That's about half as hot as the surface of the Sun!"
+],
+[
+"n43",
+"Albert",
+"Then big parachutes opened, and on April tenth, Orion splashed down in the Pacific Ocean, off the coast of California."
+],
+[
+"n44",
+"Albert",
+"Four astronauts, ten days, and one very famous toilet. Mission complete!"
+],
+[
+"n45",
+"Albert",
+"What's next? Next year, Artemis Three will practice docking Orion with a Moon lander, close to Earth."
+],
+[
+"n46",
+"Albert",
+"Then, around 2028, astronauts should finally walk on the Moon again. And one of those landers is SpaceX's Starship, the rocket caught with chopsticks!"
+],
+[
+"h01",
+"Mochi",
+"Albert, the astronauts went farther than any human ever. Is your planet even farther than that?"
+],
+[
+"h02",
+"Albert",
+"Much, much farther... Oh, look! A butterfly!"
+],
+[
+"h03",
+"Mochi",
+"Where?! Where?!"
+],
+[
+"h04",
+"Albert",
+"Phew."
+]
+]
+},
+{
+"ch": "ff",
+"lines": [
+[
+"f01",
+"Albert",
+"Ooh! Fun fact time! Did you know that...?"
+],
+[
+"f02",
+"Albert",
+"There is no dark side of the Moon! The far side gets just as much sunshine as the side we see."
+],
+[
+"f03",
+"Albert",
+"We just never see it from Earth, because the Moon always shows us the same face. Only 28 humans have ever seen it with their own eyes!"
+],
+[
+"f04",
+"Mochi",
+"So the dark side isn't dark at all?! Mind. Blown."
+]
+]
+},
+{
+"ch": "end",
+"lines": [
+[
+"e01",
+"Mochi",
+"Albert, why did the astronauts want to go so far, even with a broken toilet?"
+],
+[
+"e02",
+"Albert",
+"When they broke the record, the crew said they hope it won't last long. They want the next generation to go even farther."
+],
+[
+"e03",
+"Albert",
+"Maybe someone watching right now will be the one to break it!"
+],
+[
+"e04",
+"Mochi",
+"And when they build a Moon base, I'll open the very first sweet chilli chicken pizza shop there."
+],
+[
+"e05",
+"Albert",
+"Where would you go, if you could fly around the Moon? Tell us in the comments!"
+]
+]
+}
+]

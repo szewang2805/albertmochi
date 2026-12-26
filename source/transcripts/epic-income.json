@@ -1,0 +1,282 @@
+[
+{
+"ch": "intro",
+"lines": [
+[
+"a01",
+"Mochi",
+"Albert! Wake up! I need money."
+],
+[
+"a02",
+"Albert",
+"Mochi, you're a cat. You don't need money."
+],
+[
+"a03",
+"Mochi",
+"Elon Musk says everyone will get universal epic income. I am part of everyone."
+],
+[
+"a04",
+"Albert",
+"Ah. You watched the news again."
+],
+[
+"a05",
+"Mochi",
+"He said robots will do all the work, and everyone gets paid anyway. Epic money. For doing nothing."
+],
+[
+"a06",
+"Albert",
+"That's... roughly what he said, yes."
+],
+[
+"a07",
+"Mochi",
+"I'm already excellent at doing nothing."
+],
+[
+"a08",
+"Albert",
+"You are a true professional. But this idea is bigger than it sounds. Is it real? Is it even possible? And who pays for it?"
+],
+[
+"a09",
+"Mochi",
+"The robots, obviously."
+]
+]
+},
+{
+"ch": "p1",
+"lines": [
+[
+"n01",
+"Albert",
+"Let's start with the basic version: universal basic income, or UBI. The idea is simple. The government sends every adult a regular payment, say once a month. You don't have to be poor to get it, and you don't need a job. Everyone gets the same amount, with no strings attached."
+],
+[
+"n02",
+"Albert",
+"The goal is a safety floor that nobody can fall below. Supporters say it's simpler than many welfare programs, and it gives people the freedom to change jobs, go back to school, or start a business."
+],
+[
+"n03",
+"Albert",
+"The idea is older than you might think. In 1797, Thomas Paine, one of America's founding thinkers, proposed giving every citizen a sum of money, paid for by a tax on land. In the 1960s, economist Milton Friedman suggested a negative income tax, where people earning very little would get money back from the government."
+],
+[
+"n04",
+"Albert",
+"And in Alaska, a small version already exists. Since 1982, almost every resident has received a yearly check from the state's oil wealth fund. In 2026, it was 1,200 dollars, including a 200 dollar energy relief payment."
+]
+]
+},
+{
+"ch": "p2",
+"lines": [
+[
+"n05",
+"Albert",
+"Countries have tested it too. From 2017 to 2018, Finland gave 2,000 unemployed people 560 euros a month, with no conditions. They didn't find jobs much faster, but they felt happier and less stressed."
+],
+[
+"n06",
+"Albert",
+"In the United States, a study backed by OpenAI's Sam Altman gave 1,000 low-income people a thousand dollars a month, for three years. They spent more on food, rent and transport. Some took better jobs, or started planning a business. On average, they worked slightly less, and their health didn't change much."
+],
+[
+"b01",
+"Mochi",
+"Wait. So free money already exists?"
+],
+[
+"b02",
+"Albert",
+"Small amounts, in small places. Enough to help, but not enough to live on."
+],
+[
+"b03",
+"Mochi",
+"That's basic. I want epic."
+],
+[
+"b04",
+"Albert",
+"Then let's look at what Elon Musk is actually proposing."
+]
+]
+},
+{
+"ch": "p3",
+"lines": [
+[
+"n07",
+"Albert",
+"Musk has talked about this for years. Back in 2016, he said automation would probably lead to some kind of universal basic income. But by 2023, he had changed one word. Not basic income, but universal high income."
+],
+[
+"n08",
+"Albert",
+"In April 2026, he went further. He wrote on X that universal high income, through checks issued by the federal government, is the best way to deal with unemployment caused by AI."
+],
+[
+"n09",
+"Albert",
+"And this month, in an interview with Tim Pool, he upgraded it again. He said high income might be an underestimate, and called it universal epic income. He said it could arrive within five to ten years, maybe even sooner."
+],
+[
+"n10",
+"Albert",
+"So why does he think this could work? His argument goes like this. Humanoid robots and super-intelligent AI could soon do almost every job. He expects billions of robots within ten to 15 years."
+],
+[
+"n11",
+"Albert",
+"If robots can build houses, grow food, and make products, the cost of making things could fall dramatically. When the world can produce far more goods and services, Musk argues, the government could hand out money without causing inflation, because there would be plenty of things to buy."
+],
+[
+"n12",
+"Albert",
+"He even says this is the only way out of America's huge national debt, because the economy would grow so fast. And in his vision, money itself might change, one day measured in energy instead of dollars."
+],
+[
+"c01",
+"Mochi",
+"Robots make tuna. Tuna gets cheap. I get epic money. I love this plan."
+],
+[
+"c02",
+"Albert",
+"It does sound wonderful. But many economists are asking some hard questions."
+],
+[
+"c03",
+"Mochi",
+"Economists are no fun."
+],
+[
+"c04",
+"Albert",
+"Let's hear them anyway."
+]
+]
+},
+{
+"ch": "p4",
+"lines": [
+[
+"n13",
+"Albert",
+"Question one: the cost. Giving every American adult just a thousand dollars a month would cost more than 3 trillion dollars a year. A high, or epic, income would cost many times more. Some critics say any government that tried it today would go bankrupt."
+],
+[
+"n14",
+"Albert",
+"Supporters reply that taxes could win back part of that money, and that a much richer, robot-powered economy could afford it. But that economy doesn't exist yet."
+],
+[
+"n15",
+"Albert",
+"Question two: inflation. If everyone suddenly has more money, but there aren't enough goods yet, prices could rise. Musk's answer depends on robots producing enough first. So the timing really matters."
+],
+[
+"n16",
+"Albert",
+"Question three: who owns the robots? If a few companies own most of the machines, someone has to decide how that wealth is shared, through taxes or some new kind of dividend. Musk hasn't explained exactly how that would work."
+],
+[
+"n17",
+"Albert",
+"Question four: meaning. Even Musk has asked: if machines can do everything better than us, where will people find purpose? For many people, work gives structure and pride, not just a paycheck."
+],
+[
+"n18",
+"Albert",
+"And finally, timing. Musk is famous for bold predictions that arrive later than promised, like fully self-driving cars. Billions of robots in ten years would be a huge leap from where we are today."
+]
+]
+},
+{
+"ch": "p5",
+"lines": [
+[
+"n19",
+"Albert",
+"So where does that leave us? Universal epic income is not a program you can sign up for. No government has a plan to pay it. It's a prediction: a vision of what could happen if AI and robots make the world incredibly productive."
+],
+[
+"n20",
+"Albert",
+"Some people see it as a hopeful path to a world without poverty. Others see it as an expensive dream that distracts from real problems, like helping workers today. The honest answer is: it depends on technology that nobody has built yet."
+]
+]
+},
+{
+"ch": "ff",
+"lines": [
+[
+"f01",
+"Mochi",
+"Ooh! Fun fact time! Did you know that...?"
+],
+[
+"f02",
+"Albert",
+"In 1969, U.S. President Richard Nixon proposed a guaranteed minimum income for poor families with children. It was called the Family Assistance Plan. A family of four would get 1,600 dollars a year."
+],
+[
+"f03",
+"Albert",
+"It passed the House of Representatives twice, in 1970 and 1971! But it got stuck in the Senate, and never became law. So America came surprisingly close to a kind of basic income, more than 50 years ago!"
+],
+[
+"f04",
+"Mochi",
+"Whoa. Mind. Blown."
+]
+]
+},
+{
+"ch": "end",
+"lines": [
+[
+"e01",
+"Mochi",
+"So... no epic money yet?"
+],
+[
+"e02",
+"Albert",
+"Not yet, Mochi. Maybe one day. Maybe never."
+],
+[
+"e03",
+"Mochi",
+"Then I'll start small. Universal epic snacks."
+],
+[
+"e04",
+"Albert",
+"That's not how it... fine. One snack."
+],
+[
+"e06",
+"Mochi",
+"And if a robot takes your job, tell it to bring my tuna."
+],
+[
+"e07",
+"Albert",
+"Mochi!"
+],
+[
+"e08",
+"Mochi",
+"Meow."
+]
+]
+}
+]

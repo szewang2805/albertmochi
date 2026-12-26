@@ -1,0 +1,427 @@
+[
+{
+"ch": "intro",
+"lines": [
+[
+"a01",
+"Mochi",
+"Albert! The news says lots of young people can't find their first job! And some people say AI is taking the jobs!"
+],
+[
+"a02",
+"Mochi",
+"What if AI takes my job too?"
+],
+[
+"a03",
+"Albert",
+"You have a job?"
+],
+[
+"a04",
+"Mochi",
+"Of course! Professional napper. And pizza taste tester!"
+],
+[
+"a05",
+"Albert",
+"Hmm. Humans have worried about machines taking jobs many times before."
+],
+[
+"a06",
+"Albert",
+"To guess the future, let's scan the past first!"
+]
+]
+},
+{
+"ch": "p1",
+"lines": [
+[
+"n01",
+"Albert",
+"Most machines change one kind of job. But a few inventions are like a master key that opens many doors at once."
+],
+[
+"n02",
+"Albert",
+"AI is probably one of them. It can help write, draw, code, answer phones, and much more."
+],
+[
+"n03",
+"Albert",
+"The last famous master key was steam power, during the Industrial Revolution, about 250 years ago. It changed factories, mines, trains, and ships."
+],
+[
+"n04",
+"Albert",
+"First, machines made thread cheap. Cloth got cheap, people bought more, and weavers were busier than ever. Their pay went up!"
+],
+[
+"n05",
+"Albert",
+"But then, weaving machines arrived too. Many weavers lost their work, and their families got poor."
+],
+[
+"n06",
+"Albert",
+"Some historians say that for several decades, the country made more and more stuff, but most workers' pay hardly grew."
+],
+[
+"n07",
+"Albert",
+"Imagine a pizza that keeps getting bigger. But the workers' slice stays tiny."
+],
+[
+"n08",
+"Albert",
+"In the long run, new jobs grew, and people became much richer. But the long run was a very long time, for the people living through it."
+],
+[
+"b01",
+"Mochi",
+"A giant pizza, and a tiny slice?! That's not fair!"
+],
+[
+"b02",
+"Albert",
+"Many workers thought so too."
+],
+[
+"b03",
+"Mochi",
+"So machines are good in the end, but hard in the middle?"
+],
+[
+"b04",
+"Albert",
+"Good summary! Now let's look at some jobs up close!"
+]
+]
+},
+{
+"ch": "p2",
+"lines": [
+[
+"n09",
+"Albert",
+"About a hundred years ago, tall buildings had elevator operators, who drove the elevator and stopped it at each floor."
+],
+[
+"n10",
+"Albert",
+"Self-driving elevators were already being invented. But people didn't trust them! Some stepped in, looked around, and walked right back out."
+],
+[
+"n11",
+"Albert",
+"Then, in 1945, about 15,000 building workers in New York went on strike, including elevator operators. About one and a half million office workers couldn't get to work!"
+],
+[
+"n12",
+"Albert",
+"Building owners didn't want that again. Over the next 20 years or so, automatic elevators took over, and the job nearly disappeared."
+],
+[
+"n13",
+"Albert",
+"But here's a twist. In Rio de Janeiro, in Brazil, a law said big office buildings had to keep elevator operators. So even in 2018, Rio still had a few thousand of them."
+],
+[
+"n14",
+"Albert",
+"Some say that protects jobs. Others say it wastes money on a job a button can do. What do you think?"
+],
+[
+"n15",
+"Albert",
+"Sometimes a job doesn't disappear. It changes. When cash machines arrived, people thought bank tellers were finished."
+],
+[
+"n16",
+"Albert",
+"But in America, the number of tellers grew, from about 300,000 in 1970, to about 600,000 in 2010!"
+],
+[
+"n17",
+"Albert",
+"Economists say each branch needed fewer tellers, so branches got cheaper, and banks opened more of them. Then online banking came, and teller jobs began shrinking again."
+],
+[
+"n18",
+"Albert",
+"So what's different this time? Past changes usually spread one industry at a time. AI tools can reach offices, call centers, and design studios almost at once."
+],
+[
+"n19",
+"Albert",
+"But changing how companies actually work still takes time. How fast it will really go? Nobody knows yet."
+],
+[
+"c01",
+"Mochi",
+"I know what I'll do. I'll go on strike! Like the elevator operators!"
+],
+[
+"c02",
+"Albert",
+"Mochi, you can't even press the elevator button. I have to carry you."
+],
+[
+"c03",
+"Mochi",
+"Fine. Then I'll strike from the sofa."
+],
+[
+"c04",
+"Albert",
+"Let's see what's happening right now!"
+]
+]
+},
+{
+"ch": "p3",
+"lines": [
+[
+"n20",
+"Albert",
+"In some places, finding a first job has gotten much harder. In early 2026, more than 1 million young people in the UK had no job, and weren't studying either. The most in over 12 years."
+],
+[
+"n21",
+"Albert",
+"In America, new university graduates now have a higher jobless rate than workers overall. Just a few years ago, they were about the same."
+],
+[
+"n22",
+"Albert",
+"A Stanford study found that young workers, in jobs AI can easily do, like customer service and coding, saw their jobs fall by about 16% compared to older workers. Mostly, companies just hired fewer beginners."
+],
+[
+"n23",
+"Albert",
+"But other economists say AI isn't the main reason. The graduate gap started before ChatGPT even came out. Higher interest rates, a slower economy, and remote work may matter more."
+],
+[
+"n24",
+"Albert",
+"And for all workers together, AI's effect on jobs looks small so far."
+],
+[
+"d01",
+"Mochi",
+"So is AI to blame or not?!"
+],
+[
+"d02",
+"Albert",
+"It's like a tummy ache. Maybe too much pizza. Maybe a cold. Maybe both! Doctors have to check carefully."
+],
+[
+"d03",
+"Mochi",
+"It's definitely not the pizza."
+],
+[
+"d04",
+"Albert",
+"Of course not."
+]
+]
+},
+{
+"ch": "p4",
+"lines": [
+[
+"n25",
+"Albert",
+"Here's an important idea. A job is made of many tasks."
+],
+[
+"n26",
+"Albert",
+"A teacher plans lessons, marks homework, explains ideas, and cheers up a sad student. AI might help with some tasks, but not all. A calculator does sums, but we still have math teachers!"
+],
+[
+"n27",
+"Albert",
+"Researchers also found that where companies use AI to replace work, jobs for young people went down. But where people use AI as a helper, jobs didn't go down."
+],
+[
+"n28",
+"Albert",
+"A robot vacuum cleans the floor for you. That's a replacement. A power drill helps you build faster. That's a helper."
+],
+[
+"g01",
+"Mochi",
+"Albert, my mom taught me to catch butterflies when I was a kitten."
+],
+[
+"g02",
+"Albert",
+"How many have you caught?"
+],
+[
+"g03",
+"Mochi",
+"Zero. But I learned a lot!"
+],
+[
+"g04",
+"Albert",
+"That's actually a really important idea!"
+]
+]
+},
+{
+"ch": "p5",
+"lines": [
+[
+"n29",
+"Albert",
+"Think of a career like a ladder. Beginner jobs are the bottom step. By doing simple tasks, beginners learn."
+],
+[
+"n30",
+"Albert",
+"If AI does all the simple tasks, the bottom step disappears. And if nobody learns at the bottom today, who will be the experts at the top tomorrow?"
+],
+[
+"n31",
+"Albert",
+"So how can we fix this? Experts have some ideas."
+],
+[
+"n32",
+"Albert",
+"Companies can keep hiring beginners, and redesign their jobs to learn with AI. IBM said it plans to triple its beginner hiring in America this year."
+],
+[
+"n33",
+"Albert",
+"Governments can help pay for young people's first jobs. This year, the UK started a program that puts 18 to 24 year olds into paid jobs."
+],
+[
+"n34",
+"Albert",
+"Schools can teach students to use AI wisely, and give them real work experience, like apprenticeships."
+],
+[
+"n35",
+"Albert",
+"But to be honest, training alone can't create jobs if the economy is weak. Experts are still arguing about what works best."
+],
+[
+"h01",
+"Mochi",
+"Albert, on your planet, do robots do all the jobs?"
+],
+[
+"h02",
+"Albert",
+"My planet? Oh, our robots... uh... Oh, look! A butterfly!"
+],
+[
+"h03",
+"Mochi",
+"Where?! This time I'll catch it!"
+],
+[
+"h04",
+"Albert",
+"Phew."
+]
+]
+},
+{
+"ch": "p6",
+"lines": [
+[
+"n36",
+"Albert",
+"So, what will the future look like? The World Economic Forum asked more than a thousand big employers."
+],
+[
+"n37",
+"Albert",
+"Their guess: by 2030, about 170 million new jobs, and 92 million lost. An overall gain of about 78 million. And that's from all kinds of changes together, not just AI."
+],
+[
+"n38",
+"Albert",
+"But these are guesses. Some experts worry the changes could be much bigger, as AI gets more powerful."
+],
+[
+"n39",
+"Albert",
+"So what can you do? Learn the things AI still finds hard. Caring for people. Working with your hands. Robots still find folding laundry really hard!"
+],
+[
+"n40",
+"Albert",
+"And asking good questions. AI gives answers, but people decide what's worth asking."
+],
+[
+"n41",
+"Albert",
+"And if AI does change lots of jobs, governments can choose. Keep old jobs, like Rio's elevators. Help people move to new jobs. Or something bolder."
+],
+[
+"n42",
+"Albert",
+"Some people say: give everyone some money every month! It's called universal basic income. And that's our next episode!"
+]
+]
+},
+{
+"ch": "ff",
+"lines": [
+[
+"f01",
+"Albert",
+"Ooh! Fun fact time! Did you know that...?"
+],
+[
+"f02",
+"Albert",
+"\"Computer\" used to be a job for people! NASA hired math experts to calculate rocket paths by hand. Their job title was computer."
+],
+[
+"f03",
+"Albert",
+"Then machine computers took their job, and even their name! But some of them learned to program the new machines, and became early programmers."
+],
+[
+"f04",
+"Mochi",
+"The machines stole their name?! Mind. Blown."
+]
+]
+},
+{
+"ch": "end",
+"lines": [
+[
+"e01",
+"Mochi",
+"So AI won't take all the jobs. But lots of jobs will change."
+],
+[
+"e02",
+"Albert",
+"Exactly. And how it goes depends on the choices people make."
+],
+[
+"e03",
+"Mochi",
+"Well, AI will never take my job. Nobody naps like me."
+],
+[
+"e04",
+"Albert",
+"What job do you want when you grow up? Could AI do it? Tell us in the comments!"
+]
+]
+}
+]

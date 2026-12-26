@@ -1,0 +1,367 @@
+[
+{
+"ch": "intro",
+"lines": [
+[
+"a01",
+"Mochi",
+"Albert! Albert! The news says a star EXPLODED!"
+],
+[
+"a02",
+"Albert",
+"Ah, yes. Supernova 2026 A H V U. It blew up last month."
+],
+[
+"a03",
+"Albert",
+"But don't worry. It's 50 million light years away. Very, very far."
+],
+[
+"a04",
+"Mochi",
+"But what about OUR star? Will the Sun explode too?! Who will warm my sleeping spot?!"
+],
+[
+"a05",
+"Albert",
+"Good question! Stars are a lot like living things. They are born, they live, and one day, they die."
+],
+[
+"a06",
+"Mochi",
+"Stars can DIE?!"
+],
+[
+"a07",
+"Albert",
+"Let me show you the whole life of a star!"
+]
+]
+},
+{
+"ch": "p1",
+"lines": [
+[
+"n01",
+"Albert",
+"Every star starts its life inside a giant cloud of gas and dust, called a nebula."
+],
+[
+"n02",
+"Albert",
+"It's made mostly of hydrogen, the simplest stuff in the universe."
+],
+[
+"n02b",
+"Albert",
+"By the way, if you love nebula pictures, check out our episode about NASA's new Roman Space Telescope. It just took a stunning photo of the Carina Nebula!"
+],
+[
+"n03",
+"Albert",
+"Inside the cloud, gravity slowly pulls the gas together into clumps. Like rolling a snowball."
+],
+[
+"n04",
+"Albert",
+"The tighter the clump gets, the hotter it gets in the middle."
+],
+[
+"n05",
+"Albert",
+"When the center reaches about 10 million degrees, something amazing happens. Hydrogen starts to fuse into helium, and the clump lights up. A star is born!"
+],
+[
+"n06",
+"Albert",
+"For most of its life, a star is in a tug of war. Gravity squeezes it inward, and the energy from the center pushes outward. As long as the two stay balanced, the star shines steadily."
+],
+[
+"n07",
+"Albert",
+"Our Sun is doing exactly that right now. It's about 4.6 billion years old, and it's roughly halfway through its life."
+],
+[
+"b01",
+"Mochi",
+"Halfway? So the Sun is middle-aged?"
+],
+[
+"b02",
+"Mochi",
+"Like you, Albert?"
+],
+[
+"b03",
+"Albert",
+"Excuse me! We aliens don't age like Earthlings!"
+],
+[
+"b04",
+"Mochi",
+"So... how old ARE you?"
+],
+[
+"b05",
+"Albert",
+"Next question. Let's talk about how stars die."
+]
+]
+},
+{
+"ch": "p2",
+"lines": [
+[
+"n08",
+"Albert",
+"How a star dies depends on one simple thing: how big it is."
+],
+[
+"n09",
+"Albert",
+"Let's meet three stars. A small one, a medium one like our Sun, and a giant."
+],
+[
+"n10",
+"Albert",
+"First, the small star. Stars smaller than the Sun are called red dwarfs. They are the most common stars in our galaxy, about three out of every four."
+],
+[
+"n11",
+"Albert",
+"Red dwarfs burn their fuel very, very slowly. So slowly, they can shine for trillions of years."
+],
+[
+"n12",
+"Albert",
+"The universe is only about 14 billion years old. So not a single red dwarf has died of old age yet!"
+],
+[
+"n13",
+"Albert",
+"Now, our medium star, the Sun. In about 5 billion years, it will start to run low on hydrogen."
+],
+[
+"n14",
+"Albert",
+"Then it will swell up into a huge red giant, maybe big enough to swallow Mercury and Venus."
+],
+[
+"n15",
+"Albert",
+"After that, it gently puffs off its outer layers, like blowing a giant colorful bubble. Astronomers call this a planetary nebula, even though it has nothing to do with planets."
+],
+[
+"n16",
+"Albert",
+"In the middle, the Sun's core will be left behind as a white dwarf. It's only about the size of Earth, but super heavy. One teaspoon of it would weigh several tons!"
+],
+[
+"n17",
+"Albert",
+"Then the white dwarf slowly cools down, like the last glowing coal in a campfire."
+],
+[
+"c01",
+"Mochi",
+"So the Sun won't explode? It just makes a pretty bubble?"
+],
+[
+"c02",
+"Albert",
+"Exactly. Your sleeping spot is safe for billions of years."
+],
+[
+"c03",
+"Mochi",
+"Then who explodes?"
+],
+[
+"c04",
+"Albert",
+"The giants!"
+]
+]
+},
+{
+"ch": "p3",
+"lines": [
+[
+"n18",
+"Albert",
+"Stars more than about eight times heavier than the Sun live fast. They burn so hot that they use up their fuel in just a few million years."
+],
+[
+"n19",
+"Albert",
+"When they get old, they swell into red supergiants, some of the biggest stars in the universe."
+],
+[
+"n20",
+"Albert",
+"Inside, they cook heavier and heavier stuff. Carbon, oxygen, all the way up to iron."
+],
+[
+"n21",
+"Albert",
+"But iron is a dead end. It can't give the star any more energy. So in less than a second, the core collapses, and the star explodes!"
+],
+[
+"n22",
+"Albert",
+"That's a supernova. For a few weeks, one exploding star can shine brighter than a whole galaxy."
+],
+[
+"n23",
+"Albert",
+"What's left behind is tiny and incredibly heavy. A neutron star, about the size of a city. Or, if the star was big enough, a black hole."
+],
+[
+"n24",
+"Albert",
+"You can see a red supergiant yourself. Betelgeuse, the orange star in Orion's shoulder. This year, astronomers finally confirmed it has a hidden companion star."
+],
+[
+"n25",
+"Albert",
+"One day, Betelgeuse will explode, and it will be bright enough to see in the daytime. But maybe not for another 100,000 years. And it's far enough away to be totally safe."
+],
+[
+"d01",
+"Mochi",
+"Wait. When a star dies, where does all its stuff go?"
+],
+[
+"d02",
+"Albert",
+"That's the best part. Nothing is wasted!"
+]
+]
+},
+{
+"ch": "p4",
+"lines": [
+[
+"n26",
+"Albert",
+"When a star puffs off its layers, or explodes, the gas and dust fly out into space."
+],
+[
+"n27",
+"Albert",
+"That material mixes with other clouds, and becomes a brand new nebula."
+],
+[
+"n28",
+"Albert",
+"Then gravity starts rolling it into clumps again, and new stars are born, with new planets around them."
+],
+[
+"n29",
+"Albert",
+"Stars are the universe's recycling machines. Nebula, star, death, nebula, new star. Again and again."
+],
+[
+"n30",
+"Albert",
+"Our own Sun and Earth were made from the leftovers of stars that died long before them."
+],
+[
+"n31",
+"Albert",
+"And here's the amazing part. Apart from hydrogen, almost every atom in your body was made inside a star. The carbon in your cells, the oxygen you breathe, the iron in your blood."
+],
+[
+"n32",
+"Albert",
+"You are made of star stuff."
+],
+[
+"g01",
+"Mochi",
+"What about my sweet chilli chicken pizza? Is that made of dead stars too?"
+],
+[
+"g02",
+"Albert",
+"Yes! The carbon in the dough, the calcium in the cheese, even the salt. All cooked inside stars."
+],
+[
+"g03",
+"Albert",
+"Well, the hydrogen came from the Big Bang. But almost everything else, stars."
+],
+[
+"g04",
+"Mochi",
+"So I'm not eating pizza. I'm eating... the universe."
+],
+[
+"g05",
+"Albert",
+"That's one way to put it."
+]
+]
+},
+{
+"ch": "ff",
+"lines": [
+[
+"f01",
+"Albert",
+"Ooh! Fun fact time! Did you know that...?"
+],
+[
+"f02",
+"Albert",
+"The gold in a gold ring was probably made when two dead stars crashed together. Two neutron stars, spinning closer and closer, until they smashed into each other."
+],
+[
+"f03",
+"Albert",
+"In 2017, scientists saw one of these crashes for the first time. It made gold weighing more than our whole planet!"
+],
+[
+"f04",
+"Mochi",
+"Gold from crashing dead stars?! Mind. Blown."
+]
+]
+},
+{
+"ch": "end",
+"lines": [
+[
+"e01",
+"Mochi",
+"Albert! I need a gold collar."
+],
+[
+"e02",
+"Albert",
+"Why?"
+],
+[
+"e03",
+"Mochi",
+"It's made from dead stars. It's science."
+],
+[
+"e04",
+"Albert",
+"That's not how science works, Mochi."
+],
+[
+"e05",
+"Mochi",
+"Fine. Then one sweet chilli chicken pizza. Made from the universe."
+],
+[
+"e06",
+"Albert",
+"Which star would you be, everyone? A red dwarf, a star like the Sun, or a giant supergiant? Tell us in the comments!"
+]
+]
+}
+]

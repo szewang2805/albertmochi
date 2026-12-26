@@ -1,0 +1,447 @@
+[
+{
+"ch": "intro",
+"lines": [
+[
+"a01",
+"Mochi",
+"Albert! A Nobel Prize winner says there was another universe before the Big Bang!"
+],
+[
+"a02",
+"Albert",
+"Ooh, that's Roger Penrose's idea. But first, Mochi... do you know what the Big Bang is?"
+],
+[
+"a03",
+"Mochi",
+"Of course! A super giant explosion. Kaboom!"
+],
+[
+"a04",
+"Albert",
+"Wrong!"
+],
+[
+"a05",
+"Mochi",
+"Wrong?!"
+],
+[
+"a06",
+"Albert",
+"It wasn't an explosion at all. Let's scan the story of everything!"
+]
+]
+},
+{
+"ch": "p1",
+"lines": [
+[
+"n01",
+"Albert",
+"About 13.8 billion years ago, our whole universe was tiny, super hot, and packed tight."
+],
+[
+"n02",
+"Albert",
+"Then it started to grow. But not like a bomb going off in one spot."
+],
+[
+"n03",
+"Albert",
+"Space itself stretched, everywhere at once."
+],
+[
+"n04",
+"Albert",
+"Imagine raisin bread rising in the oven. The dough gets bigger, and every raisin moves away from every other raisin."
+],
+[
+"n05",
+"Albert",
+"The raisins are like galaxies. And there's no middle raisin. No center of the universe."
+],
+[
+"n06",
+"Albert",
+"So the Big Bang was not an explosion in space. It was space itself, starting to stretch."
+],
+[
+"b01",
+"Mochi",
+"13.8 billion years ago? How do you know? You weren't there!"
+],
+[
+"b02",
+"Albert",
+"Nobody was! But the universe left us clues."
+],
+[
+"b03",
+"Mochi",
+"Like when I leave paw prints on the kitchen table?"
+],
+[
+"b04",
+"Albert",
+"Exactly like that. Space detective time!"
+]
+]
+},
+{
+"ch": "p2",
+"lines": [
+[
+"n07",
+"Albert",
+"Clue number one. Almost all galaxies are moving away from us."
+],
+[
+"n08",
+"Albert",
+"In the 1920s, astronomers like Edwin Hubble found that the farther away a galaxy is, the faster it moves away."
+],
+[
+"n09",
+"Albert",
+"So if you press rewind, all the galaxies rush back together, into one tiny, hot starting point."
+],
+[
+"n10",
+"Albert",
+"Clue number two. The Big Bang left behind a faint glow that still fills the whole sky."
+],
+[
+"n11",
+"Albert",
+"In 1964, two scientists heard a strange hiss in their giant radio antenna. They thought it was caused by pigeon poop!"
+],
+[
+"n12",
+"Albert",
+"They cleaned it all out. But the hiss was still there, coming from every direction."
+],
+[
+"n13",
+"Albert",
+"It was the afterglow of the Big Bang! Light that has been traveling for almost 14 billion years."
+],
+[
+"n14",
+"Albert",
+"Scientists call it the cosmic microwave background. Today, we can even turn it into a map of the baby universe."
+],
+[
+"c01",
+"Mochi",
+"So if we keep pressing rewind... what's at the very, very beginning?"
+],
+[
+"c02",
+"Albert",
+"That question kept two geniuses busy for their whole lives."
+],
+[
+"c03",
+"Mochi",
+"Two geniuses? Like me, and... also me?"
+],
+[
+"c04",
+"Albert",
+"Even smarter. Stephen Hawking and Roger Penrose!"
+]
+]
+},
+{
+"ch": "p3",
+"lines": [
+[
+"n15",
+"Albert",
+"Stephen Hawking and Roger Penrose were friends and teammates."
+],
+[
+"n16",
+"Albert",
+"Around 1970, they used Einstein's math to rewind the universe all the way back."
+],
+[
+"n17",
+"Albert",
+"And they found something shocking. At the very beginning, the math breaks! Even the laws of physics stop working."
+],
+[
+"n18",
+"Albert",
+"So what came before? Hawking had a surprising answer. Nothing. Not even time."
+],
+[
+"n19",
+"Albert",
+"He said, asking what came before the Big Bang is like asking, what is south of the South Pole?"
+],
+[
+"n20",
+"Albert",
+"Stand on the South Pole, and every direction is north. There is no more south. In the same way, there is no time before the beginning."
+],
+[
+"n21",
+"Albert",
+"Hawking also discovered something amazing about black holes. They don't last forever. Very, very slowly, they leak energy, and one day, they disappear."
+],
+[
+"n22",
+"Albert",
+"Remember that leaky black hole. It's about to become very important."
+],
+[
+"d01",
+"Mochi",
+"I know what's south of the South Pole! The back of my fridge!"
+],
+[
+"d02",
+"Albert",
+"...That's not how it works, Mochi."
+],
+[
+"d03",
+"Mochi",
+"It's cold back there. Close enough."
+]
+]
+},
+{
+"ch": "p4",
+"lines": [
+[
+"n23",
+"Albert",
+"Now, Roger Penrose. He won the Nobel Prize in Physics in 2020, for his work on black holes."
+],
+[
+"n24",
+"Albert",
+"Penrose doesn't say the Big Bang is wrong. He just thinks it wasn't the first one."
+],
+[
+"n25",
+"Albert",
+"To understand his idea, imagine the universe is a house having a party."
+],
+[
+"n26",
+"Albert",
+"First, the party starts. That's the Big Bang. Stars, galaxies and life appear. So lively!"
+],
+[
+"n27",
+"Albert",
+"Then, the vacuum cleaners arrive. Black holes slowly suck up almost everything."
+],
+[
+"n28",
+"Albert",
+"Then, even the vacuum cleaners disappear. Remember Hawking's leaky black holes? After a super long time, they leak away into light."
+],
+[
+"n29",
+"Albert",
+"Now the house is empty and quiet. Only light is left."
+],
+[
+"n30",
+"Albert",
+"And then, Penrose says, the next party begins. A new Big Bang! Again, and again, and again."
+],
+[
+"n31",
+"Albert",
+"But wait. How can a huge, empty universe turn into a tiny, hot new one?"
+],
+[
+"n32",
+"Albert",
+"Think of a map on your phone, with no scale bar and no landmarks. Keep zooming out. Can you tell how far you've zoomed?"
+],
+[
+"n33",
+"Albert",
+"You can't! In the universe, the rulers are things with mass, like atoms, planets and people. Light doesn't care about size at all."
+],
+[
+"n34",
+"Albert",
+"So when only light is left, there are no rulers. Super big and super tiny look exactly the same."
+],
+[
+"n35",
+"Albert",
+"So Penrose says, just reset the ruler. Call that super big ending a super tiny new beginning."
+],
+[
+"n36",
+"Albert",
+"The old universe never really shrank. It kept on growing. We just changed the ruler we measure it with."
+],
+[
+"n37",
+"Albert",
+"And why is the new universe so hot? Imagine some light spread out in a giant warehouse. It's thin and cold."
+],
+[
+"n38",
+"Albert",
+"Now call that warehouse a shoebox. The same light is squeezed tight, and super hot! Tiny, hot, and growing. That's a Big Bang!"
+],
+[
+"n39",
+"Albert",
+"Penrose even thinks he found clues. When the old black holes disappeared, their energy may have left bright spots on our baby universe map, like stains on a new carpet."
+],
+[
+"n40",
+"Albert",
+"He named them Hawking points, after his old friend."
+],
+[
+"n41",
+"Albert",
+"But most scientists aren't convinced. They say the spots might just be the carpet's normal pattern."
+],
+[
+"n42",
+"Albert",
+"And there's a bigger problem. For this trick to work, every ruler must vanish. But tiny particles like electrons seem to last forever."
+],
+[
+"n43",
+"Albert",
+"If even one ruler is left, big and small are different again, and the two universes can't connect."
+],
+[
+"n44",
+"Albert",
+"So for now, it's a beautiful idea, but not a proven one."
+],
+[
+"g01",
+"Mochi",
+"Albert, did the last party leave any pizza for us?"
+],
+[
+"g02",
+"Albert",
+"No. The vacuum cleaners sucked up the pizza too."
+],
+[
+"g03",
+"Mochi",
+"That's the saddest story in the whole universe."
+]
+]
+},
+{
+"ch": "p5",
+"lines": [
+[
+"n45",
+"Albert",
+"So, what came before the Big Bang? Here are three answers."
+],
+[
+"n46",
+"Albert",
+"Most scientists say: we don't know yet. It's still a mystery."
+],
+[
+"n47",
+"Albert",
+"Hawking said: there is no before. Like south of the South Pole."
+],
+[
+"n48",
+"Albert",
+"Penrose says: another universe. And maybe it left clues in our sky."
+],
+[
+"n49",
+"Albert",
+"New telescopes will keep checking. And maybe one day, the person who solves this mystery will be you!"
+],
+[
+"h01",
+"Mochi",
+"Albert, is your planet from the last universe? Are you a Hawking point?"
+],
+[
+"h02",
+"Albert",
+"Me? A Hawking point? Ha ha... Oh, look! A butterfly!"
+],
+[
+"h03",
+"Mochi",
+"Where?! Where?!"
+],
+[
+"h04",
+"Albert",
+"Phew."
+]
+]
+},
+{
+"ch": "ff",
+"lines": [
+[
+"f01",
+"Albert",
+"Ooh! Fun fact time! Did you know that...?"
+],
+[
+"f02",
+"Albert",
+"The name Big Bang came from someone who didn't believe in it! In 1949, astronomer Fred Hoyle said it on the radio, and many people think he meant it to sound silly."
+],
+[
+"f03",
+"Albert",
+"But the name was so catchy, everyone started using it. Even the scientists who believed in it!"
+],
+[
+"f04",
+"Mochi",
+"A joke name became the real name?! Mind. Blown."
+]
+]
+},
+{
+"ch": "end",
+"lines": [
+[
+"e01",
+"Mochi",
+"Albert, if the universe starts again, will the next universe have bigger pizzas?"
+],
+[
+"e02",
+"Albert",
+"Maybe! But you'd have to wait a very, very, very long time."
+],
+[
+"e03",
+"Mochi",
+"I'm a cat. I'm great at waiting. And napping."
+],
+[
+"e04",
+"Albert",
+"What do you think came before the Big Bang? Tell us in the comments!"
+]
+]
+}
+]

@@ -1,0 +1,467 @@
+[
+{
+"ch": "intro",
+"lines": [
+[
+"a01",
+"Mochi",
+"Albert! I'm moving to Mars! I packed everything. Cat food, my blanket, and three pizzas!"
+],
+[
+"a02",
+"Albert",
+"Mochi, why Mars?"
+],
+[
+"a03",
+"Mochi",
+"Elon Musk says he's going to build a whole city there! I want to be the first cat on Mars!"
+],
+[
+"a04",
+"Albert",
+"Well, right now, Earth and Mars are in the perfect position for a trip. The doors to Mars are open."
+],
+[
+"a05",
+"Albert",
+"But this time, no Starship is going."
+],
+[
+"a06",
+"Mochi",
+"What? Why not?!"
+],
+[
+"a07",
+"Albert",
+"Let's find out. Can humans really live on Mars?"
+]
+]
+},
+{
+"ch": "p1",
+"lines": [
+[
+"n01",
+"Albert",
+"Mars is our neighbor, the fourth planet from the Sun. It looks a bit like a desert on Earth. But don't be fooled."
+],
+[
+"n02",
+"Albert",
+"The air is super thin, less than one percent as thick as ours. And it's almost all carbon dioxide. You can't breathe it."
+],
+[
+"n03",
+"Albert",
+"It's freezing. The average temperature is about minus 60 degrees Celsius."
+],
+[
+"n04",
+"Albert",
+"Mars has no global magnetic field to shield it, so dangerous radiation from space hits the ground."
+],
+[
+"n05",
+"Albert",
+"Giant dust storms can cover the whole planet for weeks. And the soil contains toxic chemicals called perchlorates."
+],
+[
+"n06",
+"Albert",
+"But there's good news too. There is ice under the ground. And ice means water."
+],
+[
+"n07",
+"Albert",
+"And gravity on Mars is only about 38% of Earth's. So you could jump almost three times higher!"
+],
+[
+"b01",
+"Mochi",
+"Three times higher?!"
+],
+[
+"b02",
+"Mochi",
+"On Earth, my body is too heavy. I jump for butterflies, and I never catch them."
+],
+[
+"b03",
+"Mochi",
+"But on Mars, I could catch every butterfly!"
+],
+[
+"b04",
+"Albert",
+"There are no butterflies on Mars, Mochi. And you can't breathe."
+],
+[
+"b05",
+"Mochi",
+"Minor details. Tell me about Elon's plan!"
+]
+]
+},
+{
+"ch": "p2",
+"lines": [
+[
+"n08",
+"Albert",
+"Elon Musk's company, SpaceX, wants to make humans a multi-planet species. And it all starts with a giant rocket called Starship."
+],
+[
+"n09",
+"Albert",
+"Starship is the biggest rocket ever built, taller than a 40-story building. And it's designed to be reused, like an airplane, again and again."
+],
+[
+"n10",
+"Albert",
+"But going to Mars needs a lot of fuel. So the plan is to refill Starship in orbit around Earth, with other Starships bringing fuel, like a flying gas station."
+],
+[
+"n11",
+"Albert",
+"The trip takes about seven to nine months. And Earth and Mars only line up for a trip once every 26 months."
+],
+[
+"n12",
+"Albert",
+"On Mars, the plan is to make new rocket fuel from the air and the ice, so Starship can fly back home."
+],
+[
+"n13",
+"Albert",
+"First, ships carry cargo and robots, like Tesla's Optimus. Later, people."
+],
+[
+"n14",
+"Albert",
+"Musk's dream is a city on Mars that can take care of itself, with about a million people."
+],
+[
+"n15",
+"Albert",
+"So, how close are they? Musk hoped to send the first Starships to Mars this year. But in February, SpaceX changed plans, and put the Moon first."
+],
+[
+"n16",
+"Albert",
+"In September, Starship reached orbit for the first time. In November, the launch tower even caught the ship when it came back."
+],
+[
+"n17",
+"Albert",
+"But Starship still hasn't refilled fuel in space. SpaceX plans to try early next year."
+],
+[
+"n18",
+"Albert",
+"So now, the first cargo flights to Mars are planned for no earlier than 2028. And there's no date yet for people."
+],
+[
+"c01",
+"Mochi",
+"2028?! Then how do I get my pizza delivered to Mars?"
+],
+[
+"c02",
+"Albert",
+"SpaceX's website says cargo to Mars will cost 100 million dollars per ton."
+],
+[
+"c03",
+"Albert",
+"So one pizza would cost about 50,000 dollars. And it would arrive seven months later."
+],
+[
+"c04",
+"Mochi",
+"Cold."
+],
+[
+"c05",
+"Albert",
+"Very cold. Now, what problems still need to be solved?"
+]
+]
+},
+{
+"ch": "p3",
+"lines": [
+[
+"n19",
+"Albert",
+"Problem one: breathing. NASA's Perseverance rover carried a small machine called MOXIE, and it really made oxygen from Mars air!"
+],
+[
+"n20",
+"Albert",
+"Problem two: radiation. Homes could be built underground, or covered with thick layers of Martian soil."
+],
+[
+"n21",
+"Albert",
+"Problem three: food. Plants would need to grow in greenhouses, because the soil outside is toxic."
+],
+[
+"n22",
+"Albert",
+"Problem four: power. How do the Optimus robots recharge?"
+],
+[
+"n23",
+"Albert",
+"Solar panels can work, but Mars gets less than half the sunlight Earth does. And dust can cover the panels."
+],
+[
+"n24",
+"Albert",
+"In 2018, a giant dust storm blocked the Sun for weeks. NASA's Opportunity rover ran out of power, and never woke up again."
+],
+[
+"n25",
+"Albert",
+"So many experts want small nuclear power plants on Mars too. NASA is already working on them."
+],
+[
+"n26",
+"Albert",
+"Problem five: our bodies. Nobody knows what living for years in low gravity does to the human body."
+],
+[
+"n27",
+"Albert",
+"And problem six: distance. A message from Mars takes up to 22 minutes to reach Earth. No quick video calls home."
+],
+[
+"n27b",
+"Albert",
+"And the trip itself takes up to nine months. That means lots of food, lots of boredom, and weaker muscles."
+],
+[
+"n27c",
+"Albert",
+"So scientists are studying an idea from science fiction: human hibernation! Like a bear sleeping through the winter."
+],
+[
+"n27d",
+"Albert",
+"The European Space Agency says hibernating astronauts would need much less food, and the spaceship could be about a third smaller."
+],
+[
+"n27e",
+"Albert",
+"Doctors can already cool patients down to slow their bodies during long surgeries. But sleeping for nine months? Nobody can do that yet."
+],
+[
+"n27f",
+"Mochi",
+"Hibernation? I sleep 16 hours a day. I'm already an expert!"
+],
+[
+"n27g",
+"Albert",
+"Living on Mars would also change your clock. A day on Mars, called a sol, is about 40 minutes longer than a day on Earth."
+],
+[
+"n27h",
+"Mochi",
+"40 more minutes of nap time? Every day?!"
+],
+[
+"n27i",
+"Albert",
+"And a year on Mars lasts 687 Earth days. So you'd only have a birthday about every two Earth years."
+],
+[
+"n27j",
+"Mochi",
+"What?! Half the birthday cakes?!"
+],
+[
+"n27k",
+"Albert",
+"There's even a tiny Einstein effect. Gravity on Mars is weaker, so clocks there run a little faster, about 477 millionths of a second per day. Too small to feel, but very important for space navigation."
+],
+[
+"d01",
+"Albert",
+"Here's a quiz, Mochi. What do you think will be the first cargo to Mars?"
+],
+[
+"d02",
+"Mochi",
+"Easy. Pizza!"
+],
+[
+"d03",
+"Albert",
+"Robots! Musk has said the first Starships will carry Optimus robots, to start building before humans arrive."
+],
+[
+"d04",
+"Mochi",
+"Robots get to Mars before me?!"
+]
+]
+},
+{
+"ch": "p4",
+"lines": [
+[
+"n28",
+"Albert",
+"Now, a big question. If people really live on Mars one day, who's in charge?"
+],
+[
+"n29",
+"Albert",
+"In 1967, countries signed the Outer Space Treaty. It says no country can own the Moon or any planet. Space belongs to all humankind."
+],
+[
+"n30",
+"Albert",
+"But the treaty was written long before private companies could fly to Mars. Some people think Mars settlers should make their own rules. Others say Earth's laws must still apply."
+],
+[
+"n31",
+"Albert",
+"Nobody has the final answer yet. Maybe the first Martians will help decide."
+],
+[
+"n32",
+"Albert",
+"And what if we find Martians? Real ones?"
+],
+[
+"n33",
+"Albert",
+"Scientists think any life on Mars would probably be tiny microbes, not little green people."
+],
+[
+"n34",
+"Albert",
+"In 2025, NASA said a rock sample collected by Perseverance contains potential signs of ancient life. It's the closest we've ever come. But scientists still need more proof."
+],
+[
+"n35",
+"Albert",
+"If we do find life, scientists say we must protect it, and not bring Earth germs that could harm it."
+],
+[
+"g01",
+"Mochi",
+"Wait. Little green people?"
+],
+[
+"g02",
+"Mochi",
+"Albert. You're green. Which planet are YOU from?"
+],
+[
+"g03",
+"Albert",
+"Me? Oh, look! A butterfly!"
+],
+[
+"g04",
+"Mochi",
+"Where?! Where?!"
+],
+[
+"g05",
+"Albert",
+"Phew. Let's keep going."
+]
+]
+},
+{
+"ch": "p5",
+"lines": [
+[
+"n36",
+"Albert",
+"So, can humans really live on Mars?"
+],
+[
+"n37",
+"Albert",
+"Scientists think it may be possible one day. But it would be much harder than living in the coldest, driest place on Earth."
+],
+[
+"n38",
+"Albert",
+"Supporters say humans need a backup home, and that exploring makes us better. Critics say it costs too much, and we should take care of Earth first."
+],
+[
+"n39",
+"Albert",
+"One thing is clear. Robots will go first. Then explorers. And a real city on Mars could take many decades."
+]
+]
+},
+{
+"ch": "ff",
+"lines": [
+[
+"f01",
+"Albert",
+"Ooh! Fun fact time! Did you know that...?"
+],
+[
+"f02",
+"Albert",
+"On Earth, sunsets are orange and red. But on Mars, sunsets are blue!"
+],
+[
+"f03",
+"Albert",
+"The fine Martian dust spreads blue light around the Sun. NASA's Curiosity rover photographed it for real!"
+],
+[
+"f04",
+"Mochi",
+"A blue sunset?! Mind. Blown."
+]
+]
+},
+{
+"ch": "end",
+"lines": [
+[
+"e01",
+"Mochi",
+"I've decided. I'll wait for the first pizza shop on Mars to open."
+],
+[
+"e02",
+"Albert",
+"That could take a while."
+],
+[
+"e03",
+"Mochi",
+"Then I'll practice jumping. For the butterflies."
+],
+[
+"e04",
+"Albert",
+"There are still no butterflies on Mars."
+],
+[
+"e05",
+"Mochi",
+"Then I'll bring my own."
+],
+[
+"e06",
+"Albert",
+"What about you, everyone? Would YOU move to Mars? Tell us in the comments!"
+]
+]
+}
+]

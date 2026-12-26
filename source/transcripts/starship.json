@@ -1,0 +1,477 @@
+[
+{
+"ch": "intro",
+"lines": [
+[
+"a01",
+"Mochi",
+"Albert! The news says the biggest rocket in the world, Starship, is about to fly again!"
+],
+[
+"a02",
+"Albert",
+"Ah, Starship! I've even seen it zoom past our UFO window. It's huge."
+],
+[
+"a02b",
+"Albert",
+"And when it comes back, SpaceX wants the launch tower to catch it!"
+],
+[
+"a03",
+"Mochi",
+"Catch a rocket? With what, a giant cat paw?"
+],
+[
+"a04",
+"Albert",
+"With chopsticks! Huge metal arms."
+],
+[
+"a05",
+"Mochi",
+"Who would ever believe that's possible?"
+],
+[
+"a06",
+"Albert",
+"24 years ago? Almost nobody. Not even the man who started it."
+],
+[
+"a07",
+"Albert",
+"My three eyes are tingling. Mochi, this is a story about failing, being doubted, and never giving up on a dream."
+]
+]
+},
+{
+"ch": "p1",
+"lines": [
+[
+"n01",
+"Albert",
+"Our story starts with a boy in South Africa called Elon Musk."
+],
+[
+"n02",
+"Albert",
+"He was often picked on at school. So he hid inside books, especially science fiction about rockets and civilizations among the stars."
+],
+[
+"n03",
+"Albert",
+"One book series, Foundation, taught him that civilizations can rise and fall. He wondered: how could humans keep their story going?"
+],
+[
+"n03b",
+"Albert",
+"At 17, he left South Africa for Canada, and later moved to the United States. He believed America was the place where big new ideas could come true."
+],
+[
+"n04",
+"Albert",
+"In 1999, he sold his first internet company, Zip2. Then he helped build PayPal, the online payment company. By 2001, he was wondering: when will humans go to Mars?"
+],
+[
+"n05",
+"Albert",
+"So he checked NASA's website for the Mars plan. And he found nothing."
+],
+[
+"n06",
+"Albert",
+"His first idea was tiny. Send one small greenhouse to Mars. A green plant on a red planet. A photo that would make the whole world look up again."
+],
+[
+"n07",
+"Albert",
+"But rockets were incredibly expensive. He even flew to Russia to try to buy old missiles to use as rockets. The price kept going up."
+],
+[
+"n08",
+"Albert",
+"So he used a way of thinking called first principles. Don't ask, what does a rocket cost? Ask, what is a rocket made of?"
+],
+[
+"n09",
+"Albert",
+"He found that the metal, carbon fiber and fuel cost only about two percent of a rocket's price!"
+],
+[
+"n10",
+"Albert",
+"It's like a LEGO castle. The finished set is expensive, but the loose bricks are cheap. So why not build it yourself?"
+],
+[
+"n11",
+"Albert",
+"In 2002, he started his own rocket company, SpaceX. That same year, eBay bought PayPal, and Elon put about 100 million dollars into SpaceX."
+],
+[
+"n11a",
+"Albert",
+"NASA is part of the government. It is paid for by taxes, and politicians decide its plans and budget. SpaceX is a private company. It must earn its own money by selling rocket launches to customers. Elon hoped that business could one day pay for the trip to Mars."
+],
+[
+"n11b",
+"Albert",
+"But even he thought it had less than a ten percent chance of success."
+],
+[
+"b01",
+"Mochi",
+"Ten percent? Why would anyone try?"
+],
+[
+"b02",
+"Albert",
+"On my planet, the super computer would say ten percent means don't try."
+],
+[
+"b03",
+"Mochi",
+"Humans try anyway! Like me, trying to catch butterflies every single day."
+]
+]
+},
+{
+"ch": "p2",
+"lines": [
+[
+"n12",
+"Albert",
+"SpaceX's first rocket was called Falcon One."
+],
+[
+"n12b",
+"Albert",
+"In 2005, even before Falcon One's first launch, Elon told a magazine: Failure is an option here. If things are not failing, you are not innovating enough. He had no idea how true that would be."
+],
+[
+"n13",
+"Albert",
+"Launch number one, in 2006. A fuel leak started a fire. Boom."
+],
+[
+"n14",
+"Albert",
+"Launch number two. It almost reached orbit, but the engine stopped too early. Failed."
+],
+[
+"n15",
+"Albert",
+"Launch number three, in 2008. The two stages bumped into each other. Failed again."
+],
+[
+"n16",
+"Albert",
+"The company was running out of money. They had enough for just one more rocket."
+],
+[
+"n17",
+"Albert",
+"September 28th, 2008. Launch number four. It reached orbit! The first privately built liquid-fuel rocket to do it!"
+],
+[
+"c01",
+"Mochi",
+"Three fails, then a success? That's just like you and my pizza, Albert!"
+],
+[
+"c02",
+"Albert",
+"I failed 286 times, Mochi. He was a lot faster than me."
+]
+]
+},
+{
+"ch": "p3",
+"lines": [
+[
+"n18",
+"Albert",
+"But even after that, many people still doubted SpaceX."
+],
+[
+"n19",
+"Albert",
+"Even some of his heroes, the Apollo astronauts who walked on the Moon, worried that new space companies weren't ready to fly people."
+],
+[
+"n20",
+"Albert",
+"To be fair, they had good reasons. Space is dangerous, and safety matters most."
+],
+[
+"n21",
+"Albert",
+"Then Elon had an even bigger dream. Rockets that land and fly again, just like airplanes."
+],
+[
+"n22",
+"Albert",
+"Normally, rockets were thrown away after one flight. Imagine throwing away an airplane after every trip!"
+],
+[
+"n23",
+"Albert",
+"SpaceX tried landing on a ship at sea. The first rocket smashed into the deck. The next one landed, then tipped over. Boom!"
+],
+[
+"n24",
+"Albert",
+"Then, on December 21st, 2015, a Falcon Nine booster flew back and landed standing up. The first rocket ever to launch something into orbit and then come back to land!"
+],
+[
+"n24b",
+"Albert",
+"But remember, the booster is only the bottom part of the rocket. The top part was still thrown away. Saving the whole rocket was still just a dream."
+],
+[
+"n25",
+"Albert",
+"Many people had said reusing rockets was impossible. In 2017, SpaceX flew a used booster again. And landed it again!"
+],
+[
+"d01",
+"Mochi",
+"So people kept saying impossible?"
+],
+[
+"d02",
+"Albert",
+"And he kept turning impossible into done. Slowly. With lots of explosions."
+]
+]
+},
+{
+"ch": "p4",
+"lines": [
+[
+"n26",
+"Albert",
+"Next came the biggest dream of all. Starship, a giant rocket for the Moon and Mars."
+],
+[
+"n26b",
+"Albert",
+"So how is Starship different from Falcon Nine? Falcon Nine is about 70 meters tall. Its booster lands and flies again, but its top part is thrown away."
+],
+[
+"n26c",
+"Albert",
+"Starship is about 124 meters tall, the tallest rocket ever. And both parts are built to come back and fly again."
+],
+[
+"n26d",
+"Albert",
+"It is designed to carry more than 100 tons. That's over four times more than Falcon Nine can lift!"
+],
+[
+"n26e",
+"Albert",
+"Why build it? To carry lots of people and cargo to the Moon and Mars, again and again, like a giant reusable bus to space. That's how Elon hopes humans can live on more than one planet."
+],
+[
+"n26f",
+"Albert",
+"Inside, Starship is mostly giant fuel tanks, full of liquid methane and liquid oxygen. The booster has 33 Raptor engines, and the ship has six. At the top, there's room for cargo, and one day, people."
+],
+[
+"n27",
+"Albert",
+"In 2019, the first test vehicle, Starhopper, looked like a flying water tower. It hopped 20 meters."
+],
+[
+"n28",
+"Albert",
+"Then came bigger prototypes. They flew high, then crashed and exploded when they tried to land."
+],
+[
+"n29",
+"Albert",
+"Until May 2021, when one called S N 15 finally landed safely."
+],
+[
+"n30",
+"Albert",
+"In April 2023, the full Starship flew for the first time. After four minutes, it exploded."
+],
+[
+"n31",
+"Albert",
+"The launch pad was badly damaged, and SpaceX had to make 63 fixes before the government let it fly again."
+],
+[
+"n32",
+"Albert",
+"Many critics worried about safety and nature near the launch site. Those were fair questions too."
+],
+[
+"n33",
+"Albert",
+"But in October 2024, the tower's chopstick arms caught the falling booster in mid-air!"
+],
+[
+"n33b",
+"Albert",
+"The booster is the bottom half of Starship, so it has a flat top. The SpaceX team watching nearby screamed and jumped for joy!"
+],
+[
+"g01",
+"Mochi",
+"Chopsticks! I want to try that with pizza!"
+],
+[
+"g02",
+"Albert",
+"Mochi, that's a fork. And that's my pizza."
+]
+]
+},
+{
+"ch": "p5",
+"lines": [
+[
+"n34",
+"Albert",
+"In 2026, SpaceX flew a bigger, stronger version, Starship Version Three."
+],
+[
+"n35",
+"Albert",
+"On September 28th, Starship reached orbit for the first time, and released 26 real Starlink satellites."
+],
+[
+"n36",
+"Albert",
+"And on November fourteenth, after circling Earth about 14 times, the ship came home, and the tower caught it!"
+],
+[
+"n36b",
+"Albert",
+"Elon rode all the way up the tower to see it up close. He even hugged the spaceship!"
+],
+[
+"n37",
+"Albert",
+"The next flight will try to catch both parts on the same flight: the booster minutes after launch, and the ship about a day later, after it circles the Earth. That's the news you saw today."
+],
+[
+"n38",
+"Albert",
+"Still, big challenges are ahead. Starship must learn to refuel in space, like filling up a car while it's driving."
+],
+[
+"n39",
+"Albert",
+"NASA plans to test moon landers, including Starship, in Earth orbit in late 2027, and to land astronauts on the Moon in 2028."
+],
+[
+"n40",
+"Albert",
+"And to be honest, Elon's dates often slip. In 2016 he hoped to send a ship to Mars by 2018. It didn't happen."
+],
+[
+"n41",
+"Albert",
+"Now SpaceX says the Moon comes first, and Mars will come later."
+],
+[
+"n42",
+"Albert",
+"Big dreams usually take longer than planned. But they keep moving forward. Learn more in our Mars episode!"
+],
+[
+"h01",
+"Mochi",
+"Albert, if Starship goes to Mars, could it visit your planet too? Which planet are you from?"
+],
+[
+"h02",
+"Albert",
+"My planet? It's very, very far away from Earth, way out among the stars... Oh, look! A butterfly!"
+],
+[
+"h03",
+"Mochi",
+"Where?! Where?!"
+],
+[
+"h04",
+"Albert",
+"Phew."
+]
+]
+},
+{
+"ch": "ff",
+"lines": [
+[
+"f01",
+"Albert",
+"Ooh! Fun fact time! Did you know that...?"
+],
+[
+"f02",
+"Albert",
+"In the early days, Elon wouldn't let anyone invest in SpaceX. He was sure they would lose their money."
+],
+[
+"f03",
+"Albert",
+"But in June 2026, SpaceX joined the stock market with the biggest public offering in history!"
+],
+[
+"f04",
+"Mochi",
+"The company he thought would fail became one of the biggest ever?! Mind. Blown."
+]
+]
+},
+{
+"ch": "end",
+"lines": [
+[
+"e01",
+"Mochi",
+"Albert, why do humans keep trying, even when everyone says it's impossible?"
+],
+[
+"e02",
+"Albert",
+"On my planet, the computer only lets you try when success is certain. So nobody ever fails."
+],
+[
+"e03",
+"Albert",
+"But nobody ever catches a rocket with chopsticks, either."
+],
+[
+"e04",
+"Mochi",
+"So failing is just learning, with fireworks?"
+],
+[
+"e05",
+"Albert",
+"Exactly. Every explosion taught them something new."
+],
+[
+"e06",
+"Albert",
+"Maybe I should keep trying too. One day, I'll find the special element to fix my spaceship."
+],
+[
+"e07",
+"Mochi",
+"And I'll keep trying to catch that butterfly."
+],
+[
+"e08",
+"Albert",
+"What's a dream you'll keep trying for, even if you fail? Tell us in the comments!"
+]
+]
+}
+]

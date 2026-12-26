@@ -1,0 +1,412 @@
+[
+{
+"ch": "intro",
+"lines": [
+[
+"a01",
+"Mochi",
+"Crunch crunch crunch! Albert, I'm eating ALL the carrots!"
+],
+[
+"a02",
+"Albert",
+"Mochi! Why?"
+],
+[
+"a03",
+"Mochi",
+"Everyone knows carrots help you see in the dark! I'll get super night vision, and catch butterflies at night!"
+],
+[
+"a04",
+"Albert",
+"Hmm. Do you know where that idea comes from? It starts with a war."
+],
+[
+"a05",
+"Mochi",
+"A war? About carrots?"
+],
+[
+"a06",
+"Albert",
+"Sort of! Let's scan the past!"
+]
+]
+},
+{
+"ch": "p1",
+"lines": [
+[
+"n01",
+"Albert",
+"It's 1940. World War Two. German bombers are attacking London, mostly at night, in the dark."
+],
+[
+"n02",
+"Albert",
+"British pilots fly up to stop them. But how do you find a dark plane, in a dark sky?"
+],
+[
+"n03",
+"Albert",
+"The British had a secret weapon. A new radar, small enough to fit inside a plane. It could find enemy bombers without seeing them."
+],
+[
+"n04",
+"Albert",
+"One pilot, John Cunningham, became a hero. He was the first British pilot to shoot down an enemy plane using this radar. He won 20 air battles, 19 of them at night!"
+],
+[
+"n05",
+"Albert",
+"Newspapers gave him a nickname: Cat's Eyes."
+],
+[
+"n06",
+"Albert",
+"And the story goes, to keep the radar secret, the government said the pilots were so good because they ate lots of carrots!"
+],
+[
+"n07",
+"Albert",
+"But here's a twist. Some historians say the carrot story was mostly meant for British people, not for the enemy."
+],
+[
+"n08",
+"Albert",
+"Food was hard to get. Ships bringing food were being attacked by submarines. But carrots grew easily at home. So the government wanted everyone to eat more carrots."
+],
+[
+"n09",
+"Albert",
+"They even made a cartoon character, Doctor Carrot, and recipes for carrot cake, carrot pudding, and even carrot fudge!"
+],
+[
+"b01",
+"Mochi",
+"So the pilots used radar, not carrots?"
+],
+[
+"b02",
+"Albert",
+"Exactly."
+],
+[
+"b03",
+"Mochi",
+"Then I don't need these."
+],
+[
+"b04",
+"Albert",
+"Wait! Carrots aren't totally useless. To see why, let's look inside your eyes!"
+]
+]
+},
+{
+"ch": "p2",
+"lines": [
+[
+"n10",
+"Albert",
+"When light comes into your eye, it lands on the back, on a thin layer called the retina."
+],
+[
+"n11",
+"Albert",
+"The retina has two kinds of light catchers. Cones work in bright light, and let you see colors."
+],
+[
+"n12",
+"Albert",
+"Rods work in dim light. They can't see colors, but they're super sensitive."
+],
+[
+"n13",
+"Albert",
+"Inside rods is a special pigment called rhodopsin. It's like a tiny net that catches light. When light hits it, the rod sends a signal to your brain."
+],
+[
+"n14",
+"Albert",
+"And to make this net, your body needs vitamin A."
+],
+[
+"n15",
+"Albert",
+"Without enough vitamin A, you have fewer nets. Seeing in dim light gets really hard. That's called night blindness."
+],
+[
+"c01",
+"Mochi",
+"Wait, wait. Rods? Night vision? Is this about me now?!"
+],
+[
+"c02",
+"Albert",
+"Yes! We talked about fake cat's eyes. Now let's talk about real cat's eyes!"
+],
+[
+"c03",
+"Mochi",
+"Finally!"
+]
+]
+},
+{
+"ch": "p3",
+"lines": [
+[
+"n16",
+"Albert",
+"Cats and humans have the same parts in their eyes. But they're built for different jobs."
+],
+[
+"n17",
+"Albert",
+"First, cats have about six to eight times more rods than humans. Many more light catching nets!"
+],
+[
+"n18",
+"Albert",
+"Second, cat pupils can open super wide in the dark, much wider than ours. Then in bright light, they shrink into a thin slit."
+],
+[
+"n19",
+"Albert",
+"Third, cats have a mirror at the back of their eyes. Light that passes through gets bounced back, for a second chance to be caught."
+],
+[
+"n20",
+"Albert",
+"That's why cats' eyes glow, when you shine a light on them at night. Humans don't have this mirror."
+],
+[
+"n21",
+"Albert",
+"All together, cats can see with only about one sixth of the light that we need!"
+],
+[
+"n22",
+"Albert",
+"But humans win in the daytime. We have about ten times more cones, so we see richer colors."
+],
+[
+"n23",
+"Albert",
+"And we see sharper. What a cat sees clearly from six meters away, a human can see from 20 or 30 meters."
+],
+[
+"n24",
+"Albert",
+"And one more thing. Cats can't see in total darkness. Nobody can. They just need much less light."
+],
+[
+"d01",
+"Mochi",
+"So I already have night vision! I don't need carrots!"
+],
+[
+"d02",
+"Albert",
+"And there's another reason carrots won't help you. But I'll tell you later."
+],
+[
+"d03",
+"Mochi",
+"Hmph. Fine. Then my job is to eat chicken pizza."
+],
+[
+"d04",
+"Albert",
+"Now, back to carrots!"
+]
+]
+},
+{
+"ch": "p4",
+"lines": [
+[
+"n25",
+"Albert",
+"Carrots are orange because of a pigment called beta carotene."
+],
+[
+"n26",
+"Albert",
+"Beta carotene looks like two vitamin A molecules stuck together. Your body cuts it in half, and makes vitamin A!"
+],
+[
+"n27",
+"Albert",
+"If you get more than you need right now, your body stores it, mostly in your liver. Like a warehouse."
+],
+[
+"n28",
+"Albert",
+"And it's not just carrots. Sweet potatoes, pumpkin, spinach, eggs, and fish all help too."
+],
+[
+"g01",
+"Mochi",
+"So if I eat 100 carrots, I'll get 100 times more night vision!"
+],
+[
+"g02",
+"Albert",
+"Let's do the math on that."
+],
+[
+"g03",
+"Mochi",
+"100 carrots, 100 times. Easy!"
+],
+[
+"g04",
+"Albert",
+"Not quite!"
+]
+]
+},
+{
+"ch": "p5",
+"lines": [
+[
+"n29",
+"Albert",
+"So, can carrots help you see in the dark? The answer is: only half true."
+],
+[
+"n30",
+"Albert",
+"If your body doesn't have enough vitamin A, eating carrots and other vitamin A foods can help your night vision come back."
+],
+[
+"n31",
+"Albert",
+"But if you already have enough, eating more won't give you super vision."
+],
+[
+"n32",
+"Albert",
+"It's like a car with a full fuel tank. Adding more fuel won't make the car go faster."
+],
+[
+"n33",
+"Albert",
+"But in some poor parts of the world, this really matters. Every year, hundreds of thousands of children who don't get enough vitamin A lose their sight."
+],
+[
+"n34",
+"Albert",
+"So \"carrots are good for your eyes\" isn't totally wrong. It just got stretched into a superpower."
+]
+]
+},
+{
+"ch": "p6",
+"lines": [
+[
+"n35",
+"Albert",
+"Want real night vision? Here are three secrets that actually work!"
+],
+[
+"n36",
+"Albert",
+"Secret one: wait. When you turn off the lights, your eyes slowly make more rhodopsin. After about 20 to 30 minutes, they become thousands of times more sensitive!"
+],
+[
+"n37",
+"Albert",
+"Secret two: use red light. Star watchers use dim red flashlights, because red light barely bothers your rods."
+],
+[
+"n38",
+"Albert",
+"Secret three: look a little to the side. Most rods are not in the very center of your eye. So faint things are easier to see from the corner of your eye!"
+],
+[
+"n39",
+"Albert",
+"And what if you eat way too many carrots? Your skin can turn a little yellow orange! It's called carotenemia. It's harmless, and goes away when you eat fewer."
+],
+[
+"h01",
+"Mochi",
+"Albert, do people on your planet eat carrots?"
+],
+[
+"h02",
+"Albert",
+"My planet? Carrots... um... Oh, look! A butterfly!"
+],
+[
+"h03",
+"Mochi",
+"A butterfly! And I can see it, even in the dark!"
+],
+[
+"h04",
+"Albert",
+"Phew."
+]
+]
+},
+{
+"ch": "ff",
+"lines": [
+[
+"f01",
+"Albert",
+"Ooh! Fun fact time! Did you know that...?"
+],
+[
+"f02",
+"Albert",
+"Carrots weren't always orange! About 1,100 years ago, people grew purple and yellow carrots."
+],
+[
+"f03",
+"Albert",
+"Orange carrots came about 600 years later, when farmers kept choosing the most orange ones. Today, almost all European carrots come from a type grown in one Dutch town, called Hoorn."
+],
+[
+"f04",
+"Mochi",
+"Purple carrots?! Mind. Blown."
+]
+]
+},
+{
+"ch": "end",
+"lines": [
+[
+"e01",
+"Mochi",
+"I ate 50 carrots! Am I turning orange?"
+],
+[
+"e02",
+"Albert",
+"Mochi, you were already orange."
+],
+[
+"e03",
+"Albert",
+"And here's the other reason. Cat bodies can't turn beta carotene into vitamin A. Cats get vitamin A from meat, fish, and eggs. So carrots don't help your night vision at all."
+],
+[
+"e04",
+"Mochi",
+"So the best night vision food for cats is... chicken! I knew it!"
+],
+[
+"e05",
+"Albert",
+"Tonight, try the 20 minute dark challenge, and tell us what you could see!"
+]
+]
+}
+]

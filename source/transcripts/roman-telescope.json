@@ -1,0 +1,397 @@
+[
+{
+"ch": "intro",
+"lines": [
+[
+"a01",
+"Mochi",
+"Albert, look! I'm using a telescope! I'm searching for a pizza shop in outer space!"
+],
+[
+"a02",
+"Albert",
+"Mochi, you're holding it backwards."
+],
+[
+"a03",
+"Mochi",
+"Oh! Everything looks so tiny now."
+],
+[
+"a04",
+"Mochi",
+"Wait. Humans don't have UFOs. So how do they know what's out there in the universe?"
+],
+[
+"a05",
+"Albert",
+"With their eyes! And then with bigger and bigger eyes. From ancient stargazers, all the way to a new space telescope that sent back its first pictures this week."
+],
+[
+"a06",
+"Mochi",
+"This week?!"
+],
+[
+"a07",
+"Albert",
+"A camera with 300 million pixels. Let me show you!"
+]
+]
+},
+{
+"ch": "p1",
+"lines": [
+[
+"n01",
+"Albert",
+"For thousands of years, humans had only one tool to study the sky: their own eyes."
+],
+[
+"n02",
+"Albert",
+"Ancient astronomers watched the stars to track the seasons, count the days, and find their way across land and sea."
+],
+[
+"n03",
+"Albert",
+"And they kept careful records. In the year 1054, astronomers in China noticed a brand new star. They called it a guest star."
+],
+[
+"n04",
+"Albert",
+"It was so bright that people could see it in the daytime for 23 days!"
+],
+[
+"n05",
+"Albert",
+"Today we know that guest star was a supernova, a giant star exploding. And what's left of it is still out there."
+],
+[
+"n06",
+"Albert",
+"Almost a thousand years later, the Hubble Space Telescope photographed the leftovers. The Crab Nebula."
+]
+]
+},
+{
+"ch": "p2",
+"lines": [
+[
+"n07",
+"Albert",
+"Then, in 1609, everything changed. An Italian scientist named Galileo heard about a new invention that made faraway things look close."
+],
+[
+"n08",
+"Albert",
+"He built his own telescope, and soon improved it to magnify 20 times."
+],
+[
+"n09",
+"Albert",
+"In January 1610, he spotted little points of light next to Jupiter. Night after night, they moved. They were moons, circling another planet!"
+],
+[
+"n10",
+"Albert",
+"Telescopes kept getting bigger. In the 1920s, astronomer Edwin Hubble used a giant telescope in California to show that the Andromeda Galaxy lies far outside our own galaxy."
+],
+[
+"n11",
+"Albert",
+"Suddenly, the universe was much, much bigger than anyone had thought."
+],
+[
+"n12",
+"Albert",
+"But telescopes on the ground have one big problem: air. The atmosphere makes starlight wobble and blur, like looking at the sky from the bottom of a swimming pool."
+],
+[
+"b01",
+"Mochi",
+"Easy! Just put the telescope in space!"
+],
+[
+"b02",
+"Albert",
+"Humans thought so too. But the first time, something went a little bit wrong."
+],
+[
+"b03",
+"Mochi",
+"What happened?"
+],
+[
+"b04",
+"Albert",
+"Let's find out!"
+]
+]
+},
+{
+"ch": "p3",
+"lines": [
+[
+"n13",
+"Albert",
+"In 1990, the Hubble Space Telescope was launched into orbit around Earth, with a mirror 2.4 meters wide."
+],
+[
+"n14",
+"Albert",
+"But the first pictures came back blurry. The mirror had been shaped just slightly wrong."
+],
+[
+"n15",
+"Albert",
+"So in 1993, astronauts flew up and gave Hubble a pair of glasses! After that, the pictures were stunning."
+],
+[
+"n16",
+"Albert",
+"Like the Pillars of Creation, giant towers of gas and dust where new stars are being born."
+],
+[
+"n17",
+"Albert",
+"Then Hubble tried something bold. It stared at one tiny, dark patch of sky, about the size of a grain of sand held at arm's length."
+],
+[
+"n18",
+"Albert",
+"After about 11 days of collecting light, that tiny patch revealed around 10,000 galaxies!"
+],
+[
+"n19",
+"Albert",
+"Each one with billions of stars. In a patch of sky smaller than a grain of sand."
+],
+[
+"c01",
+"Mochi",
+"10,000 galaxies in a grain of sand? Then how many are in the whole sky?!"
+],
+[
+"c02",
+"Albert",
+"That's exactly the problem. Hubble sees amazing detail, but only a tiny piece at a time."
+],
+[
+"c03",
+"Mochi",
+"So humans need a telescope that sees more sky at once."
+],
+[
+"c04",
+"Albert",
+"And that's why they built Roman!"
+]
+]
+},
+{
+"ch": "p4",
+"lines": [
+[
+"n20",
+"Albert",
+"Meet the Nancy Grace Roman Space Telescope. It launched on August thirtieth, 2026, on a SpaceX Falcon Heavy rocket."
+],
+[
+"n21",
+"Albert",
+"It's named after Nancy Grace Roman, NASA's first chief astronomer, who was known as the Mother of Hubble."
+],
+[
+"n22",
+"Albert",
+"Roman flew about 1 million miles away, to a quiet spot in space called L2."
+],
+[
+"n23",
+"Albert",
+"Its main mirror is the same size as Hubble's, but more than four times lighter."
+],
+[
+"n24",
+"Albert",
+"Its main camera, the Wide Field Instrument, has 18 super sensitive detectors, with more than 300 million pixels in total. They work at minus 178 degrees Celsius to keep the pictures clean."
+],
+[
+"n25",
+"Albert",
+"Each picture covers a patch of sky bigger than the full Moon. That's about a hundred times more than Hubble's widest pictures."
+],
+[
+"n26",
+"Albert",
+"And it can survey the sky up to a thousand times faster than Hubble, while staying just as sharp."
+],
+[
+"n27",
+"Albert",
+"Roman sees mostly in infrared light. As the universe expands, light from faraway galaxies gets stretched into infrared. So to see the distant universe, you need infrared eyes."
+],
+[
+"n28",
+"Albert",
+"It also carries a coronagraph, a tool that blocks the glare of a star, so one day we can see the faint planets around it."
+],
+[
+"d01",
+"Mochi",
+"300 million pixels? It could photograph every one of my whiskers!"
+],
+[
+"d02",
+"Albert",
+"It's a million miles away, Mochi."
+],
+[
+"d03",
+"Mochi",
+"Fine. Can it at least find the space pizza shop?"
+],
+[
+"d04",
+"Albert",
+"Let's see what it found!"
+]
+]
+},
+{
+"ch": "p5",
+"lines": [
+[
+"n29",
+"Albert",
+"On December seventh, 2026, NASA revealed Roman's first seven images. The biggest one has more than 10 billion pixels."
+],
+[
+"n30",
+"Albert",
+"Here's the Carina Nebula, a giant cloud where stars are born. Roman captured it in just nine hours. Older telescopes would have needed over a month."
+],
+[
+"n31",
+"Albert",
+"This is the center of our own Milky Way galaxy. About 300 million stars, in one picture. Every tiny dot is a sun."
+],
+[
+"n32",
+"Albert",
+"Next door is the Large Magellanic Cloud, a small galaxy orbiting ours. Here, Roman found ten to 15 million stars, star clusters, and background galaxies."
+],
+[
+"n33",
+"Albert",
+"And the Orion Nebula, where disks of gas and dust may one day form brand new planets."
+],
+[
+"n34",
+"Albert",
+"This is Fornax A, a galaxy about 65 million light years away. Its rings of stars are clues that it swallowed another galaxy about 3 billion years ago."
+],
+[
+"n35",
+"Albert",
+"And this is just the warm-up. Roman will hunt for thousands of new planets, and help solve the mysteries of dark matter and dark energy."
+]
+]
+},
+{
+"ch": "p6",
+"lines": [
+[
+"n36",
+"Albert",
+"But here's something important."
+],
+[
+"n37",
+"Albert",
+"In more than 30 years, Hubble has seen only about one tenth of one percent of the sky."
+],
+[
+"n38",
+"Albert",
+"In its first five years, Roman will image about 50 times as much sky as Hubble did in 30. Amazing!"
+],
+[
+"n39",
+"Albert",
+"But even Roman's biggest survey covers only around six percent of the whole sky."
+],
+[
+"n40",
+"Albert",
+"And there's more we can't see. Light from the most distant places hasn't even reached us yet. And about 95% of the universe is dark matter and dark energy, which don't shine at all. No camera can photograph them."
+],
+[
+"n41",
+"Albert",
+"So every new telescope shows us more, and reminds us how much we still don't know."
+]
+]
+},
+{
+"ch": "ff",
+"lines": [
+[
+"f01",
+"Mochi",
+"Ooh! Fun fact time! Did you know that...?"
+],
+[
+"f02",
+"Albert",
+"Remember the guest star from 1054? At the heart of the Crab Nebula, the core of that exploded star is still there. It's a neutron star, about the size of a city."
+],
+[
+"f03",
+"Albert",
+"And it spins 30 times every second! Its beams of energy sweep past Earth like a lighthouse, flashing on and off."
+],
+[
+"f04",
+"Mochi",
+"A city spinning 30 times a second?! Mind. Blown."
+]
+]
+},
+{
+"ch": "end",
+"lines": [
+[
+"e01",
+"Mochi",
+"I've decided! I'm going to use Roman to find the space pizza shop!"
+],
+[
+"e02",
+"Albert",
+"Good news! Roman's data will be shared with everyone for free."
+],
+[
+"e03",
+"Mochi",
+"Really?!"
+],
+[
+"e04",
+"Albert",
+"About 1.4 terabytes of it. Every day."
+],
+[
+"e05",
+"Mochi",
+"I'll just order delivery."
+],
+[
+"e06",
+"Albert",
+"Which space picture was your favorite? Tell us in the comments!"
+]
+]
+}
+]

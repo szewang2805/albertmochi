@@ -1,0 +1,352 @@
+[
+{
+"ch": "intro",
+"lines": [
+[
+"a01",
+"Albert",
+"Ta da! I used my Matter Synthesizer to make a famous Earth food. Hawaiian pizza!"
+],
+[
+"a02",
+"Mochi",
+"Fruit? On pizza?! Yuck! That's not pizza, that's a fruit salad!"
+],
+[
+"a03",
+"Albert",
+"But your favorite pizza is sweet chili chicken. That's sweet too."
+],
+[
+"a04",
+"Mochi",
+"That's... different!"
+],
+[
+"a05",
+"Mochi",
+"Anyway, I bet Hawaiian pizza was invented in Hawaii."
+],
+[
+"a06",
+"Albert",
+"Wrong! Let's scan its story!"
+]
+]
+},
+{
+"ch": "p1",
+"lines": [
+[
+"n01",
+"Albert",
+"Hawaiian pizza wasn't invented in Hawaii. It was invented in Canada!"
+],
+[
+"n02",
+"Albert",
+"In 1954, a young man named Sam Panopoulos moved from Greece to Canada. At first, he worked in mines."
+],
+[
+"n03",
+"Albert",
+"Later, he and his brothers ran a restaurant called the Satellite, in a small town called Chatham, in Ontario."
+],
+[
+"n04",
+"Albert",
+"Back then, pizza was still new in Canada. Most people had never tried it!"
+],
+[
+"n05",
+"Albert",
+"The Satellite also served Chinese style dishes, which often mix sweet and savory flavors. So Sam had an idea."
+],
+[
+"n06",
+"Albert",
+"One day in 1962, he opened a can of pineapple, drained it, and put the pieces on a pizza with ham."
+],
+[
+"n07",
+"Albert",
+"And the name? It's said to come from the label on the can of pineapple!"
+],
+[
+"n08",
+"Albert",
+"So, a Greek man, in Canada, used canned fruit, to invent an Italian food, named after an American state!"
+],
+[
+"b01",
+"Mochi",
+"Greece, Canada, Hawaii, Italy... This pizza has traveled more than me!"
+],
+[
+"b02",
+"Albert",
+"And you've been to space."
+],
+[
+"b03",
+"Mochi",
+"Fair point."
+],
+[
+"b04",
+"Albert",
+"But the pineapple's real adventure was about to begin. The great pizza fight!"
+]
+]
+},
+{
+"ch": "p2",
+"lines": [
+[
+"n09",
+"Albert",
+"For years, people argued about pineapple on pizza. Then, in 2017, the argument went worldwide."
+],
+[
+"n10",
+"Albert",
+"The president of Iceland visited a high school. A student asked him about pizza. He said he was against pineapple on pizza, and joked that he would ban it if he could!"
+],
+[
+"n11",
+"Albert",
+"The internet exploded. People took sides all over the world."
+],
+[
+"n12",
+"Albert",
+"The president had to explain that it was just a joke. He didn't have the power to ban pizza toppings. He suggested seafood instead, which started even more arguments!"
+],
+[
+"n13",
+"Albert",
+"Even Sam Panopoulos, the inventor, was asked on the radio. He said seafood pizza is good too. But pineapple first!"
+],
+[
+"n14",
+"Albert",
+"And the Prime Minister of Canada, Justin Trudeau, said he stood behind this Canadian creation."
+],
+[
+"c01",
+"Mochi",
+"A president, and a prime minister, fighting about pizza?"
+],
+[
+"c02",
+"Albert",
+"Humans take pizza very seriously."
+],
+[
+"c03",
+"Mochi",
+"Hmm. I understand them."
+],
+[
+"c04",
+"Albert",
+"So why do some people love it, and others hate it? Let's ask science!"
+]
+]
+},
+{
+"ch": "p3",
+"lines": [
+[
+"n15",
+"Albert",
+"Your tongue can taste five basic flavors. Sweet, salty, sour, bitter, and savory, also called umami."
+],
+[
+"n16",
+"Albert",
+"Sweet and salty often work great together. Think of salted caramel, or chocolate covered pretzels."
+],
+[
+"n17",
+"Albert",
+"Some scientists think a little salt can even make sweet things taste sweeter. And our brains like both, because they both signal useful food."
+],
+[
+"n18",
+"Albert",
+"On a Hawaiian pizza, the ham and cheese are salty. The pineapple is sweet and a bit sour. Flavor experts say it both matches and contrasts with the other toppings."
+],
+[
+"n19",
+"Albert",
+"But for some people, that contrast is just too much. They say pizza should be savory, not sweet."
+],
+[
+"n20",
+"Albert",
+"Some chefs also point out a problem. Tomato sauce is sour. Pineapple is sour too. That's double sour! And canned pineapple can be very sweet."
+],
+[
+"d01",
+"Mochi",
+"See? Double sour! I told you!"
+],
+[
+"d02",
+"Albert",
+"And sweet chili sauce is sweet, sour, and spicy."
+],
+[
+"d03",
+"Mochi",
+"Stop bringing that up!"
+],
+[
+"d04",
+"Albert",
+"Okay, okay. But wait until you hear what happened in Italy!"
+]
+]
+},
+{
+"ch": "p4",
+"lines": [
+[
+"n21",
+"Albert",
+"In Italy, where pizza was born, many people say pineapple on pizza is a crime against food."
+],
+[
+"n22",
+"Albert",
+"But then, a famous Italian pizza maker, Franco Pepe, often called one of the best in the world, accepted a challenge."
+],
+[
+"n23",
+"Albert",
+"A journalist in Hong Kong asked him if he would ever dare to put pineapple on pizza."
+],
+[
+"n24",
+"Albert",
+"So he created a new pizza. He wrapped fresh pineapple inside a thin slice of Italian ham, so the pineapple was hidden. He called it AnaNascosta. Hidden pineapple!"
+],
+[
+"n25",
+"Albert",
+"He used fresh pineapple, not canned, so it wasn't too sweet. And even in Naples, the birthplace of pizza, some famous pizzerias now sell pineapple pizza too."
+],
+[
+"n26",
+"Albert",
+"But many Italians still say: no way."
+],
+[
+"h01",
+"Mochi",
+"Albert, do people on your planet eat pizza?"
+],
+[
+"h02",
+"Albert",
+"My planet? Pizza? Um... Oh, look! A butterfly!"
+],
+[
+"h03",
+"Mochi",
+"A butterfly! Does it like pineapple?!"
+],
+[
+"h04",
+"Albert",
+"Phew."
+]
+]
+},
+{
+"ch": "p5",
+"lines": [
+[
+"n27",
+"Albert",
+"So, who's winning the great pineapple fight? Let's look at polls."
+],
+[
+"n28",
+"Albert",
+"In one survey in America, about 48% of people said they like or love pineapple on pizza. About 44% said they dislike or hate it."
+],
+[
+"n29",
+"Albert",
+"That's almost a perfect tie! In Canada, where it was invented, about seven in ten people say they would eat it."
+],
+[
+"n30",
+"Albert",
+"So who's right? Nobody! Taste is personal. Different people like different flavors, and that's okay. You can disagree about pizza, and still be friends."
+]
+]
+},
+{
+"ch": "ff",
+"lines": [
+[
+"f01",
+"Albert",
+"Ooh! Fun fact time! Did you know that...?"
+],
+[
+"f02",
+"Albert",
+"Fresh pineapple has a special enzyme called bromelain. It breaks down protein. That's why your tongue can tingle when you eat a lot of fresh pineapple."
+],
+[
+"f03",
+"Albert",
+"It's a little bit like the pineapple is eating you back! But heat destroys this enzyme. So cooked or canned pineapple, like on pizza, won't tingle."
+],
+[
+"f04",
+"Mochi",
+"The pineapple eats you back?! Mind. Blown."
+]
+]
+},
+{
+"ch": "end",
+"lines": [
+[
+"e01",
+"Albert",
+"So, Mochi. Will you try one bite? For science?"
+],
+[
+"e02",
+"Mochi",
+"Fine. One bite. For science."
+],
+[
+"e03",
+"Mochi",
+"Terrible. Absolutely terrible. I hate it."
+],
+[
+"e04",
+"Albert",
+"Then why is the whole pizza gone?"
+],
+[
+"e05",
+"Mochi",
+"I was being thorough. Scientists are very thorough."
+],
+[
+"e06",
+"Albert",
+"Are you team pineapple, or team no pineapple? Tell us in the comments!"
+]
+]
+}
+]

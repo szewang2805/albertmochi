@@ -1,0 +1,352 @@
+[
+{
+"ch": "intro",
+"lines": [
+[
+"a01",
+"Mochi",
+"Albert! Look! NORAD is getting ready to track Santa again! For the 71st year!"
+],
+[
+"a03",
+"Mochi",
+"1,700 years?! That's a lot of birthday cake."
+],
+[
+"a04",
+"Albert",
+"And look at his wardrobe. A bishop's robe. Fur from head to toe. A green robe. Stars and stripes. Santa has changed his outfit at least five times!"
+],
+[
+"a05",
+"Mochi",
+"Wait. Santa wasn't always red?!"
+],
+[
+"a06",
+"Albert",
+"My three eyes are tingling! Let's travel back in time, Mochi. Who invented Santa Claus?"
+]
+]
+},
+{
+"ch": "p1",
+"lines": [
+[
+"n01",
+"Albert",
+"Our story starts more than a thousand years ago, in the cold, dark winters of northern Europe."
+],
+[
+"n02",
+"Albert",
+"The Vikings and other Norse people had a midwinter festival called Yule."
+],
+[
+"n03",
+"Albert",
+"Their most powerful god was Odin, an old man with a long beard, who rode an eight-legged horse called Sleipnir."
+],
+[
+"n04",
+"Albert",
+"Some people say that children left their boots full of straw for Odin's horse, and Odin filled them with gifts."
+],
+[
+"n05",
+"Albert",
+"Sounds just like Santa, right? But when historians search the old Viking stories, they can't find this tradition anywhere."
+],
+[
+"n06",
+"Albert",
+"So the Odin idea is a maybe. A fun maybe, but not proven."
+],
+[
+"b01",
+"Mochi",
+"Eight legs on one horse, and eight reindeer on Santa's sleigh! Coincidence?"
+],
+[
+"b02",
+"Albert",
+"A clever guess, Mochi. But a guess is not proof. Let's look for real evidence."
+]
+]
+},
+{
+"ch": "p2",
+"lines": [
+[
+"n07",
+"Albert",
+"Here's something we know for sure. About 1,700 years ago, there lived a real man called Nicholas."
+],
+[
+"n08",
+"Albert",
+"He was a bishop in a town called Myra, in what is now Turkey."
+],
+[
+"n09",
+"Albert",
+"The most famous story says Nicholas heard about a poor father who had no money for his three daughters."
+],
+[
+"n10",
+"Albert",
+"So at night, he secretly threw bags of gold through their window. And the gold landed in stockings drying by the fire!"
+],
+[
+"n11",
+"Albert",
+"That's why, even today, children hang up stockings or put out their shoes for presents."
+],
+[
+"n12",
+"Albert",
+"Nicholas became Saint Nicholas, with his own special day, December the sixth. And look at his outfit. A bishop's robe."
+],
+[
+"n13",
+"Albert",
+"In the Netherlands, children call him Sinterklaas. Say it fast. Sinterklaas. Santa Claus!"
+],
+[
+"c01",
+"Mochi",
+"Albert, I'm checking my stocking. Maybe Saint Nicholas left me a pizza."
+],
+[
+"c02",
+"Albert",
+"Mochi, that's not a stocking. That's my sock."
+]
+]
+},
+{
+"ch": "p3",
+"lines": [
+[
+"n14",
+"Albert",
+"Over the centuries, the gift bringer kept changing his clothes."
+],
+[
+"n15",
+"Albert",
+"In parts of Germany, there was a wild gift bringer called Belsnickel. He was covered in fur, and his name means Nicholas in fur."
+],
+[
+"n16",
+"Albert",
+"In England, there was Father Christmas. He wore a long green robe trimmed with white fur. But he was all about feasts, not presents."
+],
+[
+"n17",
+"Albert",
+"Then, in 1809, a New York writer called Washington Irving turned Saint Nicholas into a short, round, jolly Dutchman, who flew over the rooftops in a wagon."
+],
+[
+"n18",
+"Albert",
+"And in 1823, a poem changed everything. 'Twas the Night Before Christmas!"
+],
+[
+"n19",
+"Albert",
+"It gave him a sleigh, eight tiny reindeer, and a trip down the chimney. And it said he was dressed all in fur, from his head to his foot."
+],
+[
+"d01",
+"Mochi",
+"Wait. Only eight reindeer? Where's Rudolph?"
+],
+[
+"d02",
+"Albert",
+"Rudolph isn't born yet, Mochi. Be patient. And two of those eight reindeer had very strange names. I'll tell you later."
+]
+]
+},
+{
+"ch": "p4",
+"lines": [
+[
+"n20",
+"Albert",
+"Now, what color was Santa? Here's the surprise."
+],
+[
+"n21",
+"Albert",
+"In 1863, a cartoonist called Thomas Nast drew Santa for a magazine. And he wasn't red. He wore stars and stripes!"
+],
+[
+"n22",
+"Albert",
+"Nast drew Santa for more than 20 years. He gave him a home at the North Pole, and a toy workshop."
+],
+[
+"n23",
+"Albert",
+"But his magazine pictures were printed in black and white. In colored pictures, artists dressed Santa in all sorts of colors. Brown, green, blue, purple, and red."
+],
+[
+"n24",
+"Albert",
+"Little by little, red won. Candy adverts, Christmas cards and magazine covers showed Santa in a red suit with white fur."
+],
+[
+"n25",
+"Albert",
+"By the 1920s, the red Santa was already the favorite almost everywhere."
+],
+[
+"g01",
+"Mochi",
+"Wait! I heard a soda company made Santa red. Is that true?"
+],
+[
+"g02",
+"Albert",
+"Ah, the most famous Santa myth! Let's investigate."
+]
+]
+},
+{
+"ch": "p5",
+"lines": [
+[
+"n26",
+"Albert",
+"In 1931, Coca-Cola asked an artist called Haddon Sundblom to paint Santa for its adverts."
+],
+[
+"n27",
+"Albert",
+"His Santa was warm and friendly, with rosy cheeks, twinkling eyes, and a big laugh. Millions of people saw him every Christmas."
+],
+[
+"n28",
+"Albert",
+"But Santa was already wearing red long before that. Even Coca-Cola says it didn't invent the red suit. Myth busted!"
+],
+[
+"n29",
+"Albert",
+"In 1939, a writer at a department store called Robert May invented a ninth reindeer, with a shiny red nose."
+],
+[
+"n30",
+"Albert",
+"Rudolph! The store gave away 2.4 million copies of his story in just one year."
+],
+[
+"n31",
+"Albert",
+"And the NORAD Santa tracker you saw today? That began with a wrong phone number in 1955. Watch our Christmas Special to hear that story!"
+],
+[
+"h01",
+"Mochi",
+"Albert, Santa visits every country. Does he visit your planet too? Which planet are you from?"
+],
+[
+"h02",
+"Albert",
+"My planet? Oh, look! A butterfly!"
+],
+[
+"h03",
+"Mochi",
+"Where?! Where?!"
+],
+[
+"h04",
+"Albert",
+"Phew."
+]
+]
+},
+{
+"ch": "ff",
+"lines": [
+[
+"f01",
+"Albert",
+"Ooh! Fun fact time! Did you know that...?"
+],
+[
+"f02",
+"Albert",
+"In the 1823 poem, two of Santa's reindeer were not called Donner and Blitzen. They were called Dunder and Blixem!"
+],
+[
+"f03",
+"Albert",
+"Those were Dutch words that people shouted when they were surprised. They mean thunder and lightning! Years later, the names changed to the ones we know today."
+],
+[
+"f04",
+"Mochi",
+"Santa's reindeer are named after thunder and lightning?! Mind. Blown."
+]
+]
+},
+{
+"ch": "end",
+"lines": [
+[
+"e01",
+"Mochi",
+"So Albert, who really invented Santa?"
+],
+[
+"e02",
+"Albert",
+"Lots of people! A real bishop gave him his kindness. Dutch children gave him his name. A poem gave him his reindeer. And artists gave him his red suit."
+],
+[
+"e03",
+"Albert",
+"But here's the mystery. Did people invent Santa? Or did they just keep drawing someone real? Even my scanners can't tell."
+],
+[
+"e04",
+"Mochi",
+"So lots of people added a little bit to his story."
+],
+[
+"e05",
+"Mochi",
+"Just like me. Lots of neighbours raised me, one dinner at a time."
+],
+[
+"e06",
+"Albert",
+"That explains why you're so kind, Mochi."
+],
+[
+"e07",
+"Mochi",
+"And so round."
+],
+[
+"e08",
+"Mochi",
+"Albert, look! Out the window! The red one is flying past right now!"
+],
+[
+"e09",
+"Albert",
+"Was that really him?! My sensors can't tell. Maybe some mysteries don't need an answer."
+],
+[
+"e09b",
+"Albert",
+"Merry Christmas, Santa! Which version of Santa is your favorite? Tell us in the comments!"
+]
+]
+}
+]
