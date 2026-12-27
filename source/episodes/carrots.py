@@ -1,5 +1,5 @@
 EP = {
-"slug": "carrots-night-vision", "youtube_id": "", "upload_date": "2026-12-23", "updated": "2026-12-26", "duration": "PT8M13S",
+"slug": "carrots-night-vision", "youtube_id": "N7-bJA8TjW8", "upload_date": "2026-12-27", "updated": "2026-12-27", "duration": "PT8M13S",
 "playlists": ["food", "myths"], "thumb": "carrots-thumb.jpg", "related": ["hawaiian-pizza", "brain-10-percent"],
 "chapters": [("0:00", "intro"), ("0:28", "p1"), ("2:03", "p2"), ("3:02", "p3"), ("4:30", "p4"), ("5:15", "p5"), ("5:59", "p6"), ("7:06", "ff")],
 "en": {
