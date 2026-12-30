@@ -54,7 +54,16 @@ def conv(m):
 ORD = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9}
 def fix_numbers(t):
     t = re.sub(r"\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)-(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth)\b", lambda m: f"{TN[m.group(1).lower()] + ORD[m.group(2).lower()]}{'st' if m.group(2).lower() == 'first' else 'nd' if m.group(2).lower() == 'second' else 'rd' if m.group(2).lower() == 'third' else 'th'}", t, flags=re.I)
-    t = re.sub(r"\b(\w+) point (\w+)\b", lambda m: f"{UN[m.group(1).lower()]}.{UN[m.group(2).lower()]}" if m.group(1).lower() in UN and m.group(2).lower() in UN else m.group(0), t)
+    DIGW = "zero|one|two|three|four|five|six|seven|eight|nine"
+    t = re.sub(rf"\b(\w+) point ((?:{DIGW})(?: (?:{DIGW}))*)\b", lambda m: (f"{UN[m.group(1).lower()]}." + "".join(str(UN[w.lower()]) for w in m.group(2).split())) if m.group(1).lower() in UN else m.group(0), t, flags=re.I)
+    def _two(w):
+        w = w.lower(); p = w.split("-")
+        if len(p) == 2 and p[0] in TN and p[1] in UN: return TN[p[0]] + UN[p[1]]
+        if w in TN: return TN[w]
+        if w in UN and UN[w] >= 10: return UN[w]
+        return None
+    t = re.sub(r"\b(twenty-(?:one|two|three)) ((?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:-(?:one|two|three|four|five|six|seven|eight|nine))?|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)\b",
+               lambda m: f"{_two(m.group(1))}{_two(m.group(2)):02d}" if _two(m.group(1)) and _two(m.group(2)) is not None else m.group(0), t, flags=re.I)
     out = RUN.sub(conv, t)
     out = re.sub(r"(\d) point (\d)", r"\1.\2", out)
     out = re.sub(r"\b(1[789]|20) (twenties|thirties|forties|fifties|sixties|seventies|eighties|nineties)\b", lambda m: f"{m.group(1)}{DEC[m.group(2)]}s", out)

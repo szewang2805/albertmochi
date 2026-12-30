@@ -1,6 +1,6 @@
 EP = {
 "slug": "where-are-the-aliens", "youtube_id": "YQhdrSMkjp0", "upload_date": "2026-12-08", "updated": "2026-12-26", "duration": "PT7M17S",
-"playlists": ["space"], "thumb": "fermi-thumb.jpg", "related": ["simulation", "big-bang"],
+"playlists": ["space"], "thumb": "fermi-thumb.jpg", "related": ["kardashev-scale", "simulation", "big-bang"],
 "chapters": [("0:00", "intro"), ("0:51", "p1"), ("1:31", "p2"), ("2:25", "p3"), ("3:25", "p4"), ("4:26", "p5"), ("5:06", "p6"), ("6:03", "ff")],
 "en": {
 "title": "Where Are All the Aliens? The Fermi Paradox Explained for Kids + Worksheet",

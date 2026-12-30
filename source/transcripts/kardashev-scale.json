@@ -1,0 +1,402 @@
+[
+{
+"ch": "intro",
+"lines": [
+[
+"a01",
+"Mochi",
+"Albert! I'm giving Earth a score. Pizza delivery in 30 minutes? Ten out of ten!"
+],
+[
+"a02",
+"Albert",
+"Hmm. Alien scientists use a different ruler. Not pizza. Energy."
+],
+[
+"a03",
+"Mochi",
+"Energy?"
+],
+[
+"a04",
+"Albert",
+"This year, SpaceX asked to launch up to 1 million solar-powered satellites. They called it a first step toward a Kardashev Type Two civilization."
+],
+[
+"a05",
+"Mochi",
+"Type Two? What type am I? Type Nine?"
+],
+[
+"a06",
+"Albert",
+"Let's find out how scientists rank whole civilizations!"
+]
+]
+},
+{
+"ch": "p1",
+"lines": [
+[
+"n01",
+"Albert",
+"In 1964, a Soviet astronomer called Nikolai Kardashev was thinking about how to find radio signals from aliens."
+],
+[
+"n02",
+"Albert",
+"He had an idea. The more advanced a civilization is, the more energy it can use. And the more energy it uses, the louder it might be across space."
+],
+[
+"n03",
+"Albert",
+"So he sorted civilizations into three types."
+],
+[
+"n04",
+"Albert",
+"Type One is a planet-level civilization. It can use about as much energy as all the sunlight reaching its home planet."
+],
+[
+"n05",
+"Albert",
+"Type Two can use all the energy of its star. Not just the tiny bit that hits the planet, but all of it!"
+],
+[
+"n06",
+"Albert",
+"And Type Three can use the energy of a whole galaxy, with billions of stars."
+],
+[
+"n07",
+"Albert",
+"Think of it like sunshine. Type One uses all the sunshine in your garden. Type Two owns the whole Sun. Type Three owns every sun in the city."
+],
+[
+"n08",
+"Albert",
+"And each step is a giant jump. Each type uses about 10 billion times more energy than the one below."
+],
+[
+"b01",
+"Mochi",
+"Easy. I'm already Type One. Every sunny spot in this UFO belongs to me."
+],
+[
+"b02",
+"Albert",
+"That's... actually not a bad example."
+],
+[
+"b03",
+"Mochi",
+"Thank you. So what type is Earth?"
+],
+[
+"b04",
+"Albert",
+"That's the surprising part. Let's scan it!"
+]
+]
+},
+{
+"ch": "p2",
+"lines": [
+[
+"n09",
+"Albert",
+"In 1973, the astronomer Carl Sagan added decimal points, so any civilization could get an exact score."
+],
+[
+"n10",
+"Albert",
+"In 2025, humans used more energy than ever before. About 600 exajoules in one year. That's like keeping about 19 trillion watts switched on, all the time."
+],
+[
+"n11",
+"Albert",
+"Put that into Sagan's formula, and Earth scores about 0.73."
+],
+[
+"n12",
+"Albert",
+"That sounds close to one! But here's the trick. Every extra 0.1 means ten times more energy."
+],
+[
+"n13",
+"Albert",
+"To reach Type One, we'd need about 500 times more energy than we use today."
+],
+[
+"n14",
+"Albert",
+"And there's plenty out there. The sunlight hitting Earth in about one hour is roughly as much energy as all humans use in a whole year."
+],
+[
+"n15",
+"Albert",
+"But right now, most of our energy still comes from burning coal, oil and gas. About 86% of it."
+],
+[
+"c01",
+"Mochi",
+"0.73! That's my test score!"
+],
+[
+"c02",
+"Albert",
+"Then you and Earth both need to study a bit more."
+],
+[
+"c03",
+"Mochi",
+"Hmph. So how does Earth level up?"
+],
+[
+"c04",
+"Albert",
+"Let's scan the ideas!"
+]
+]
+},
+{
+"ch": "p3",
+"lines": [
+[
+"n16",
+"Albert",
+"To climb the scale, humans need much more energy, and cleaner energy too."
+],
+[
+"n17",
+"Albert",
+"Some ideas: more solar panels and wind turbines. And one day, maybe fusion, the same kind of power that makes the Sun shine."
+],
+[
+"n18",
+"Albert",
+"Others want to go to space. Elon Musk says a solar panel in space can make about five times more power than on the ground. No clouds, and no night time."
+],
+[
+"n19",
+"Albert",
+"SpaceX has asked for permission to launch up to 1 million solar-powered AI satellites. But many experts say anything that big is still decades away."
+],
+[
+"n20",
+"Albert",
+"So when could we reach Type One? One study guesses around the year 2271. Nobody knows for sure."
+],
+[
+"n21",
+"Albert",
+"And more energy isn't automatically better. Burning more fuel makes Earth hotter. What matters is using energy cleanly and wisely."
+],
+[
+"d01",
+"Mochi",
+"Okay. But what does a Type Two civilization even look like?"
+],
+[
+"d02",
+"Albert",
+"Imagine wrapping a star in solar panels!"
+],
+[
+"d03",
+"Mochi",
+"Like a giant pizza box around the Sun?"
+],
+[
+"d04",
+"Albert",
+"Exactly like that. Well, sort of."
+]
+]
+},
+{
+"ch": "p4",
+"lines": [
+[
+"n22a",
+"Albert",
+"First, remember what a star is. Our Sun is a star, a giant glowing ball of hot gas. Every second, it sends out a huge amount of energy as light and heat, in every direction."
+],
+[
+"n22b",
+"Albert",
+"But Earth is small and far away, so it only catches a tiny bit of that sunlight. Less than one billionth of it! The rest flies off into space."
+],
+[
+"n22",
+"Albert",
+"In 1960, the physicist Freeman Dyson had a wild idea. A very advanced civilization might catch much more of that light, by surrounding its star with a huge swarm of solar collectors."
+],
+[
+"n23",
+"Albert",
+"We now call it a Dyson sphere. It wouldn't be one solid shell. It would be more like a cloud of millions of satellites circling the star."
+],
+[
+"n24",
+"Albert",
+"How could we spot one? All that machinery would get warm, just like a laptop gets warm when you use it. And warm things glow in infrared light."
+],
+[
+"n25",
+"Albert",
+"So in 2024, a team called Project Hephaistos searched about 5 million stars, looking for extra infrared glow. They found seven strange ones."
+],
+[
+"n26",
+"Albert",
+"Then, this summer, the James Webb Space Telescope took a much sharper look at two of them."
+],
+[
+"n27",
+"Albert",
+"The answer? Distant galaxies, hiding right behind the stars, adding their own glow. The galaxies were photobombing the stars!"
+],
+[
+"n28",
+"Albert",
+"By December, eight out of ten candidates had normal explanations. Two are still unexplained. But unexplained doesn't mean aliens. Scientists are still checking."
+],
+[
+"g01",
+"Mochi",
+"So Albert, what type is your planet?"
+],
+[
+"g02",
+"Albert",
+"If we use this scale, I think my planet is about Type 1.67."
+],
+[
+"g03",
+"Mochi",
+"1.67?! How much more energy is that than Earth?"
+],
+[
+"g04",
+"Albert",
+"About two and a half billion times more."
+],
+[
+"g04b",
+"Albert",
+"But even at 1.67, I'd love to visit planets more advanced than mine, and learn how their civilizations work."
+],
+[
+"g04c",
+"Mochi",
+"Then why did you come to Earth? We're only a 0.73!"
+],
+[
+"g04d",
+"Albert",
+"Hmm. I'll tell you why... another day."
+],
+[
+"g05",
+"Mochi",
+"Hmph. Fine. So where is your planet, anyway? I want to order pizza delivery there!"
+],
+[
+"g06",
+"Albert",
+"Oh, look! A butterfly!"
+],
+[
+"g07",
+"Mochi",
+"Where?! Where?!"
+]
+]
+},
+{
+"ch": "p5",
+"lines": [
+[
+"n29",
+"Albert",
+"What about Type Three, a civilization using a whole galaxy?"
+],
+[
+"n30",
+"Albert",
+"If one existed, we might see a whole galaxy glowing with waste heat. Astronomers have looked, and so far, they haven't found anything convincing."
+],
+[
+"n31",
+"Albert",
+"That makes an even bigger question: where is everybody? We talked about that in our Fermi paradox episode!"
+],
+[
+"n32",
+"Albert",
+"Some scientists also say the Kardashev scale is missing something. Energy isn't everything."
+],
+[
+"n33",
+"Albert",
+"Your phone uses less power than a light bulb, but it's more powerful than computers that once filled a whole room."
+],
+[
+"n34",
+"Albert",
+"So the cleverest civilizations might not be the ones using the most energy. They might be the ones using it the smartest."
+]
+]
+},
+{
+"ch": "ff",
+"lines": [
+[
+"f01",
+"Albert",
+"Ooh! Fun fact time! Did you know that...?"
+],
+[
+"f02",
+"Albert",
+"Freeman Dyson said his famous idea wasn't really his. He got it from a science fiction novel called Star Maker, written by Olaf Stapledon in 1937."
+],
+[
+"f03",
+"Albert",
+"In the book, stars were wrapped in a gauze of light traps. Dyson even said it should be called a Stapledon sphere!"
+],
+[
+"f04",
+"Mochi",
+"A storybook gave scientists the idea?! Mind. Blown."
+]
+]
+},
+{
+"ch": "end",
+"lines": [
+[
+"e01",
+"Mochi",
+"Albert, I've decided. When I'm Type Two, I'll use all the Sun's energy."
+],
+[
+"e02",
+"Albert",
+"For science?"
+],
+[
+"e03",
+"Mochi",
+"For the biggest pizza oven in the galaxy!"
+],
+[
+"e04",
+"Albert",
+"That's... a very Mochi plan. If you had all the energy of the Sun, what would you do with it? Tell us in the comments!"
+]
+]
+}
+]

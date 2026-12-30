@@ -9,7 +9,7 @@ SRC = {  # slug: (lines file, code dir)
  "artemis-ii": (U + "artemis2/lines.txt", "artemis2"), "starship": (U + "starship/lines.txt", "starship"), "mars-city": (U + "mars/lines.txt", "mars"),
  "big-bang": (U + "bigbang/lines.txt", "bigbang"), "life-of-a-star": (U + "star_life/lines.txt", "star"), "roman-telescope": (U + "telescopes/lines.txt", "tele"),
  "where-are-the-aliens": (U + "aliens_fermi/lines.txt", "fermi"), "quantum-bitcoin": (U + "bitcoin_quantum/lines.txt", "btc"),
- "epic-income": (U + "epic_income/lines.txt", "epic"), "who-invented-santa": (U + "santa_history/lines.txt", "santa"), "santa-one-night": (U + "christmas/lines.txt", "xmas"),
+ "epic-income": (U + "epic_income/lines.txt", "epic"), "kardashev-scale": (U + "kardashev/lines.txt", "kard"), "who-invented-santa": (U + "santa_history/lines.txt", "santa"), "santa-one-night": (U + "christmas/lines.txt", "xmas"),
 }
 FIX = [("A I", "AI"), ("U B I", "UBI"), ("U K", "UK"), ("U S", "US"), ("I B M", "IBM"), ("U.B.I.", "UBI."), ("N A S A", "NASA"), ("S L S", "SLS")]
 DROP = re.compile(r"scan that for you|subscribe|SCANNING|Let me scan", re.I)
